@@ -216,11 +216,19 @@ export function useAdminDraft(source, { recover = true } = {}) {
     setDirty(false);
   };
 
+  const commit = (nextSource) => {
+    clearStoredDraft();
+    setRecoveryOffer(null);
+    setDraft(nextSource);
+    setDirty(false);
+  };
+
   return {
     draft,
     setDraft: patch,
     dirty,
     setDirty,
+    commit,
     reset,
     recoveryOffer,
     acceptRecovery,

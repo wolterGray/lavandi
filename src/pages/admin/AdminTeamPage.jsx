@@ -36,7 +36,7 @@ const ROLES = [
 
 export default function AdminTeamPage() {
   const { team, overrides, getLocaleSection } = useContent();
-  const { contentSaving, saveError, runSave, saveMerged } = useAdminPersist();
+  const { contentSaving, saveError, runSave, saveMerged, savePatch } = useAdminPersist();
   const [activeLang, setActiveLang] = useState(CMS_AUTHOR_LANG);
   const [translating, setTranslating] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
@@ -58,6 +58,7 @@ export default function AdminTeamPage() {
     draft: teamDraft,
     setDraft: setTeamDraft,
     dirty: teamDirty,
+    commit: commitTeam,
     reset: resetTeam,
     recoveryOffer: teamRecovery,
     acceptRecovery: acceptTeamRecovery,
@@ -67,6 +68,7 @@ export default function AdminTeamPage() {
     draft: localeDraft,
     setDraft: setLocaleDraft,
     dirty: localeDirty,
+    commit: commitLocale,
     reset: resetLocale,
     recoveryOffer: localeRecovery,
     acceptRecovery: acceptLocaleRecovery,
@@ -116,14 +118,10 @@ export default function AdminTeamPage() {
     if (id) delete nextMembers[id];
     const nextLocale = { ...localeDraft, members: nextMembers };
 
-    const saved = await runSave(async () =>
-      saveMerged(async (current) => publishTeamLocalesFromRussian(current, nextTeam, nextLocale), "team")
-    );
+    const saved = await runSave(() => savePatch({ team: nextTeam }, "team"));
     if (saved) {
-      setTeamDraft(nextTeam);
-      setLocaleDraft(nextLocale);
-      resetTeam();
-      resetLocale();
+      commitTeam(nextTeam);
+      commitLocale(nextLocale);
     }
   };
 
