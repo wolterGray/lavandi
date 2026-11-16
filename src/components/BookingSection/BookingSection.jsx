@@ -211,7 +211,6 @@ function formatMasterWithTier(value, isUkrainianMode = false) {
   }
   return isTopMaster ? `${name} (Top Master)` : `${name} (Master)`;
 }
-const DEFAULT_KNOWN_MASTERS = ["Max", "Olha"];
 function sortMasters(masters) {
   const priority = { max: 0, olha: 1 };
   return [...new Set(masters)].sort((a, b) =>
@@ -266,7 +265,7 @@ export default function BookingSection({ isStandalone = false }) {
   const [dateScroll, setDateScroll] = useState({ left: false, right: true });
   const [slotScroll, setSlotScroll] = useState({ left: false, right: false });
   const [slotColumns, setSlotColumns] = useState(getSlotColumns);
-  const [knownMasters, setKnownMasters] = useState(DEFAULT_KNOWN_MASTERS);
+  const [knownMasters, setKnownMasters] = useState([]);
   const [servicesByMaster, setServicesByMaster] = useState(DEFAULT_SERVICES_BY_MASTER);
   const [availabilityVersion, setAvailabilityVersion] = useState(0);
   const [form, setForm] = useState({ clientEmail: "", clientName: "", clientPhone: "", durationMinutes: "", note: "", preferredDate: "", preferredMaster: "", preferredTime: "", serviceSlug: "" });
@@ -283,11 +282,9 @@ export default function BookingSection({ isStandalone = false }) {
         const apiMasters = Array.isArray(data?.masters) && data.masters.length
           ? data.masters.map(formatMasterDisplay).filter(Boolean)
           : [];
-        if (apiMasters.length) {
-          setKnownMasters((current) => sortMasters([...current, ...apiMasters]));
-        }
+        setKnownMasters(sortMasters(apiMasters));
         if (data?.servicesByMaster && typeof data.servicesByMaster === "object") {
-          setServicesByMaster((current) => ({ ...current, ...data.servicesByMaster }));
+          setServicesByMaster(data.servicesByMaster);
         }
       })
       .catch(() => {});
