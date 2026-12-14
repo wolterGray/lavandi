@@ -115,19 +115,29 @@ function toImageId(value) {
   return parseImageRef(value) ?? value;
 }
 
-export async function deleteSiteImagesByIds(ids = []) {
-  const uniqueIds = [...new Set(ids.map(toImageId).filter(Boolean))];
-  if (!uniqueIds.length || !isSiteImagesConfigured()) return 0;
+async function deleteReviewedSiteImages(rows) {
+  if (!rows.length) return 0;
 
-  if (!shouldUseCmsBackend()) return 0;
-
-  const data = await cmsBackendRequest("/api/site-images", {
+  const data = await cmsBackendRequest("/api/site-images/checked", {
     method: "DELETE",
-    body: JSON.stringify({ ids: uniqueIds }),
+    body: JSON.stringify({
+      images: rows.map(({id, updated_at}) => ({id, updatedAt: updated_at})),
+    }),
+    idempotent: true,
     label: "Delete site images",
   });
-  uniqueIds.forEach(clearImageCacheForId);
-  return data?.removed ?? uniqueIds.length;
+  rows.forEach(({id}) => clearImageCacheForId(id));
+  return data?.removed ?? 0;
+}
+
+export async function deleteSiteImagesByIds(ids = []) {
+  const uniqueIds = new Set(ids.map(toImageId).filter(Boolean));
+  if (uniqueIds.size === 0 || !shouldUseCmsBackend()) return 0;
+
+  const rows = await cmsBackendRequest("/api/site-images/orphans", {
+    label: "Fetch orphaned site images",
+  });
+  return deleteReviewedSiteImages(rows.filter(({id}) => uniqueIds.has(id)));
 }
 
 export async function deleteSiteImageByRef(imageRef) {
@@ -147,28 +157,19 @@ export async function deleteSiteImageByRef(imageRef) {
 
   const id = parseImageRef(imageRef);
   if (!id) return false;
-  await deleteSiteImagesByIds([id]);
-  return true;
+  return (await deleteSiteImagesByIds([id])) > 0;
 }
 
-/** Remove DB rows not referenced anywhere in current CMS overrides. */
-export async function cleanupOrphanedSiteImages(overrides = {}) {
-  if (!isSiteImagesConfigured()) return { removed: 0 };
+export async function cleanupOrphanedSiteImages(overrides = {}, candidateIds = null) {
+  if (!shouldUseCmsBackend() || candidateIds?.length === 0) return {removed: 0};
 
   const referenced = new Set(collectImageRefsFromOverrides(overrides));
-  let data = [];
-
-  if (!shouldUseCmsBackend()) return { removed: 0 };
-
-  data = await cmsBackendRequest("/api/site-images/orphans", {
-    label: "Fetch site image ids",
+  const candidates = candidateIds === null ? null : new Set(candidateIds);
+  const rows = await cmsBackendRequest("/api/site-images/orphans", {
+    label: "Fetch orphaned site images",
   });
-
-  const orphanIds = (data ?? []).map((row) => row.id).filter((id) => !referenced.has(id));
-  if (!orphanIds.length) return { removed: 0 };
-
-  await deleteSiteImagesByIds(orphanIds);
-  return { removed: orphanIds.length };
+  const targets = rows.filter(({id}) => !referenced.has(id) && (!candidates || candidates.has(id)));
+  return {removed: await deleteReviewedSiteImages(targets)};
 }
 
 export async function fetchSiteImagesCatalog({ folder, limit = 60 } = {}) {
@@ -385,7 +386,7 @@ export async function optimizeReferencedSiteImages(overrides = {}, { onProgress 
         thumb_mime_type: result.thumb_mime_type,
         thumb_base64: result.thumb_base64,
         thumb_size_bytes: result.thumb_size_bytes,
-        updated_at: new Date().toISOString(),
+        expectedUpdatedAt: row.updated_at,
       };
 
       await cmsBackendRequest(`/api/site-images/${encodeURIComponent(row.id)}`, {

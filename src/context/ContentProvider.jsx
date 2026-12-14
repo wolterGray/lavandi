@@ -68,13 +68,14 @@ function mergeOverridesPatch(target, source) {
 export function ContentProvider({ children }) {
   const initialOverrides = useMemo(() => loadOverrides(), []);
   const overridesRef = useRef(initialOverrides);
+  const contentVersion = useRef();
   const [overrides, setOverrides] = useState(initialOverrides);
   const [cmsSyncing, setCmsSyncing] = useState(
     () => isCmsSyncConfigured && !hasUsableCachedCatalog(initialOverrides),
   );
   const [contentSaving, setContentSaving] = useState(false);
   const [syncError, setSyncError] = useState(null);
-  const [lastSyncedAt, setLastSyncedAt] = useState(null);
+  const [lastSyncedAt, setLastSyncedAt] = useState();
   const [imageCacheVersion, setImageCacheVersion] = useState(0);
 
   const content = useMemo(() => mergeContent(overrides), [overrides]);
@@ -91,11 +92,12 @@ export function ContentProvider({ children }) {
     fetchSiteContentFromSupabase()
       .then((remote) => {
         if (cancelled) return;
-        if (remote?.overrides && Object.keys(remote.overrides).length > 0) {
+        if (remote?.overrides && contentVersion.current === undefined) {
           overridesRef.current = remote.overrides;
           setOverrides(remote.overrides);
           saveOverrides(remote.overrides);
-          setLastSyncedAt(remote.updatedAt);
+          contentVersion.current = remote.updatedAt ?? null;
+          setLastSyncedAt(contentVersion.current);
         }
         setSyncError(null);
       })
@@ -165,37 +167,35 @@ export function ContentProvider({ children }) {
   }, [overrides, content.cosmetics]);
 
   const persistOverrides = useCallback(async (next, patch = null) => {
-    overridesRef.current = next;
-    setOverrides(next);
-    saveOverrides(next);
-
-    if (!isCmsSyncConfigured) return next;
+    if (!isCmsSyncConfigured) {
+      overridesRef.current = next;
+      setOverrides(next);
+      saveOverrides(next);
+      return next;
+    }
 
     setContentSaving(true);
     try {
-      let updatedAt;
-      let persistedOverrides = next;
-      if (patch) {
-        const data = await patchSiteContentInSupabase(patch);
-        updatedAt = data?.updatedAt ?? null;
-        if (data?.overrides) {
-          persistedOverrides = data.overrides;
-        }
-      } else {
-        updatedAt = await saveSiteContentToSupabase(next);
+      const expectedUpdatedAt = contentVersion.current;
+      if (expectedUpdatedAt === undefined) {
+        throw new Error("Обновите страницу, чтобы загрузить текущую версию контента.");
       }
-      if (persistedOverrides !== next) {
-        overridesRef.current = persistedOverrides;
-        setOverrides(persistedOverrides);
-        saveOverrides(persistedOverrides);
-      }
+      const result = patch
+        ? await patchSiteContentInSupabase(patch, expectedUpdatedAt)
+        : await saveSiteContentToSupabase(next, expectedUpdatedAt);
+      const persistedOverrides = result.overrides ?? next;
+      overridesRef.current = persistedOverrides;
+      setOverrides(persistedOverrides);
+      saveOverrides(persistedOverrides);
+      contentVersion.current = result.updatedAt;
+      setLastSyncedAt(result.updatedAt);
+      setSyncError(null);
+
       try {
-        await cleanupOrphanedSiteImages(persistedOverrides);
+        await cleanupOrphanedSiteImages(persistedOverrides, result.removedImageIds ?? []);
       } catch (error) {
         console.warn("Site image cleanup skipped after save:", error);
       }
-      setLastSyncedAt(updatedAt);
-      setSyncError(null);
       return persistedOverrides;
     } catch (error) {
       setSyncError(error.message ?? adminRu.sync.saveFailed);
@@ -241,19 +241,26 @@ export function ContentProvider({ children }) {
     [persistOverrides]
   );
 
-  const resetContent = useCallback(async () => {
-    clearOverrides();
-    overridesRef.current = {};
-    setOverrides({});
-
-    if (!isCmsSyncConfigured) return;
-
+  const resetContent = useCallback(async (expectedUpdatedAt) => {
     setContentSaving(true);
     try {
-      await clearSiteContentInSupabase();
-      await cleanupOrphanedSiteImages({});
-      setLastSyncedAt(new Date().toISOString());
+      const result = isCmsSyncConfigured
+        ? await clearSiteContentInSupabase(expectedUpdatedAt)
+        : null;
+      clearOverrides();
+      overridesRef.current = {};
+      setOverrides({});
       setSyncError(null);
+
+      if (result) {
+        contentVersion.current = result.updatedAt;
+        setLastSyncedAt(result.updatedAt);
+        try {
+          await cleanupOrphanedSiteImages({}, result.removedImageIds ?? []);
+        } catch (error) {
+          console.warn("Site image cleanup skipped after reset:", error);
+        }
+      }
     } catch (error) {
       setSyncError(error.message ?? adminRu.sync.clearFailed);
       throw error;

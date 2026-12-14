@@ -151,6 +151,7 @@ export default function AdminSettingsPage() {
   };
 
   const handleReset = async () => {
+    const expectedUpdatedAt = lastSyncedAt;
     const ok = await requestConfirm({
       title: "Сбросить контент?",
       message: "Удалить все переопределения контента?",
@@ -164,7 +165,7 @@ export default function AdminSettingsPage() {
     setMessage("");
 
     try {
-      await resetContent();
+      await resetContent(expectedUpdatedAt);
       setMessage(
         isSupabaseEnabled
           ? "Восстановлены данные по умолчанию, CRM backend очищен."

@@ -131,6 +131,8 @@ export async function cmsBackendRequest(path, options = {}) {
     headers: {
       "Content-Type": "application/json",
       Authorization: `Bearer ${token}`,
+      ...(options.idempotent ? {"Idempotency-Key": globalThis.crypto?.randomUUID?.() ??
+        `cms-${Date.now()}-${Math.random().toString(36).slice(2)}`} : {}),
       ...(options.headers || {}),
     },
   });
