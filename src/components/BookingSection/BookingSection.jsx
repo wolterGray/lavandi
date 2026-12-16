@@ -192,6 +192,24 @@ function getServiceDurations(service) {
   const options = service?.durations ?? (service?.time ?? []).map((minutes) => ({ minutes: Number(minutes) }));
   return options.filter(({ minutes }) => isBookableDuration(minutes));
 }
+function getBookingServiceOptions(services, bilingualServices, durationUnit) {
+  const options = services.map((service) => ({
+    ...service,
+    label: bilingualServices[service.slug] || service.title,
+  }));
+  const counts = new Map();
+  for (const { label } of options) counts.set(label, (counts.get(label) ?? 0) + 1);
+
+  return options.map((service) => {
+    if (counts.get(service.label) < 2 || !service.durations?.length) return service;
+    const durations = service.durations.map(({ minutes }) => minutes).join(", ");
+    const prices = service.durations.map(({ price }) => price);
+    const min = Math.min(...prices);
+    const max = Math.max(...prices);
+    const price = min === max ? min : `${min}–${max}`;
+    return { ...service, label: `${service.label} · ${durations} ${durationUnit} · ${price} zł` };
+  });
+}
 function normalizeSlotTime(value) { return String(value ?? "").trim().slice(0, 5); }
 function getSlotKey(slot) { return `${slot.startTime}|${slot.master}`; }
 const NORMALIZE_MASTER_DISPLAY = { "ольга": "Olha", "максим": "Max", "olga": "Olha", "max": "Max" };
@@ -279,6 +297,7 @@ export default function BookingSection({ isStandalone = false }) {
     if (bookingServicesByMaster) {
       return getMasterServices(bookingServicesByMaster).map((service) => ({
         ...service,
+        sourceTitle: service.title,
         title: localizedServices.find(({ slug }) => slug === service.slug)?.title || service.title,
       }));
     }
@@ -286,9 +305,14 @@ export default function BookingSection({ isStandalone = false }) {
     return localizedServices.filter((service) => allowed.includes(service.slug) && getServiceDurations(service).length);
   }, [bookingServicesByMaster, form.preferredMaster, localizedServices, servicesByMaster]);
 
+  const serviceOptions = useMemo(
+    () => getBookingServiceOptions(availableServices, bilingualServices, copy.durationUnit),
+    [availableServices, bilingualServices, copy.durationUnit],
+  );
   const selectedService = availableServices.find(({ slug }) => slug === form.serviceSlug) ?? null;
   const selectedServiceSlug = selectedService?.slug ?? "";
-  const selectedServiceApiName = EN_PL_SERVICES[selectedServiceSlug]?.split(" / ").at(-1) || selectedService?.title || "";
+  const selectedServiceApiName = selectedService?.sourceTitle ||
+    EN_PL_SERVICES[selectedServiceSlug]?.split(" / ").at(-1) || selectedService?.title || "";
   const durationOptions = useMemo(() => getServiceDurations(selectedService), [selectedService]);
   const selectedDuration = durationOptions.find(({ minutes }) => String(minutes) === form.durationMinutes);
   const selectedServiceId = selectedDuration?.serviceId;
@@ -583,7 +607,7 @@ export default function BookingSection({ isStandalone = false }) {
                   <Field className={!hasMaster ? "booking-field--disabled" : ""} id="booking-service" label={copy.service}>
                     <select id="booking-service" disabled={!hasMaster || !availableServices.length} value={form.serviceSlug} onChange={(event) => updateField("serviceSlug", event.target.value)}>
                       <option value="" disabled hidden>{hasMaster && !availableServices.length ? copy.noServices : copy.selectService}</option>
-                      {availableServices.map((service) => <option key={service.slug} value={service.slug}>{bilingualServices[service.slug] || service.title}</option>)}
+                      {serviceOptions.map((service) => <option key={service.slug} value={service.slug}>{service.label}</option>)}
                     </select>
                   </Field>
                   <fieldset className={`booking-field booking-duration ${!hasService ? "booking-field--disabled" : ""}`}>
