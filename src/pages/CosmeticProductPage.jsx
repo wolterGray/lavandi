@@ -224,7 +224,7 @@ function ProductOrderModal({ open, product, contact, onClose }) {
               </div>
               {deliveryMethod === "pickup" ? (
                 <p className="mt-3 rounded-card border border-border/50 bg-surface/70 px-4 py-3 text-sm leading-relaxed text-stone">
-                  NUAR<br />
+                  NUARR<br />
                   {contact?.street || "ul. Świętojerska 5/7"}<br />
                   {contact?.city || "00-236 Warszawa"}
                 </p>
@@ -309,7 +309,7 @@ export default function CosmeticProductPage({ product }) {
     url: pageUrl,
     sku: String(product.id),
     category: categoryLabel,
-    brand: { "@type": "Brand", name: product.brand || "NUAR" },
+    brand: { "@type": "Brand", name: product.brand || "NUARR" },
     offers: priceValue == null ? undefined : {
       "@type": "Offer",
       url: pageUrl,
@@ -319,7 +319,7 @@ export default function CosmeticProductPage({ product }) {
       itemCondition: "https://schema.org/NewCondition",
       seller: {
         "@type": "Organization",
-        name: "NUAR",
+        name: "NUARR",
       },
     },
   };

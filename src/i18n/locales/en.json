@@ -1,7 +1,7 @@
 {
   "meta": {
-    "title": "NUAR — Premium Massage in Warsaw | Relax & Restore",
-    "description": "NUAR: premium massages in central Warsaw. Book online and feel the difference from your very first visit."
+    "title": "NUARR — Premium Massage in Warsaw | Relax & Restore",
+    "description": "NUARR: premium massages in central Warsaw. Book online and feel the difference from your very first visit."
   },
   "nav": {
     "home": "Home",
@@ -20,8 +20,8 @@
     "mainNav": "Main navigation"
   },
   "hero": {
-    "eyebrow": "NUAR · Warsaw",
-    "welcome": "Welcome to NUAR",
+    "eyebrow": "NUARR · Warsaw",
+    "welcome": "Welcome to NUARR",
     "tagline": "Wellness begins within",
     "title": "Where your body finds balance again",
     "subtitle": "Premium massage in central Warsaw — calm, private, and led by experienced therapists.",
@@ -29,10 +29,10 @@
     "ctaSecondary": "View massages",
     "scroll": "Scroll",
     "scrollExplore": "Scroll to explore",
-    "imageAlt": "NUAR massage studio atmosphere in Warsaw"
+    "imageAlt": "NUARR massage studio atmosphere in Warsaw"
   },
   "intro": {
-    "text": "With an expert-led approach, NUAR meets you wherever you are on your wellness journey — whether you seek deep relaxation, sports recovery, or a restorative massage tailored to your body.",
+    "text": "With an expert-led approach, NUARR meets you wherever you are on your wellness journey — whether you seek deep relaxation, sports recovery, or a restorative massage tailored to your body.",
     "location": "Explore our restorative sanctuary in central Warsaw.",
     "studioLocation": "Warsaw, Poland"
   },
@@ -40,7 +40,7 @@
     "items": [
       {
         "img": "/massage/1.webp",
-        "title": "The NUAR atmosphere",
+        "title": "The NUARR atmosphere",
         "news": "Calm. Silence. Restoration — a space where your body finds balance again."
       },
       {
@@ -62,11 +62,11 @@
   "about": {
     "label": "Philosophy",
     "title": "A calm space for restoration",
-    "text": "NUAR is a private massage studio where technique meets presence. Each session is tailored to your body — unhurried, attentive, and designed to restore balance.",
+    "text": "NUARR is a private massage studio where technique meets presence. Each session is tailored to your body — unhurried, attentive, and designed to restore balance.",
     "location": "ul. Świętojerska 5/7 · Warsaw"
   },
   "trust": {
-    "label": "Why NUAR",
+    "label": "Why NUARR",
     "title": "Thoughtful care, every visit",
     "description": "Premium massage in the heart of Warsaw — with the calm atmosphere and professional standards you expect.",
     "items": [
@@ -93,7 +93,7 @@
     ]
   },
   "stats": {
-    "label": "NUAR in numbers",
+    "label": "NUARR in numbers",
     "title": "Experience you can trust",
     "description": "Years of care, thousands of guests, and a reputation built one visit at a time.",
     "items": [
@@ -137,7 +137,7 @@
   "signature": {
     "label": "Rituals",
     "title": "Selected rituals",
-    "description": "Three experiences that best reflect the NUAR philosophy — individual care, calm, and restoration."
+    "description": "Three experiences that best reflect the NUARR philosophy — individual care, calm, and restoration."
   },
   "services": {
     "label": "Menu",
@@ -177,7 +177,7 @@
       "supplements": "Supplements",
       "anti-cellulite": "Anti-cellulite care",
       "gift-certificates": "Gift certificates",
-      "nuar-premium": "NUAR premium products"
+      "nuar-premium": "NUARR premium products"
     },
     "categoriesShort": {
       "all": "All",
@@ -186,7 +186,7 @@
       "supplements": "Supplements",
       "anti-cellulite": "Anti-cellulite",
       "gift-certificates": "Gift cards",
-      "nuar-premium": "NUAR Premium"
+      "nuar-premium": "NUARR Premium"
     },
     "products": {
       "10940": {},
@@ -220,10 +220,10 @@
       {
         "eyebrow": "Our sanctuary",
         "title": "A Space Reimagined",
-        "text": "NUAR is a calm studio in the heart of Warsaw — where restorative massage, expert hands, and stillness come together.",
+        "text": "NUARR is a calm studio in the heart of Warsaw — where restorative massage, expert hands, and stillness come together.",
         "img": "/massage/1.webp",
         "link": "about",
-        "cta": "Discover NUAR →"
+        "cta": "Discover NUARR →"
       },
       {
         "eyebrow": "Expert practitioners",
@@ -241,20 +241,20 @@
     "description": "Calm, light, and care in the heart of Warsaw.",
     "close": "Close",
     "items": {
-      "studio": "NUAR studio interior",
+      "studio": "NUARR studio interior",
       "ambience": "Relaxing studio atmosphere",
-      "ritual": "Massage ritual at NUAR",
-      "space": "NUAR restoration space",
+      "ritual": "Massage ritual at NUARR",
+      "space": "NUARR restoration space",
       "classic": "Classic massage",
       "relax": "Relaxing massage",
-      "signature": "NUAR signature massage",
+      "signature": "NUARR signature massage",
       "sport": "Sports massage",
       "care": "Care treatment at the studio"
     }
   },
   "film": {
     "label": "Watch our film",
-    "title": "NUAR: A Sanctuary in Warsaw",
+    "title": "NUARR: A Sanctuary in Warsaw",
     "caption": "Step inside our studio — calm, light, and restorative.",
     "play": "Play film"
   },
@@ -272,7 +272,7 @@
       {
         "id": "rituals",
         "title": "Signature rituals",
-        "text": "Three experiences that best reflect the NUAR philosophy — individual care, calm, and deep restoration for body and mind.",
+        "text": "Three experiences that best reflect the NUARR philosophy — individual care, calm, and deep restoration for body and mind.",
         "cta": "Explore rituals →"
       },
       {
@@ -305,7 +305,7 @@
       },
       {
         "category": "First visit",
-        "title": "What to expect at NUAR",
+        "title": "What to expect at NUARR",
         "excerpt": "A calm studio, a brief consultation, and a session tailored to your needs — from the moment you arrive."
       },
       {
@@ -327,7 +327,7 @@
   },
   "team": {
     "label": "Team",
-    "title": "Nuar people",
+    "title": "Nuarr people",
     "description": "Professionals you trust with your body — with experience, intuition and an individual approach.",
     "learnMore": "Learn more",
     "learnMoreAbout": "Learn more about {{name}}",
@@ -382,9 +382,9 @@
   },
   "visit": {
     "label": "Visit",
-    "title": "Your path to NUAR",
+    "title": "Your path to NUARR",
     "description": "How to find us and what to expect.",
-    "mapTitle": "Directions — NUAR, ul. Świętojerska 5/7, Warsaw",
+    "mapTitle": "Directions — NUARR, ul. Świętojerska 5/7, Warsaw",
     "steps": [
       {
         "id": "ritual",
@@ -417,7 +417,7 @@
         "answer": "Fastest via Booksy — choose a service, therapist, and convenient time. You can also call +48 452 402 006."
       },
       {
-        "question": "Where is NUAR studio located?",
+        "question": "Where is NUARR studio located?",
         "answer": "In central Warsaw at ul. Świętojerska 5/7 (00-236). A few minutes' walk from Ratusz Arsenał metro."
       },
       {
@@ -498,7 +498,7 @@
     "description": "Premium massage studio in the heart of Warsaw. Harmony, restoration, and individual care.",
     "booksy": "5.0 · Booksy",
     "elevate": "Elevate the everyday",
-    "hashtag": "#NUAR",
+    "hashtag": "#NUARR",
     "instagramText": "Wellness begins within. Follow our studio in Warsaw for moments of calm, care, and restoration.",
     "followInstagram": "Follow us on Instagram",
     "menu": "Menu",
@@ -548,13 +548,13 @@
   "notFound": {
     "label": "404",
     "title": "Page not found",
-    "description": "Return to the homepage or browse the NUAR catalog.",
+    "description": "Return to the homepage or browse the NUARR catalog.",
     "catalog": "Catalog"
   },
   "cosmeticsPage": {
     "meta": {
-      "title": "Product Catalog — NUAR Warsaw | Wellness & Aromatherapy",
-      "description": "Browse the NUAR catalog — body care, oils, candles, incense, aromatherapy, and home rituals available at our Warsaw studio."
+      "title": "Product Catalog — NUARR Warsaw | Wellness & Aromatherapy",
+      "description": "Browse the NUARR catalog — body care, oils, candles, incense, aromatherapy, and home rituals available at our Warsaw studio."
     },
     "navLabel": "Catalog page navigation"
   },
@@ -564,11 +564,11 @@
     "productId": "Product ID",
     "volume": "Volume",
     "price": "Price",
-    "stock": "At NUAR",
+    "stock": "At NUARR",
     "contactPhone": "Call us",
     "meta": {
-      "title": "{{name}} — NUAR Catalog",
-      "descriptionFallback": "{{name}} — available at NUAR studio in Warsaw."
+      "title": "{{name}} — NUARR Catalog",
+      "descriptionFallback": "{{name}} — available at NUARR studio in Warsaw."
     }
   },
   "cosmeticsOrder": {
@@ -586,7 +586,7 @@
     "phone": "Phone",
     "quantity": "Quantity",
     "deliveryMethod": "Receiving method",
-    "pickup": "Pickup at NUAR",
+    "pickup": "Pickup at NUARR",
     "delivery": "Delivery",
     "payment": "Payment on receipt.",
     "comment": "Comment",
@@ -599,14 +599,14 @@
     "inStockNotice": "The product is in stock. We will contact you to confirm the order.",
     "partialNotice": "Part of the order will need to be ordered from the supplier. Preparation may take up to 72 hours.",
     "orderRequiredNotice": "This product is currently available to order. Preparation may take up to 72 hours. We will contact you to confirm the timing.",
-    "outOfStockNotice": "This product is not available at NUAR right now. Call us and we will let you know when it returns.",
-    "comingSoonNotice": "This product is coming to NUAR soon. Call us if you want to ask about the launch.",
+    "outOfStockNotice": "This product is not available at NUARR right now. Call us and we will let you know when it returns.",
+    "comingSoonNotice": "This product is coming to NUARR soon. Call us if you want to ask about the launch.",
     "thanksTitle": "Thank you!",
     "thanksBody": "We received your order request. We will contact you to confirm availability and pickup time.",
     "emailSubject": "Order {{orderId}} — {{product}}"
   },
   "servicePage": {
-    "location": "NUAR · Warsaw",
+    "location": "NUARR · Warsaw",
     "discount": "Currently up to -{{percent}}% off",
     "priceList": "Pricing",
     "book": "Book",
@@ -617,56 +617,56 @@
     "masaz-klasyczny": {
       "title": "Classic massage",
       "desc": "A proven method for relaxation and recovery. Eases tension, improves circulation, and releases muscles tailored to your needs.",
-      "seoTitle": "Classic Massage — NUAR Warsaw | Premium Massage",
-      "seoDescription": "Classic massage for relaxation and recovery in central Warsaw. Book online at NUAR, ul. Świętojerska 5/7."
+      "seoTitle": "Classic Massage — NUARR Warsaw | Premium Massage",
+      "seoDescription": "Classic massage for relaxation and recovery in central Warsaw. Book online at NUARR, ul. Świętojerska 5/7."
     },
     "masaz-sportowy": {
       "title": "Sports massage",
       "desc": "Intensive massage supporting recovery after exertion. Reduces muscle tension, improves flexibility, and helps prevent injury.",
-      "seoTitle": "Sports Massage — NUAR Warsaw | Premium Massage",
-      "seoDescription": "Sports massage for recovery and performance in Warsaw. Book online at NUAR."
+      "seoTitle": "Sports Massage — NUARR Warsaw | Premium Massage",
+      "seoDescription": "Sports massage for recovery and performance in Warsaw. Book online at NUARR."
     },
     "masaz-relaksacyjny": {
       "title": "Relaxing massage",
       "desc": "A gentle massage that reduces stress and tension. Fluid, rhythmic movements bring body and mind into deep relaxation.",
-      "seoTitle": "Relaxing Massage — NUAR Warsaw | Premium Massage",
-      "seoDescription": "Relaxing massage in central Warsaw. Book your session at NUAR online."
+      "seoTitle": "Relaxing Massage — NUARR Warsaw | Premium Massage",
+      "seoDescription": "Relaxing massage in central Warsaw. Book your session at NUARR online."
     },
     "masaz-limfatyczny": {
       "title": "Lymphatic massage",
       "desc": "Therapy supporting the lymphatic system. Helps reduce swelling, improves lymph flow, and supports detoxification.",
-      "seoTitle": "Lymphatic Massage — NUAR Warsaw | Premium Massage",
-      "seoDescription": "Lymphatic drainage massage in Warsaw. Book at NUAR, ul. Świętojerska 5/7."
+      "seoTitle": "Lymphatic Massage — NUARR Warsaw | Premium Massage",
+      "seoDescription": "Lymphatic drainage massage in Warsaw. Book at NUARR, ul. Świętojerska 5/7."
     },
     "masaz-antycellulitowy": {
       "title": "Anti-cellulite massage",
       "desc": "A firming treatment that improves circulation. Effectively supports cellulite reduction and restores skin smoothness.",
-      "seoTitle": "Anti-cellulite Massage — NUAR Warsaw",
-      "seoDescription": "Anti-cellulite massage in Warsaw. Book online at NUAR."
+      "seoTitle": "Anti-cellulite Massage — NUARR Warsaw",
+      "seoDescription": "Anti-cellulite massage in Warsaw. Book online at NUARR."
     },
     "masaz-twarzy-i-glowy": {
       "title": "Face & head massage",
       "desc": "A relaxing massage easing tension in the head and face. Improves circulation, reduces stress, and supports wellbeing.",
-      "seoTitle": "Face & Head Massage — NUAR Warsaw",
-      "seoDescription": "Face and head massage in central Warsaw. Book at NUAR."
+      "seoTitle": "Face & Head Massage — NUARR Warsaw",
+      "seoDescription": "Face and head massage in central Warsaw. Book at NUARR."
     },
     "masaz-autorski": {
       "title": "Signature massage",
       "desc": "Individually tailored massage combining classic, relaxing, and sports techniques. Ideal for deep relaxation and recovery.",
-      "seoTitle": "Signature Massage — NUAR Warsaw | Premium Massage",
-      "seoDescription": "NUAR signature massage in Warsaw. A bespoke experience. Book online."
+      "seoTitle": "Signature Massage — NUARR Warsaw | Premium Massage",
+      "seoDescription": "NUARR signature massage in Warsaw. A bespoke experience. Book online."
     },
     "masaz-dla-dzieci": {
       "title": "Children's massage",
       "desc": "Gentle massage supporting recovery and stress relief for active children and teens. Safe and beneficial. Ages 5–18.",
-      "seoTitle": "Children's Massage — NUAR Warsaw",
-      "seoDescription": "Children's massage in Warsaw. Gentle and professional care at NUAR."
+      "seoTitle": "Children's Massage — NUARR Warsaw",
+      "seoDescription": "Children's massage in Warsaw. Gentle and professional care at NUARR."
     },
     "masaz-dla-dwojga": {
       "title": "Massage for two",
       "desc": "An exceptional relaxation ritual for two in the ambient atmosphere of our salon.",
-      "seoTitle": "Massage for two — NUAR Warsaw | Premium massage",
-      "seoDescription": "Couples massage in Warsaw. An exceptional ritual for two at NUAR, 5/7 Świętojerska St."
+      "seoTitle": "Massage for two — NUARR Warsaw | Premium massage",
+      "seoDescription": "Couples massage in Warsaw. An exceptional ritual for two at NUARR, 5/7 Świętojerska St."
     }
   }
 }

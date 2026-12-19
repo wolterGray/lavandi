@@ -471,7 +471,7 @@ export default function AdminGalleryPage() {
       <div className="flex flex-col gap-1.5 rounded-card border border-gold/20 bg-gradient-to-r from-gold/[0.07] via-surface/60 to-surface/40 p-4 text-xs leading-relaxed text-stone">
         <div className="flex items-center gap-2 font-semibold text-milk">
           <Sparkles className="h-3.5 w-3.5 text-gold shrink-0" />
-          <span>Как устроена галерея NUAR на сайте:</span>
+          <span>Как устроена галерея NUARR на сайте:</span>
         </div>
         <p className="text-muted">
           <strong className="text-gold">Фото №1</strong> отображается как большая главная плитка (2×2).

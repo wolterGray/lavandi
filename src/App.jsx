@@ -43,7 +43,7 @@ function AdminLoader() {
 function PublicLoader() {
   return (
     <div className="flex min-h-screen w-full items-center justify-center bg-void text-xs font-bold uppercase tracking-[0.12em] text-gold">
-      NUAR
+      NUARR
     </div>
   );
 }

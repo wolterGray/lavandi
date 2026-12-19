@@ -14,8 +14,8 @@ export default function HelmetSEO() {
   const schema = {
     "@context": "https://schema.org",
     "@type": "LocalBusiness",
-    name: "NUAR Massage",
-    image: `${SITE_URL}/logo_nuar.PNG`,
+    name: "NUARR Massage",
+    image: `${SITE_URL}/logo-nuarr.png`,
     description,
     address: {
       "@type": "PostalAddress",

@@ -15,7 +15,7 @@ const LINKS = [
   { to: "/admin/reviews", title: "Отзывы", desc: "Отзывы гостей" },
   { to: "/admin/about", title: "Философия", desc: "Секция «О нас» — текст и фото" },
   { to: "/admin/trust", title: "Доверие", desc: "Пять карточек доверия" },
-  { to: "/admin/stats", title: "Статистика", desc: "Цифры NUAR в числах" },
+  { to: "/admin/stats", title: "Статистика", desc: "Цифры NUARR в числах" },
   { to: "/admin/team", title: "Команда", desc: "Персонал — фото, роли, биографии" },
   { to: "/admin/faq", title: "FAQ", desc: "Часто задаваемые вопросы" },
   { to: "/admin/contact", title: "Контакты", desc: "Адрес, телефон, карта" },
@@ -62,8 +62,8 @@ export default function AdminDashboardPage() {
         title="Главная панель"
         description={
           isSupabaseEnabled
-            ? "Редактируйте секции сайта NUAR. Изменения сохраняются в CRM backend и видны всем посетителям."
-            : "Редактируйте все секции сайта NUAR. Изменения сохраняются локально — подключите CRM backend для синхронизации с продакшеном."
+            ? "Редактируйте секции сайта NUARR. Изменения сохраняются в CRM backend и видны всем посетителям."
+            : "Редактируйте все секции сайта NUARR. Изменения сохраняются локально — подключите CRM backend для синхронизации с продакшеном."
         }
       />
 

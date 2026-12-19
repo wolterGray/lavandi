@@ -64,7 +64,7 @@ export default function Footer({ navItems = [], linkToHome = false, transparent 
         </div>
       </Container>
       <div className="border-t border-white/10 py-6 text-center text-xs text-white/50">
-        © {new Date().getFullYear()} NUAR. {t("footer.copyright")}
+        © {new Date().getFullYear()} NUARR. {t("footer.copyright")}
       </div>
     </footer>
   );

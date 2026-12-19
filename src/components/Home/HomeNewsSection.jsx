@@ -36,7 +36,7 @@ export default function HomeNewsSection() {
       <div className="mx-auto max-w-6xl">
         <div className="mb-6 flex items-end justify-between gap-4">
           <div>
-            <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-gold">NUAR</p>
+            <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-gold">NUARR</p>
             <h2 id="home-news-title" className="mt-2 font-display text-2xl text-ink md:text-3xl">
               {sectionLabel}
             </h2>

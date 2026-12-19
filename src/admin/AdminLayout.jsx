@@ -64,7 +64,7 @@ function AdminLayoutInner() {
         <aside className="border-b border-border/60 bg-surface lg:w-64 lg:shrink-0 lg:border-b-0 lg:border-r">
           <div className="flex items-center justify-between px-5 py-5 lg:block">
             <div>
-              <p className="text-xs font-semibold text-gold">NUAR CMS</p>
+              <p className="text-xs font-semibold text-gold">NUARR CMS</p>
               <h1 className="mt-1 text-lg font-semibold">{adminRu.nav.adminTitle}</h1>
             </div>
             <div className="mt-2 flex flex-wrap gap-2 lg:mt-3">

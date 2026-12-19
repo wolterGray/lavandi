@@ -271,13 +271,13 @@ export function buildCosmeticOrderMailto(email, t, product, order) {
     `Quantity: ${order.quantity}`,
     `Unit price: ${unitPrice || "-"}`,
     `Total: ${total || "-"}`,
-    `Current NUAR stock: ${availability.stock}`,
+    `Current NUARR stock: ${availability.stock}`,
     `Product status: ${availability.status}`,
   ];
 
   if (availability.shortage > 0) {
     lines.push(`Ordered: ${order.quantity} pcs.`);
-    lines.push(`In NUAR stock: ${availability.stock} pcs.`);
+    lines.push(`In NUARR stock: ${availability.stock} pcs.`);
     lines.push(`To order from supplier: ${availability.shortage} pcs.`);
   }
 

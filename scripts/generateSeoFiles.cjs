@@ -51,9 +51,8 @@ async function generateSitemap(snapshot) {
 
 async function generateRobots() {
   const content = await generateRobotstxt({
-    policy: [{ userAgent: "*", allow: "/", disallow: ["/admin", "/admin/", "/club/"] }],
+    policy: [{ userAgent: "*", allow: "/", disallow: ["/admin", "/club/"] }],
     sitemap: `${BASE_URL}/sitemap.xml`,
-    host: BASE_URL,
   });
   writeFileSync(path.join(ROOT, "public/robots.txt"), content);
 }

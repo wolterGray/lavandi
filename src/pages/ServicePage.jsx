@@ -68,7 +68,7 @@ export default function ServicePage({ service }) {
             "@type": "Service",
             name: service.title,
             description: service.desc,
-            provider: { "@type": "LocalBusiness", name: "NUAR", url: SITE_URL },
+            provider: { "@type": "LocalBusiness", name: "NUARR", url: SITE_URL },
             areaServed: "Warszawa",
             image: resolveOgImage(service.img),
           })}

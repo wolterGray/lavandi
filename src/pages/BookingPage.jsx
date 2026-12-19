@@ -31,10 +31,10 @@ export default function BookingPage() {
     <div className="booking-page relative flex min-h-screen flex-col overflow-x-hidden text-[#f7f1f3]">
       <Helmet>
         <html lang={lang === "uk" ? "uk" : lang} />
-        <title>Online Booking | Rezerwacja wizyty — NUAR Warszawa</title>
+        <title>Online Booking | Rezerwacja wizyty — NUARR Warszawa</title>
         <meta
           name="description"
-          content="Book your massage appointment at NUAR online. Choose your specialist, massage ritual, and convenient time."
+          content="Book your massage appointment at NUARR online. Choose your specialist, massage ritual, and convenient time."
         />
         <meta name="robots" content="noindex, follow" />
         <link rel="canonical" href={`${SITE_URL}/booking`} />

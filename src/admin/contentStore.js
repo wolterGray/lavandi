@@ -3,6 +3,7 @@ import galleryDefault from "../data/gallery.json";
 import cosmeticsDefault from "../data/cosmetics.json";
 import { DEFAULT_FEATURED_COSMETIC_IDS } from "../components/CosmeticsSection/cosmeticsShared";
 import { siteDefaults, CMS_AUTHOR_LANG } from "../admin/siteContent";
+import { updateCmsStudioBrand } from "../utils/studioBrand.mjs";
 
 export const CONTENT_STORAGE_KEY = "nuar_content_overrides";
 
@@ -24,7 +25,7 @@ export function hasUsableCachedCatalog(overrides = {}) {
 export function loadOverrides() {
   try {
     const raw = localStorage.getItem(CONTENT_STORAGE_KEY);
-    return raw ? JSON.parse(raw) : {};
+    return raw ? updateCmsStudioBrand(JSON.parse(raw)) : {};
   } catch {
     return {};
   }
@@ -92,7 +93,7 @@ export function exportContentBundle(overrides = loadOverrides()) {
 
 export function importContentBundle(raw) {
   const parsed = typeof raw === "string" ? JSON.parse(raw) : raw;
-  const overrides = parsed.overrides ?? parsed;
+  const overrides = updateCmsStudioBrand(parsed.overrides ?? parsed);
   saveOverrides(overrides);
   return mergeContent(overrides);
 }

@@ -34,9 +34,9 @@ function cleanText(value) {
 
 function appendLocation(description) {
   const text = cleanText(description);
-  if (!text) return "Masaż premium w NUAR w centrum Warszawy, ul. Świętojerska 5/7.";
+  if (!text) return "Masaż premium w NUARR w centrum Warszawy, ul. Świętojerska 5/7.";
   if (/warszaw|świętojersk/i.test(text)) return text;
-  return `${text} NUAR, centrum Warszawy, ul. Świętojerska 5/7.`;
+  return `${text} NUARR, centrum Warszawy, ul. Świętojerska 5/7.`;
 }
 
 function mergePolishServices(services, overrides, localPolish) {
@@ -49,7 +49,7 @@ function mergePolishServices(services, overrides, localPolish) {
       ...service,
       title,
       desc,
-      seoTitle: cleanText(cms.seoTitle) || `${title} — NUAR Warszawa | Masaż premium`,
+      seoTitle: cleanText(cms.seoTitle) || `${title} — NUARR Warszawa | Masaż premium`,
       seoDescription: cleanText(cms.seoDescription) || appendLocation(desc),
     };
   });
@@ -135,7 +135,8 @@ async function fetchSeoSnapshot() {
     throw new Error("SEO snapshot: CRM response does not contain published cosmetics");
   }
 
-  return buildSnapshot(overrides, {
+  const { updateCmsStudioBrand } = await import("../src/utils/studioBrand.mjs");
+  return buildSnapshot(updateCmsStudioBrand(overrides), {
     source: backendUrl,
     updatedAt: payload?.data?.updatedAt || null,
     sectionUpdatedAt: overrides?._adminMeta?.sections || {},

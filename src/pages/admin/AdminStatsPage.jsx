@@ -33,7 +33,7 @@ export default function AdminStatsPage() {
 
   return (
     <>
-      <AdminPageHeader title={adminRu.nav.stats} description="Цифры в секции «NUAR в числах»." />
+      <AdminPageHeader title={adminRu.nav.stats} description="Цифры в секции «NUARR в числах»." />
 
       <LangTabs activeLang={activeLang} onChange={setActiveLang} />
 

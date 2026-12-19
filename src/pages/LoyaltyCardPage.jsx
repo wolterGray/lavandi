@@ -7,7 +7,7 @@ import "./LoyaltyCardPage.css";
 const BACKEND_URL =
   import.meta.env.VITE_CRM_BACKEND_URL || "https://api.nuarr.pl";
 const REVIEW_URL = "https://g.page/r/CZGwQdcksfMuEAE/review";
-const MAPS_URL = "https://maps.google.com/?q=NUAR%20Warszawa";
+const MAPS_URL = "https://maps.google.com/?q=NUARR%20Warszawa";
 const DESIGN_TIMEOUT_MS = 2500;
 
 const localTierBackgrounds = {
@@ -50,7 +50,7 @@ const fallbackTierDesign = {
       "linear-gradient(112deg, transparent 0%, rgba(255,255,255,.08) 42%, transparent 54%), radial-gradient(circle at 82% 18%, rgba(212,189,130,.2), transparent 28%), linear-gradient(135deg, #090a0b, #303232 48%, #111 100%)",
     inkGradient:
       "linear-gradient(92deg, rgba(255,243,204,.92), rgba(212,189,130,.9) 42%, rgba(165,128,64,.88) 74%, rgba(255,230,156,.78))",
-    label: "NUAR MEMBER",
+    label: "NUARR MEMBER",
     shine: { color: "rgba(212,189,130,.18)", duration: "8.5s", rotate: "14deg" },
     text: "#f5f0e6",
   },
@@ -61,7 +61,7 @@ const fallbackTierDesign = {
       "linear-gradient(102deg, rgba(255,255,255,.08) 0%, transparent 18%, rgba(255,255,255,.32) 42%, transparent 54%, rgba(255,255,255,.1) 100%), radial-gradient(circle at 82% 18%, rgba(220,227,238,.26), transparent 30%), linear-gradient(135deg, #0c0f12, #8a939c 40%, #333b43 62%, #101317)",
     inkGradient:
       "linear-gradient(94deg, rgba(255,255,255,.92), rgba(214,223,235,.76) 46%, rgba(134,148,164,.82) 74%, rgba(246,249,255,.76))",
-    label: "NUAR SILVER",
+    label: "NUARR SILVER",
     shine: { color: "rgba(225,235,245,.2)", duration: "7.6s", rotate: "-14deg" },
     text: "#f6f8fb",
   },
@@ -72,7 +72,7 @@ const fallbackTierDesign = {
       "linear-gradient(110deg, rgba(255,236,178,.08) 0%, transparent 20%, rgba(255,225,139,.34) 43%, transparent 56%, rgba(164,111,36,.22) 100%), radial-gradient(circle at 80% 18%, rgba(241,206,123,.3), transparent 30%), linear-gradient(135deg, #170c04, #9b6f2f 42%, #4a2a0e 64%, #090604)",
     inkGradient:
       "linear-gradient(92deg, rgba(255,241,189,.98), rgba(255,213,112,.82) 42%, rgba(161,99,24,.84) 74%, rgba(255,229,146,.88))",
-    label: "NUAR GOLD",
+    label: "NUARR GOLD",
     shine: { color: "rgba(255,205,90,.22)", duration: "8.2s", rotate: "9deg" },
     text: "#fff5dc",
   },
@@ -83,7 +83,7 @@ const fallbackTierDesign = {
       "radial-gradient(ellipse at 28% 24%, rgba(255,255,255,.18), transparent 18%), radial-gradient(ellipse at 78% 72%, rgba(166,220,255,.16), transparent 22%), radial-gradient(circle at 50% 46%, rgba(204,235,255,.18), transparent 34%), linear-gradient(122deg, transparent 0%, rgba(255,255,255,.26) 34%, transparent 46%, rgba(166,220,255,.18) 70%, transparent 100%), linear-gradient(135deg, #02060c, #31485a 45%, #122334 68%, #05070d)",
     inkGradient:
       "linear-gradient(94deg, rgba(255,255,255,.94), rgba(204,233,255,.72) 44%, rgba(101,164,210,.82) 72%, rgba(239,249,255,.82))",
-    label: "NUAR DIAMOND",
+    label: "NUARR DIAMOND",
     shine: { color: "rgba(170,225,255,.24)", duration: "6.8s", rotate: "31deg" },
     text: "#f7fbff",
   },
@@ -94,7 +94,7 @@ const fallbackTierDesign = {
       "radial-gradient(circle at 50% 46%, rgba(42,32,74,.6), transparent 34%), radial-gradient(circle at 76% 12%, rgba(215,164,109,.08), transparent 28%), radial-gradient(circle at 12% 88%, rgba(83,35,96,.2), transparent 34%), linear-gradient(135deg, #070414, #151027 46%, #0b0718 74%, #03020a)",
     inkGradient:
       "linear-gradient(92deg, rgba(255,236,174,.98), rgba(226,173,86,.92) 34%, rgba(124,74,22,.94) 66%, rgba(255,216,128,.88))",
-    label: "NUAR ROYALTY",
+    label: "NUARR ROYALTY",
     shine: { color: "rgba(143,67,214,.22)", duration: "9.4s", rotate: "-8deg" },
     text: "#f2c88b",
   },
@@ -111,7 +111,7 @@ const stringsByLanguage = {
     tabGifts: "Gifts",
     tabVisit: "Visit",
     subtitle: "Membership card",
-    title: "NUAR CLUB",
+    title: "NUARR CLUB",
     noVisit: "No active booking",
     nextVisit: "Next visit",
     route: "Route",
@@ -132,7 +132,7 @@ const stringsByLanguage = {
     tabGifts: "Prezenty",
     tabVisit: "Wizyta",
     subtitle: "Karta członkowska",
-    title: "NUAR CLUB",
+    title: "NUARR CLUB",
     noVisit: "Brak aktywnej wizyty",
     nextVisit: "Najbliższa wizyta",
     route: "Trasa",
@@ -153,7 +153,7 @@ const stringsByLanguage = {
     tabGifts: "Подарки",
     tabVisit: "Визит",
     subtitle: "Карта лояльности",
-    title: "NUAR CLUB",
+    title: "NUARR CLUB",
     noVisit: "Активной записи нет",
     nextVisit: "Ближайший визит",
     route: "Маршрут",
@@ -269,7 +269,7 @@ const getFirstName = (name) => {
 const getMemberSince = (card) => {
   const value = card?.createdAt || card?.issuedAt || card?.updatedAt;
   const date = value ? new Date(value) : new Date();
-  if (Number.isNaN(date.getTime())) return "Участник NUAR Club";
+  if (Number.isNaN(date.getTime())) return "Участник NUARR Club";
 
   const language = card?.cardLanguage || "ru";
   const locale = language === "pl" ? "pl-PL" : language === "en" ? "en-US" : "ru-RU";
@@ -286,7 +286,7 @@ function NuarClubCard({ card, design, target }) {
   const tier = String(card?.tier || "MEMBER").toUpperCase();
   const style = getTierDesign(design, tier);
   const TierIcon = tierIcons[tier] || ShieldCheck;
-  const name = card?.displayName || "NUAR Member";
+  const name = card?.displayName || "NUARR Member";
   const stamps = Math.min(6, Math.max(0, Number(card?.stamps) || 0));
   const visits = Math.max(0, Number(card?.lifetimeVisits) || 0);
   const isRewardReady = Boolean(card?.rewardAvailable) && stamps >= target;
@@ -320,7 +320,7 @@ function NuarClubCard({ card, design, target }) {
 
       <span className="nuar-public-card__topline">
         <span className="nuar-public-card__brand">
-          <strong>Nuar</strong>
+          <strong>Nuarr</strong>
           <small>{style.badge || tier}</small>
         </span>
       </span>
@@ -404,7 +404,7 @@ export default function LoyaltyCardPage() {
       document.head.appendChild(meta);
     }
     meta.setAttribute("content", "noindex, nofollow");
-    document.title = "NUAR Club";
+    document.title = "NUARR Club";
   }, []);
 
   useEffect(() => {
@@ -465,11 +465,11 @@ export default function LoyaltyCardPage() {
       <section className="loyalty-public-shell">
         <div className="loyalty-public-stack">
           <header className="loyalty-private-header">
-            <a className="loyalty-private-logo" href="/" aria-label="NUAR">
+            <a className="loyalty-private-logo" href="/" aria-label="NUARR">
               <span className="loyalty-private-monogram">NR</span>
               <span className="loyalty-private-divider" />
               <span>
-                <strong>NUAR</strong>
+                <strong>NUARR</strong>
                 <small>PRIVATE CLUB</small>
               </span>
             </a>
@@ -491,7 +491,7 @@ export default function LoyaltyCardPage() {
             <section className="loyalty-private-hero">
               <div className="loyalty-private-hero-copy">
                 <p>Добро пожаловать, {firstName}</p>
-                <h1>NUAR {tierName}</h1>
+                <h1>NUARR {tierName}</h1>
                 <span>
                   <ShieldCheck size={16} />
                   {getMemberSince(card)}
@@ -510,7 +510,7 @@ export default function LoyaltyCardPage() {
               </div>
             ) : null}
 
-            <div className="loyalty-public-tabs" aria-label="NUAR Club">
+            <div className="loyalty-public-tabs" aria-label="NUARR Club">
               {[
                 ["card", strings.tabCard, CreditCard],
                 ["visit", strings.tabVisit, CalendarDays],
@@ -540,7 +540,7 @@ export default function LoyaltyCardPage() {
                         <span>Следующий сундук</span>
                         <h2>{getChestTitle(tier)}</h2>
                         <i aria-hidden="true"><Gift size={15} /></i>
-                        <p>Каждые {target} завершённых визитов вы получаете сундук с подарками от NUAR.</p>
+                        <p>Каждые {target} завершённых визитов вы получаете сундук с подарками от NUARR.</p>
                       </div>
                       <div className="loyalty-private-chest-art">
                         <img src={chestImage} alt="" />
@@ -552,7 +552,7 @@ export default function LoyaltyCardPage() {
                       <div>
                         <Crown size={34} strokeWidth={1.35} />
                         <span>Ваш статус: <strong>{tierName}</strong></span>
-                        <small>{nextTier === "ROYALTY" && tier === "ROYAL" ? "Максимальный уровень NUAR Club" : `${Math.max(0, Number(card?.lifetimeVisits) || 0)} визитов · следующий уровень: ${nextTier}`}</small>
+                        <small>{nextTier === "ROYALTY" && tier === "ROYAL" ? "Максимальный уровень NUARR Club" : `${Math.max(0, Number(card?.lifetimeVisits) || 0)} визитов · следующий уровень: ${nextTier}`}</small>
                       </div>
                       <a href={BOOKSY_URL} rel="noreferrer" target="_blank">
                         Подробнее о статусах
@@ -561,7 +561,7 @@ export default function LoyaltyCardPage() {
                     </section>
 
                     <footer className="loyalty-private-thanks">
-                      Спасибо, что выбираете NUAR.<br />Мы ценим ваше доверие.
+                      Спасибо, что выбираете NUARR.<br />Мы ценим ваше доверие.
                     </footer>
                   </>
                 ) : null}

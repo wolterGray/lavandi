@@ -5,7 +5,7 @@ const { readSnapshot } = require("./seoBuildData.cjs");
 const ROOT = path.resolve(__dirname, "..");
 const DIST = path.join(ROOT, "dist");
 const SITE_URL = "https://nuarr.pl";
-const HOME_TITLE = "Masaż Warszawa – NUAR | Masaż premium w centrum Warszawy";
+const HOME_TITLE = "Masaż Warszawa – NUARR | Masaż premium w centrum Warszawy";
 const HOME_DESCRIPTION =
   "Masaż premium w centrum Warszawy przy ul. Świętojerskiej 5/7. Wybierz masaż klasyczny, relaksacyjny, sportowy lub rytuał dla dwojga i zarezerwuj online.";
 
@@ -56,7 +56,7 @@ function replaceHead(html, { title, description, canonical, image, robots = "ind
     .replace("</head>", `  ${tags}\n</head>`);
 }
 
-function fallbackMarkup({ eyebrow = "NUAR · Warszawa", heading, text, links = [] }) {
+function fallbackMarkup({ eyebrow = "NUARR · Warszawa", heading, text, links = [] }) {
   return `<main id="seo-fallback" style="min-height:100vh;background:#08060c;color:#e5dfd8;padding:clamp(32px,8vw,96px);font-family:Arial,sans-serif">
     <div style="max-width:960px;margin:0 auto">
       <p style="color:#b8956b;text-transform:uppercase;letter-spacing:.14em">${escapeHtml(eyebrow)}</p>
@@ -82,7 +82,7 @@ function productText(product, productTexts) {
   const cms = productTexts?.[product.id] || {};
   return {
     name: cms.name || pl.name || product.name || product.title || `Produkt ${product.id}`,
-    description: cms.description || pl.description || product.description || "Produkt dostępny w studio NUAR w centrum Warszawy.",
+    description: cms.description || pl.description || product.description || "Produkt dostępny w studio NUARR w centrum Warszawy.",
   };
 }
 
@@ -101,8 +101,8 @@ function uniqueProductCopies(cosmetics, productTexts) {
         ...copy,
         heading: duplicate ? `${copy.name} (${product.id})` : copy.name,
         title: duplicate
-          ? `${copy.name} (${product.id}) – Katalog NUAR Warszawa`
-          : `${copy.name} – Katalog NUAR Warszawa`,
+          ? `${copy.name} (${product.id}) – Katalog NUARR Warszawa`
+          : `${copy.name} – Katalog NUARR Warszawa`,
       },
     };
   });
@@ -114,7 +114,7 @@ const PRODUCT_CATEGORY_LABELS_PL = {
   "supplements": "Suplementy diety",
   "anti-cellulite": "Pielęgnacja antycellulitowa",
   "gift-certificates": "Bony podarunkowe",
-  "nuar-premium": "Produkty premium NUAR",
+  "nuar-premium": "Produkty premium NUARR",
 };
 
 const LEGACY_CATEGORY_MAP = {
@@ -182,14 +182,14 @@ async function main() {
     description: HOME_DESCRIPTION,
     canonical: `${SITE_URL}/`,
     markup: fallbackMarkup({
-      heading: "Profesjonalny masaż w Warszawie — NUAR Massage",
+      heading: "Profesjonalny masaż w Warszawie — NUARR Massage",
       text: HOME_DESCRIPTION,
       links: [...serviceLinks, { href: "/booking", label: "Rezerwacja online" }, { href: "/katalog", label: "Katalog" }],
     }),
     schema: {
       "@context": "https://schema.org",
       "@type": "LocalBusiness",
-      name: "NUAR Massage",
+      name: "NUARR Massage",
       url: SITE_URL,
       image: `${SITE_URL}/og-image.jpg`,
       telephone: "+48 452 402 006",
@@ -206,12 +206,12 @@ async function main() {
   for (const service of services) {
     const canonical = `${SITE_URL}/uslugi/${service.slug}`;
     writeRoute(`/uslugi/${service.slug}`, renderPage(template, {
-      title: service.seoTitle || `${service.title} – NUAR Warszawa`,
+      title: service.seoTitle || `${service.title} – NUARR Warszawa`,
       description: service.seoDescription || service.desc,
       canonical,
       image: absoluteUrl(service.img),
       markup: fallbackMarkup({
-        eyebrow: "Usługi masażu · NUAR Warszawa",
+        eyebrow: "Usługi masażu · NUARR Warszawa",
         heading: service.title,
         text: service.desc,
         links: [{ href: "/booking", label: "Zarezerwuj wizytę" }, { href: "/#services", label: "Wszystkie masaże" }],
@@ -224,19 +224,19 @@ async function main() {
         url: canonical,
         image: absoluteUrl(service.img),
         areaServed: "Warszawa",
-        provider: { "@type": "LocalBusiness", name: "NUAR Massage", url: SITE_URL },
+        provider: { "@type": "LocalBusiness", name: "NUARR Massage", url: SITE_URL },
       },
     }));
   }
 
-  const catalogTitle = "Katalog produktów – NUAR Warszawa | Wellness i aromaterapia";
-  const catalogDescription = "Kosmetyki, olejki, świece, aromaterapia i produkty do domowych rytuałów dostępne w studio NUAR w Warszawie.";
+  const catalogTitle = "Katalog produktów – NUARR Warszawa | Wellness i aromaterapia";
+  const catalogDescription = "Kosmetyki, olejki, świece, aromaterapia i produkty do domowych rytuałów dostępne w studio NUARR w Warszawie.";
   writeRoute("/katalog", renderPage(template, {
     title: catalogTitle,
     description: catalogDescription,
     canonical: `${SITE_URL}/katalog`,
     markup: fallbackMarkup({
-      heading: "Katalog produktów NUAR",
+      heading: "Katalog produktów NUARR",
       text: catalogDescription,
       links: [
         ...productCopies.map(({ product, copy }) => ({ href: `/katalog/${product.id}`, label: copy.heading })),
@@ -246,7 +246,7 @@ async function main() {
     schema: {
       "@context": "https://schema.org",
       "@type": "ItemList",
-      name: "Katalog produktów NUAR",
+      name: "Katalog produktów NUARR",
       itemListElement: productCopies.map(({ product, copy }, index) => ({
         "@type": "ListItem",
         position: index + 1,
@@ -269,7 +269,7 @@ async function main() {
       url: canonical,
       sku: String(product.id),
       category: categoryLabel,
-      brand: { "@type": "Brand", name: product.brand || "NUAR" },
+      brand: { "@type": "Brand", name: product.brand || "NUARR" },
       ...(priceValue == null ? {} : {
         offers: {
           "@type": "Offer",
@@ -280,7 +280,7 @@ async function main() {
           itemCondition: "https://schema.org/NewCondition",
           seller: {
             "@type": "Organization",
-            name: "NUAR",
+            name: "NUARR",
           },
         },
       }),
@@ -292,7 +292,7 @@ async function main() {
       canonical,
       image: absoluteUrl(product.image || product.img || product.images?.[0]),
       markup: fallbackMarkup({
-        eyebrow: "Katalog NUAR",
+        eyebrow: "Katalog NUARR",
         heading: copy.heading,
         text: copy.description,
         links: [{ href: "/katalog", label: "Wróć do katalogu" }],
@@ -302,15 +302,15 @@ async function main() {
   }
 
   writeRoute("/booking", renderPage(template, {
-    title: "Rezerwacja online – NUAR Massage Warszawa",
-    description: "Wybierz masaż, specjalistę oraz dogodny termin wizyty w NUAR Massage w Warszawie.",
+    title: "Rezerwacja online – NUARR Massage Warszawa",
+    description: "Wybierz masaż, specjalistę oraz dogodny termin wizyty w NUARR Massage w Warszawie.",
     canonical: `${SITE_URL}/booking`,
     robots: "noindex,follow",
-    markup: fallbackMarkup({ heading: "Rezerwacja wizyty w NUAR", text: "Wybierz specjalistę, masaż i dogodny termin wizyty." }),
+    markup: fallbackMarkup({ heading: "Rezerwacja wizyty w NUARR", text: "Wybierz specjalistę, masaż i dogodny termin wizyty." }),
   }));
 
   writeFileSync(path.join(DIST, "404.html"), renderPage(template, {
-    title: "Strona nie została znaleziona – NUAR",
+    title: "Strona nie została znaleziona – NUARR",
     description: "Żądana strona nie istnieje.",
     canonical: `${SITE_URL}/404`,
     robots: "noindex,nofollow",

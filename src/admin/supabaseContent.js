@@ -4,13 +4,15 @@ import {
   hasCmsBackendSession,
   isCmsBackendConfigured,
 } from "./cmsBackend";
+import { updateCmsStudioBrand } from "../utils/studioBrand.mjs";
 
 export async function fetchSiteContentFromSupabase() {
   if (!isCmsBackendConfigured) return null;
 
-  return cmsBackendPublicRequest("/api/public/site-content", {
+  const content = await cmsBackendPublicRequest("/api/public/site-content", {
     label: "Fetch site content",
   });
+  return content && { ...content, overrides: updateCmsStudioBrand(content.overrides) };
 }
 
 export async function saveSiteContentToSupabase(overrides, expectedUpdatedAt) {

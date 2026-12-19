@@ -13,7 +13,7 @@ export default function InstagramSection() {
       <ScrollAnimationWrapper>
         <SectionTitle>Instagram</SectionTitle>
         <p className="mx-auto -mt-6 mb-8 max-w-2xl text-center text-sm leading-7 text-white/60 sm:text-base">
-          Zobacz atmosferę studia, efekty zabiegów i codzienność NUAR na Instagramie.
+          Zobacz atmosferę studia, efekty zabiegów i codzienność NUARR na Instagramie.
         </p>
 
         <div className="mx-auto grid max-w-5xl grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4">
@@ -24,7 +24,7 @@ export default function InstagramSection() {
               target="_blank"
               rel="noopener noreferrer"
               className="group relative aspect-square overflow-hidden rounded-2xl border border-white/10"
-              aria-label={`${service.title} — zobacz na Instagramie NUAR`}
+              aria-label={`${service.title} — zobacz na Instagramie NUARR`}
             >
               <SiteImage
                 src={service.img}

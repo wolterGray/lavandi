@@ -46,7 +46,7 @@ export default function AdminLoginPage() {
   return (
     <div className="flex min-h-screen items-center justify-center bg-void px-5">
       <AdminPanel className="w-full max-w-md">
-        <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-gold">NUAR Admin</p>
+        <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-gold">NUARR Admin</p>
         <h1 className="mt-2 font-display text-3xl text-milk">{adminRu.auth.login}</h1>
         <p className="mt-3 text-sm text-stone">
           {isSupabaseAuth ? adminRu.auth.supabaseHint : adminRu.auth.localHint}

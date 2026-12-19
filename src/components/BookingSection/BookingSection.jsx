@@ -8,6 +8,7 @@ import { useContent } from "../../context/ContentProvider";
 import Button from "../../ui/Button";
 import { fetchSiteBookingMasters, fetchSiteBookingSlots, submitSiteBookingRequest } from "../../utils/siteBookingApi";
 import { defaultPhonePlaceholder, formatInternationalPhoneInput, validateInternationalPhoneInput } from "../../utils/internationalPhone";
+import { updateStudioBrand } from "../../utils/studioBrand.mjs";
 import "./BookingSection.css";
 
 const DAYS_IN_CAROUSEL = 28;
@@ -66,7 +67,7 @@ const EN_PL_COPY = {
   previousDates: "Previous dates",
   previousTimes: "Previous times",
   price: "Price / Cena",
-  requestNote: "This is a booking request — the NUAR team will confirm your visit / Wizyta zostanie potwierdzona przez zespół NUAR.",
+  requestNote: "This is a booking request — the NUARR team will confirm your visit / Wizyta zostanie potwierdzona przez zespół NUARR.",
   sectionLabel: "RESERVATION",
   selectDateHint: "Choose a day to view available times / Wybierz dzień, aby zobaczyć godziny",
   selectMaster: "Choose specialist / Wybierz specjalistę",
@@ -119,7 +120,7 @@ const UK_EN_COPY = {
   previousDates: "Попередні дати / Previous dates",
   previousTimes: "Попередній час / Previous times",
   price: "Ціна / Price",
-  requestNote: "Це запит на запис — команда NUAR підтвердить ваш візит / This is a booking request — the NUAR team will confirm your visit.",
+  requestNote: "Це запит на запис — команда NUARR підтвердить ваш візит / This is a booking request — the NUARR team will confirm your visit.",
   sectionLabel: "БРОНЮВАННЯ",
   selectDateHint: "Оберіть день, щоб переглянути вільний час / Choose a day to view available times",
   selectMaster: "Оберіть спеціаліста / Choose specialist",
@@ -195,7 +196,7 @@ function getServiceDurations(service) {
 function getBookingServiceOptions(services, bilingualServices, durationUnit) {
   const options = services.map((service) => ({
     ...service,
-    label: bilingualServices[service.slug] || service.title,
+    label: updateStudioBrand(bilingualServices[service.slug] || service.title),
   }));
   const counts = new Map();
   for (const { label } of options) counts.set(label, (counts.get(label) ?? 0) + 1);
@@ -313,6 +314,7 @@ export default function BookingSection({ isStandalone = false }) {
   const selectedServiceSlug = selectedService?.slug ?? "";
   const selectedServiceApiName = selectedService?.sourceTitle ||
     EN_PL_SERVICES[selectedServiceSlug]?.split(" / ").at(-1) || selectedService?.title || "";
+  const selectedServiceLabel = updateStudioBrand(bilingualServices[selectedService?.slug] || selectedService?.title);
   const durationOptions = useMemo(() => getServiceDurations(selectedService), [selectedService]);
   const selectedDuration = durationOptions.find(({ minutes }) => String(minutes) === form.durationMinutes);
   const selectedServiceId = selectedDuration?.serviceId;
@@ -592,7 +594,7 @@ export default function BookingSection({ isStandalone = false }) {
           {!siteBookingEnabled ? (
             <div className="booking-state"><CalendarDays aria-hidden="true" /><h3>{copy.disabledTitle}</h3><p>{t("booking.disabledMessage")}</p><Button href={`tel:${contact.phone}`} size="lg">{copy.callNow}: {contact.phoneDisplay}</Button></div>
           ) : submitState.success ? (
-            <div className="booking-state" role="status"><span className="booking-success-mark"><Check /></span><h3>{t("booking.form.successTitle")}</h3><p>{t("booking.form.successMessage")}</p><div className="booking-confirmation-card"><strong>{bilingualServices[selectedService?.slug] || selectedService?.title}</strong><span>{formattedDate} · {selectedSlot?.startTime} · {formatMasterWithTier(selectedSlot?.master, isUkrainianMode)}</span></div><Button size="sm" type="button" onClick={resetAfterSuccess}>{t("booking.form.successClose")}</Button></div>
+            <div className="booking-state" role="status"><span className="booking-success-mark"><Check /></span><h3>{t("booking.form.successTitle")}</h3><p>{t("booking.form.successMessage")}</p><div className="booking-confirmation-card"><strong>{selectedServiceLabel}</strong><span>{formattedDate} · {selectedSlot?.startTime} · {formatMasterWithTier(selectedSlot?.master, isUkrainianMode)}</span></div><Button size="sm" type="button" onClick={resetAfterSuccess}>{t("booking.form.successClose")}</Button></div>
           ) : <>
             <div className="booking-progress"><button className={step === 1 ? "is-active" : "is-complete"} type="button" onClick={() => setStep(1)}><span>{step === 2 ? <Check size={14} /> : "1"}</span>{copy.dayStep}</button><i /><button className={step === 2 ? "is-active" : ""} type="button" disabled={step === 1} onClick={() => setStep(2)}><span>2</span>{copy.detailsStep}</button></div>
             {step === 1 ? (
@@ -731,7 +733,7 @@ export default function BookingSection({ isStandalone = false }) {
                   <aside className="booking-summary-col">
                     <div className="booking-summary-card">
                       <span className="booking-summary-card__eyebrow">{copy.summaryEyebrow}</span>
-                      <h3 className="booking-summary-card__title">{bilingualServices[selectedService?.slug] || selectedService?.title}</h3>
+                      <h3 className="booking-summary-card__title">{selectedServiceLabel}</h3>
 
                       <dl className="booking-summary-card__list">
                         <div className="booking-summary-card__item">

@@ -11,7 +11,7 @@ export default function NotFoundPage() {
   return (
     <>
       <Helmet>
-        <title>{t("notFound.title")} — NUAR</title>
+        <title>{t("notFound.title")} — NUARR</title>
         <meta name="description" content={t("notFound.description")} />
         <meta name="robots" content="noindex, nofollow" />
         <link rel="canonical" href={`${SITE_URL}/404`} />

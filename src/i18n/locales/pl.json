@@ -1,7 +1,7 @@
 {
   "meta": {
-    "title": "NUAR — Masaż premium w centrum Warszawy | Relaks & Odprężenie",
-    "description": "NUAR: masaże premium w centrum Warszawy. Zarezerwuj online i poczuj różnicę od pierwszej wizyty."
+    "title": "NUARR — Masaż premium w centrum Warszawy | Relaks & Odprężenie",
+    "description": "NUARR: masaże premium w centrum Warszawy. Zarezerwuj online i poczuj różnicę od pierwszej wizyty."
   },
   "nav": {
     "home": "Strona główna",
@@ -20,19 +20,19 @@
     "mainNav": "Główna nawigacja"
   },
   "hero": {
-    "eyebrow": "NUAR · Warszawa",
-    "welcome": "Witamy w NUAR",
+    "eyebrow": "NUARR · Warszawa",
+    "welcome": "Witamy w NUARR",
     "tagline": "Wellness zaczyna się od wewnątrz",
-    "title": "Profesjonalny masaż w Warszawie — NUAR Massage",
+    "title": "Profesjonalny masaż w Warszawie — NUARR Massage",
     "subtitle": "Masaż premium w centrum Warszawy — spokojnie, prywatnie i pod okiem doświadczonych terapeutów.",
     "cta": "Zarezerwuj wizytę",
     "ctaSecondary": "Zobacz masaże",
     "scroll": "Scroll",
     "scrollExplore": "Przewiń, aby odkryć",
-    "imageAlt": "Atmosfera studia masażu NUAR w Warszawie"
+    "imageAlt": "Atmosfera studia masażu NUARR w Warszawie"
   },
   "intro": {
-    "text": "Z eksperckim podejściem NUAR spotyka Cię tam, gdzie jesteś na swojej drodze do wellness — czy szukasz głębokiego relaksu, regeneracji sportowej, czy masażu dopasowanego do Twojego ciała.",
+    "text": "Z eksperckim podejściem NUARR spotyka Cię tam, gdzie jesteś na swojej drodze do wellness — czy szukasz głębokiego relaksu, regeneracji sportowej, czy masażu dopasowanego do Twojego ciała.",
     "location": "Odkryj nasze odrestaurowane sanktuarium w centrum Warszawy.",
     "studioLocation": "Warszawa, Polska"
   },
@@ -40,7 +40,7 @@
     "items": [
       {
         "img": "/massage/1.webp",
-        "title": "Atmosfera NUAR",
+        "title": "Atmosfera NUARR",
         "news": "Spokój. Cisza. Regeneracja — przestrzeń, w której ciało odzyskuje równowagę."
       },
       {
@@ -62,11 +62,11 @@
   "about": {
     "label": "Filozofia",
     "title": "Spokojna przestrzeń regeneracji",
-    "text": "NUAR to prywatne studio masażu, gdzie technika spotyka się z obecnością. Każda sesja jest dopasowana do Twojego ciała — bez pośpiechu, z pełną uwagą.",
+    "text": "NUARR to prywatne studio masażu, gdzie technika spotyka się z obecnością. Każda sesja jest dopasowana do Twojego ciała — bez pośpiechu, z pełną uwagą.",
     "location": "ul. Świętojerska 5/7 · Warszawa"
   },
   "trust": {
-    "label": "Dlaczego NUAR",
+    "label": "Dlaczego NUARR",
     "title": "Troska w każdym szczególe",
     "description": "Masaż premium w sercu Warszawy — z atmosferą spokoju i standardem, na jaki zasługujesz.",
     "items": [
@@ -93,7 +93,7 @@
     ]
   },
   "stats": {
-    "label": "NUAR w liczbach",
+    "label": "NUARR w liczbach",
     "title": "Doświadczenie, któremu możesz zaufać",
     "description": "Lata troski, tysiące gości i reputacja budowana wizytę po wizycie.",
     "items": [
@@ -137,7 +137,7 @@
   "signature": {
     "label": "Rytuały",
     "title": "Wybrane rytuały",
-    "description": "Trzy doświadczenia, które najlepiej oddają filozofię NUAR — indywidualną troskę, spokój i regenerację."
+    "description": "Trzy doświadczenia, które najlepiej oddają filozofię NUARR — indywidualną troskę, spokój i regenerację."
   },
   "services": {
     "label": "Menu",
@@ -177,7 +177,7 @@
       "supplements": "Suplementy diety",
       "anti-cellulite": "Pielęgnacja antycellulitowa",
       "gift-certificates": "Bony podarunkowe",
-      "nuar-premium": "Produkty premium NUAR"
+      "nuar-premium": "Produkty premium NUARR"
     },
     "categoriesShort": {
       "all": "Wszystkie",
@@ -186,7 +186,7 @@
       "supplements": "Suplementy",
       "anti-cellulite": "Antycellulit",
       "gift-certificates": "Bony",
-      "nuar-premium": "NUAR Premium"
+      "nuar-premium": "NUARR Premium"
     },
     "products": {
       "10940": {},
@@ -220,10 +220,10 @@
       {
         "eyebrow": "Nasze sanktuarium",
         "title": "Przestrzeń na nowo",
-        "text": "NUAR to spokojne studio w sercu Warszawy — gdzie regeneracyjny masaż, eksperckie ręce i cisza spotykają się w jednym.",
+        "text": "NUARR to spokojne studio w sercu Warszawy — gdzie regeneracyjny masaż, eksperckie ręce i cisza spotykają się w jednym.",
         "img": "/massage/1.webp",
         "link": "about",
-        "cta": "Poznaj NUAR →"
+        "cta": "Poznaj NUARR →"
       },
       {
         "eyebrow": "Eksperci",
@@ -241,20 +241,20 @@
     "description": "Spokój, światło i troska w sercu Warszawy.",
     "close": "Zamknij",
     "items": {
-      "studio": "Wnętrze studia NUAR",
+      "studio": "Wnętrze studia NUARR",
       "ambience": "Atmosfera relaksu w studio",
-      "ritual": "Rytuał masażu w NUAR",
-      "space": "Przestrzeń regeneracji NUAR",
+      "ritual": "Rytuał masażu w NUARR",
+      "space": "Przestrzeń regeneracji NUARR",
       "classic": "Masaż klasyczny",
       "relax": "Masaż relaksacyjny",
-      "signature": "Masaż autorski NUAR",
+      "signature": "Masaż autorski NUARR",
       "sport": "Masaż sportowy",
       "care": "Zabieg pielęgnacyjny w studio"
     }
   },
   "film": {
     "label": "Obejrzyj film",
-    "title": "NUAR: Sanktuarium w Warszawie",
+    "title": "NUARR: Sanktuarium w Warszawie",
     "caption": "Wejdź do naszego studia — spokój, światło i regeneracja.",
     "play": "Odtwórz film"
   },
@@ -272,7 +272,7 @@
       {
         "id": "rituals",
         "title": "Rytuały sygnaturowe",
-        "text": "Trzy doświadczenia, które najlepiej oddają filozofię NUAR — indywidualną troskę, spokój i głęboką regenerację.",
+        "text": "Trzy doświadczenia, które najlepiej oddają filozofię NUARR — indywidualną troskę, spokój i głęboką regenerację.",
         "cta": "Poznaj rytuały →"
       },
       {
@@ -305,7 +305,7 @@
       },
       {
         "category": "Pierwsza wizyta",
-        "title": "Czego się spodziewać w NUAR",
+        "title": "Czego się spodziewać w NUARR",
         "excerpt": "Spokojne studio, krótka konsultacja i sesja dopasowana do Twoich potrzeb — od momentu przyjścia."
       },
       {
@@ -382,9 +382,9 @@
   },
   "visit": {
     "label": "Wizyta",
-    "title": "Twoja droga do NUAR",
+    "title": "Twoja droga do NUARR",
     "description": "Jak do nas trafić i czego się spodziewać.",
-    "mapTitle": "Mapa dojazdu — NUAR, ul. Świętojerska 5/7, Warszawa",
+    "mapTitle": "Mapa dojazdu — NUARR, ul. Świętojerska 5/7, Warszawa",
     "steps": [
       {
         "id": "ritual",
@@ -417,7 +417,7 @@
         "answer": "Najszybciej przez Booksy — wybierz usługę, masażystę i dogodny termin. Możesz też zadzwonić pod numer +48 452 402 006."
       },
       {
-        "question": "Gdzie znajduje się studio NUAR?",
+        "question": "Gdzie znajduje się studio NUARR?",
         "answer": "Jesteśmy w centrum Warszawy, przy ul. Świętojerska 5/7 (00-236). Studio znajduje się kilka minut spacerem od stacji Metro Ratusz Arsenał."
       },
       {
@@ -498,7 +498,7 @@
     "description": "Premium studio masażu w sercu Warszawy. Harmonia, regeneracja i indywidualna troska.",
     "booksy": "5.0 · Booksy",
     "elevate": "Podnieś codzienność",
-    "hashtag": "#NUAR",
+    "hashtag": "#NUARR",
     "instagramText": "Wellness zaczyna się od wewnątrz. Obserwuj nasze studio w Warszawie — chwile spokoju, troski i regeneracji.",
     "followInstagram": "Obserwuj nas na Instagramie",
     "menu": "Menu",
@@ -548,13 +548,13 @@
   "notFound": {
     "label": "404",
     "title": "Strona nie istnieje",
-    "description": "Wróć na stronę główną albo przejdź do katalogu NUAR.",
+    "description": "Wróć na stronę główną albo przejdź do katalogu NUARR.",
     "catalog": "Katalog"
   },
   "cosmeticsPage": {
     "meta": {
-      "title": "Katalog produktów — NUAR Warszawa | Wellness & aromaterapia",
-      "description": "Przeglądaj katalog NUAR — kosmetyki, olejki, świece, kadzidła, aromaterapia i rytuały domowe dostępne w naszym studio w Warszawie."
+      "title": "Katalog produktów — NUARR Warszawa | Wellness & aromaterapia",
+      "description": "Przeglądaj katalog NUARR — kosmetyki, olejki, świece, kadzidła, aromaterapia i rytuały domowe dostępne w naszym studio w Warszawie."
     },
     "navLabel": "Nawigacja strony katalogu"
   },
@@ -564,11 +564,11 @@
     "productId": "ID produktu",
     "volume": "Pojemność",
     "price": "Cena",
-    "stock": "W NUAR",
+    "stock": "W NUARR",
     "contactPhone": "Zadzwoń",
     "meta": {
-      "title": "{{name}} — Katalog NUAR",
-      "descriptionFallback": "{{name}} — produkt dostępny w studio NUAR w Warszawie."
+      "title": "{{name}} — Katalog NUARR",
+      "descriptionFallback": "{{name}} — produkt dostępny w studio NUARR w Warszawie."
     }
   },
   "cosmeticsOrder": {
@@ -586,7 +586,7 @@
     "phone": "Telefon",
     "quantity": "Ilość",
     "deliveryMethod": "Odbiór",
-    "pickup": "Odbiór osobisty w NUAR",
+    "pickup": "Odbiór osobisty w NUARR",
     "delivery": "Dostawa",
     "payment": "Płatność przy odbiorze.",
     "comment": "Komentarz",
@@ -599,14 +599,14 @@
     "inStockNotice": "Produkt jest dostępny. Skontaktujemy się z Tobą, aby potwierdzić zamówienie.",
     "partialNotice": "Część zamówienia trzeba będzie zamówić u dostawcy. Przygotowanie może potrwać do 72 godzin.",
     "orderRequiredNotice": "Produkt jest obecnie dostępny na zamówienie. Realizacja może potrwać do 72 godzin. Skontaktujemy się z Tobą, aby potwierdzić termin.",
-    "outOfStockNotice": "Tego produktu nie ma teraz w NUAR. Zadzwoń do nas, a damy znać, kiedy wróci.",
-    "comingSoonNotice": "Produkt pojawi się w NUAR już wkrótce. Zadzwoń do nas, jeśli chcesz zapytać o premierę.",
+    "outOfStockNotice": "Tego produktu nie ma teraz w NUARR. Zadzwoń do nas, a damy znać, kiedy wróci.",
+    "comingSoonNotice": "Produkt pojawi się w NUARR już wkrótce. Zadzwoń do nas, jeśli chcesz zapytać o premierę.",
     "thanksTitle": "Dziękujemy!",
     "thanksBody": "Otrzymaliśmy Twoje zamówienie. Skontaktujemy się z Tobą, aby potwierdzić dostępność i termin odbioru.",
     "emailSubject": "Zamówienie {{orderId}} — {{product}}"
   },
   "servicePage": {
-    "location": "NUAR · Warszawa",
+    "location": "NUARR · Warszawa",
     "discount": "Aktualnie do -{{percent}}%",
     "priceList": "Cennik",
     "book": "Rezerwuj",
@@ -617,56 +617,56 @@
     "masaz-klasyczny": {
       "title": "Masaż klasyczny",
       "desc": "Masaż klasyczny to sprawdzona metoda relaksu i regeneracji. Łagodzi napięcia, poprawia krążenie i rozluźnia mięśnie.",
-      "seoTitle": "Masaż klasyczny — NUAR Warszawa | Masaż premium",
-      "seoDescription": "Masaż klasyczny w centrum Warszawy. Zarezerwuj online w NUAR, ul. Świętojerska 5/7."
+      "seoTitle": "Masaż klasyczny — NUARR Warszawa | Masaż premium",
+      "seoDescription": "Masaż klasyczny w centrum Warszawy. Zarezerwuj online w NUARR, ul. Świętojerska 5/7."
     },
     "masaz-sportowy": {
       "title": "Masaż sportowy",
       "desc": "Intensywny masaż wspierający regenerację po wysiłku. Zmniejsza napięcia mięśni i poprawia elastyczność.",
-      "seoTitle": "Masaż sportowy — NUAR Warszawa",
-      "seoDescription": "Masaż sportowy w Warszawie. Rezerwacja online w NUAR."
+      "seoTitle": "Masaż sportowy — NUARR Warszawa",
+      "seoDescription": "Masaż sportowy w Warszawie. Rezerwacja online w NUARR."
     },
     "masaz-relaksacyjny": {
       "title": "Masaż relaksacyjny",
       "desc": "Delikatny masaż redukujący stres i napięcie. Płynne ruchy wprowadzają ciało i umysł w głębokie odprężenie.",
-      "seoTitle": "Masaż relaksacyjny — NUAR Warszawa",
-      "seoDescription": "Masaż relaksacyjny w centrum Warszawy. NUAR — rezerwacja online."
+      "seoTitle": "Masaż relaksacyjny — NUARR Warszawa",
+      "seoDescription": "Masaż relaksacyjny w centrum Warszawy. NUARR — rezerwacja online."
     },
     "masaz-limfatyczny": {
       "title": "Masaż limfatyczny",
       "desc": "Terapia wspierająca układ limfatyczny. Pomaga redukować obrzęki i poprawia przepływ limfy.",
-      "seoTitle": "Masaż limfatyczny — NUAR Warszawa",
-      "seoDescription": "Masaż limfatyczny w Warszawie. NUAR, ul. Świętojerska 5/7."
+      "seoTitle": "Masaż limfatyczny — NUARR Warszawa",
+      "seoDescription": "Masaż limfatyczny w Warszawie. NUARR, ul. Świętojerska 5/7."
     },
     "masaz-antycellulitowy": {
       "title": "Masaż antycellulitowy",
       "desc": "Zabieg ujędrniający skórę i poprawiający krążenie. Wspiera walkę z cellulitem.",
-      "seoTitle": "Masaż antycellulitowy — NUAR Warszawa",
-      "seoDescription": "Masaż antycellulitowy w Warszawie. Rezerwuj w NUAR."
+      "seoTitle": "Masaż antycellulitowy — NUARR Warszawa",
+      "seoDescription": "Masaż antycellulitowy w Warszawie. Rezerwuj w NUARR."
     },
     "masaz-twarzy-i-glowy": {
       "title": "Masaż twarzy i głowy",
       "desc": "Relaksujący masaż łagodzący napięcia w okolicy głowy i twarzy.",
-      "seoTitle": "Masaż twarzy i głowy — NUAR Warszawa",
+      "seoTitle": "Masaż twarzy i głowy — NUARR Warszawa",
       "seoDescription": "Masaż twarzy i głowy w centrum Warszawy."
     },
     "masaz-autorski": {
       "title": "Masaż autorski",
       "desc": "Indywidualnie dopasowany masaż łączący techniki klasyczne, relaksacyjne i sportowe.",
-      "seoTitle": "Masaż autorski — NUAR Warszawa",
-      "seoDescription": "Autorski masaż w NUAR Warszawa. Rezerwacja online."
+      "seoTitle": "Masaż autorski — NUARR Warszawa",
+      "seoDescription": "Autorski masaż w NUARR Warszawa. Rezerwacja online."
     },
     "masaz-dla-dzieci": {
       "title": "Masaż dla dzieci",
       "desc": "Delikatny masaż dla dzieci od 5 do 18 lat. Bezpieczny i wspierający regenerację.",
-      "seoTitle": "Masaż dla dzieci — NUAR Warszawa",
-      "seoDescription": "Masaż dla dzieci w Warszawie. NUAR studio."
+      "seoTitle": "Masaż dla dzieci — NUARR Warszawa",
+      "seoDescription": "Masaż dla dzieci w Warszawie. NUARR studio."
     },
     "masaz-dla-dwojga": {
       "title": "Masaż dla dwojga",
       "desc": "Wyjątkowy rytuał relaksu we dwoje w nastrojowej atmosferze naszego salonu.",
-      "seoTitle": "Masaż dla dwojga — NUAR Warszawa | Masaż premium",
-      "seoDescription": "Masaż dla dwojga w Warszawie. Wyjątkowy rytuał dla dwojga w NUAR, ul. Świętojerska 5/7."
+      "seoTitle": "Masaż dla dwojga — NUARR Warszawa | Masaż premium",
+      "seoDescription": "Masaż dla dwojga w Warszawie. Wyjątkowy rytuał dla dwojga w NUARR, ul. Świętojerska 5/7."
     }
   }
 }

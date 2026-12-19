@@ -167,7 +167,7 @@ export const adminRu = {
       supplements: "БАДы и добавки",
       "anti-cellulite": "Антицеллюлитный уход",
       "gift-certificates": "Подарочные сертификаты",
-      "nuar-premium": "Премиум товары Nuar",
+      "nuar-premium": "Премиум товары Nuarr",
     },
   },
   faq: {
