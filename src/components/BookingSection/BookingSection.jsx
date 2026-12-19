@@ -218,15 +218,6 @@ function formatMasterDisplay(value) {
   const raw = String(value ?? "").trim();
   return NORMALIZE_MASTER_DISPLAY[raw.toLowerCase()] || raw;
 }
-function formatMasterWithTier(value, isUkrainianMode = false) {
-  const name = formatMasterDisplay(value);
-  if (!name) return "";
-  const isTopMaster = /top/i.test(name) || /olha|olga|ольга/i.test(name);
-  if (isUkrainianMode) {
-    return isTopMaster ? `${name} (Топ-майстер / Top Master)` : `${name} (Майстер / Master)`;
-  }
-  return isTopMaster ? `${name} (Top Master)` : `${name} (Master)`;
-}
 function sortMasters(masters) {
   const priority = { max: 0, olha: 1 };
   return [...new Set(masters)].sort((a, b) =>
@@ -594,7 +585,7 @@ export default function BookingSection({ isStandalone = false }) {
           {!siteBookingEnabled ? (
             <div className="booking-state"><CalendarDays aria-hidden="true" /><h3>{copy.disabledTitle}</h3><p>{t("booking.disabledMessage")}</p><Button href={`tel:${contact.phone}`} size="lg">{copy.callNow}: {contact.phoneDisplay}</Button></div>
           ) : submitState.success ? (
-            <div className="booking-state" role="status"><span className="booking-success-mark"><Check /></span><h3>{t("booking.form.successTitle")}</h3><p>{t("booking.form.successMessage")}</p><div className="booking-confirmation-card"><strong>{selectedServiceLabel}</strong><span>{formattedDate} · {selectedSlot?.startTime} · {formatMasterWithTier(selectedSlot?.master, isUkrainianMode)}</span></div><Button size="sm" type="button" onClick={resetAfterSuccess}>{t("booking.form.successClose")}</Button></div>
+            <div className="booking-state" role="status"><span className="booking-success-mark"><Check /></span><h3>{t("booking.form.successTitle")}</h3><p>{t("booking.form.successMessage")}</p><div className="booking-confirmation-card"><strong>{selectedServiceLabel}</strong><span>{formattedDate} · {selectedSlot?.startTime} · {formatMasterDisplay(selectedSlot?.master)}</span></div><Button size="sm" type="button" onClick={resetAfterSuccess}>{t("booking.form.successClose")}</Button></div>
           ) : <>
             <div className="booking-progress"><button className={step === 1 ? "is-active" : "is-complete"} type="button" onClick={() => setStep(1)}><span>{step === 2 ? <Check size={14} /> : "1"}</span>{copy.dayStep}</button><i /><button className={step === 2 ? "is-active" : ""} type="button" disabled={step === 1} onClick={() => setStep(2)}><span>2</span>{copy.detailsStep}</button></div>
             {step === 1 ? (
@@ -603,7 +594,7 @@ export default function BookingSection({ isStandalone = false }) {
                   <Field id="booking-master" label={copy.master}>
                     <select id="booking-master" value={form.preferredMaster} onChange={(event) => updateField("preferredMaster", event.target.value)}>
                       <option value="" disabled hidden>{copy.selectMaster}</option>
-                      {knownMasters.map((master) => <option key={master} value={master}>{formatMasterWithTier(master, isUkrainianMode)}</option>)}
+                      {knownMasters.map((master) => <option key={master} value={master}>{formatMasterDisplay(master)}</option>)}
                     </select>
                   </Field>
                   <Field className={!hasMaster ? "booking-field--disabled" : ""} id="booking-service" label={copy.service}>
@@ -638,7 +629,7 @@ export default function BookingSection({ isStandalone = false }) {
                   </div>
                   <div className={`booking-schedule-block ${!hasDate && !isAvailabilityLoading ? "booking-block--disabled" : ""} ${isAvailabilityLoading ? "is-loading" : ""}`.trim()}>
                     <div className="booking-block-heading booking-time-heading"><div><span>02</span><h3>{copy.time}</h3></div>{!isAvailabilityLoading ? <div className="booking-slot-controls"><button aria-label={copy.previousTimes} disabled={!hasDate || !slotScroll.left} type="button" onClick={() => scrollSlots(-1)}><ChevronLeft /></button><button aria-label={copy.nextTimes} disabled={!hasDate || !slotScroll.right} type="button" onClick={() => scrollSlots(1)}><ChevronRight /></button></div> : null}</div>
-                    <div ref={slotsRef} className="booking-slots" aria-busy={isAvailabilityLoading} aria-live="polite" onScroll={updateSlotScroll}>{isAvailabilityLoading ? <div className="booking-slot-loading" role="status"><LoaderCircle aria-hidden="true" /><span>{copy.slotsLoading}</span></div> : !hasDate ? <div className="booking-empty"><Clock3 /><span>{copy.selectDateHint}</span></div> : !visibleSlots.length ? <div className="booking-empty"><Clock3 /><span>{slotsError || copy.noSlots}</span></div> : slotPages.map((pageSlots, pageIndex) => <div className="booking-slot-page" key={`${form.preferredDate}-${pageIndex}`} style={{ "--booking-slot-columns": slotColumns }}>{pageSlots.map((slot) => { const slotKey = getSlotKey(slot); const active = form.preferredTime === slotKey; return <button aria-pressed={active} className={active ? "is-active" : ""} disabled={!hasDate} key={`${slot.master}-${slot.startTime}`} type="button" onClick={() => updateField("preferredTime", slotKey)}><strong>{normalizeSlotTime(slot.startTime)}</strong><span>{formatMasterWithTier(slot.master, isUkrainianMode)}</span>{active ? <Check size={15} /> : null}</button>; })}</div>)}</div>
+                    <div ref={slotsRef} className="booking-slots" aria-busy={isAvailabilityLoading} aria-live="polite" onScroll={updateSlotScroll}>{isAvailabilityLoading ? <div className="booking-slot-loading" role="status"><LoaderCircle aria-hidden="true" /><span>{copy.slotsLoading}</span></div> : !hasDate ? <div className="booking-empty"><Clock3 /><span>{copy.selectDateHint}</span></div> : !visibleSlots.length ? <div className="booking-empty"><Clock3 /><span>{slotsError || copy.noSlots}</span></div> : slotPages.map((pageSlots, pageIndex) => <div className="booking-slot-page" key={`${form.preferredDate}-${pageIndex}`} style={{ "--booking-slot-columns": slotColumns }}>{pageSlots.map((slot) => { const slotKey = getSlotKey(slot); const active = form.preferredTime === slotKey; return <button aria-pressed={active} className={active ? "is-active" : ""} disabled={!hasDate} key={`${slot.master}-${slot.startTime}`} type="button" onClick={() => updateField("preferredTime", slotKey)}><strong>{normalizeSlotTime(slot.startTime)}</strong><span>{formatMasterDisplay(slot.master)}</span>{active ? <Check size={15} /> : null}</button>; })}</div>)}</div>
                   </div>
                 </div>
                 {submitState.error ? <p className="booking-error" role="alert">{submitState.error}</p> : null}
@@ -750,7 +741,7 @@ export default function BookingSection({ isStandalone = false }) {
                         </div>
                         <div className="booking-summary-card__item">
                           <dt className="booking-summary-card__label">{copy.master}</dt>
-                          <dd className="booking-summary-card__value">{formatMasterWithTier(selectedSlot?.master || form.preferredMaster, isUkrainianMode)}</dd>
+                          <dd className="booking-summary-card__value">{formatMasterDisplay(selectedSlot?.master || form.preferredMaster)}</dd>
                         </div>
                       </dl>
                     </div>
