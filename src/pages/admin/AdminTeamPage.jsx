@@ -2,7 +2,7 @@ import { useMemo, useState } from "react";
 import { Copy, Plus, Trash2 } from "lucide-react";
 import { getAdminSectionKey } from "../../admin/adminNav";
 import { getSectionMeta } from "../../admin/adminSectionMeta";
-import { publishTeamLocalesFromRussian } from "../../admin/publishCmsFromRu";
+import { buildTeamLocalePayload } from "../../admin/localeSync";
 import { CMS_AUTHOR_LANG, EMPTY_TEAM_LOCALE, getAdminLocaleFallback } from "../../admin/siteContent";
 import {
   cloneAtIndex,
@@ -36,7 +36,7 @@ const ROLES = [
 
 export default function AdminTeamPage() {
   const { team, overrides, getLocaleSection } = useContent();
-  const { contentSaving, saveError, runSave, saveMerged, savePatch } = useAdminPersist();
+  const { contentSaving, saveError, runSave, savePatch } = useAdminPersist();
   const [activeLang, setActiveLang] = useState(CMS_AUTHOR_LANG);
   const [translating, setTranslating] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
@@ -139,8 +139,12 @@ export default function AdminTeamPage() {
 
   const handleSave = async () => {
     setTranslating(true);
+    const teamLocale = buildTeamLocalePayload(localeDraft, teamDraft);
     const ok = await runSave(async () =>
-      saveMerged(async (current) => publishTeamLocalesFromRussian(current, teamDraft, localeDraft), "team")
+      savePatch({
+        team: teamDraft,
+        locales: { [CMS_AUTHOR_LANG]: { team: teamLocale } },
+      }, "team")
     );
     setTranslating(false);
     if (ok) {
