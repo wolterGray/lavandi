@@ -46,7 +46,7 @@ function ServiceThumbnail({ src, alt = "", className = "" }) {
 export default function AdminServicesPage() {
   const { services, rawContent, overrides, isSupabaseEnabled } = useContent();
   const { contentSaving, saveError, runSave, savePatch } = useAdminPersist();
-  const [activeLang, setActiveLang] = useState("pl");
+  const activeLang = "pl";
   const [imgDraft, setImgDraft] = useState({});
   const [dirty, setDirty] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
@@ -251,27 +251,6 @@ export default function AdminServicesPage() {
               Несохранённые изменения
             </span>
           ) : null}
-
-          {/* Single clean Language Switcher (UA / PL / EN) */}
-          <div className="inline-flex items-center rounded-pill border border-border/60 bg-surface/90 p-0.5 shadow-sm">
-            {ADMIN_LANG_CODES.map((code) => {
-              const active = activeLang === code;
-              return (
-                <button
-                  key={code}
-                  type="button"
-                  onClick={() => setActiveLang(code)}
-                  className={`rounded-pill px-3.5 py-1.5 text-xs font-bold uppercase tracking-wider transition ${
-                    active
-                      ? "bg-gold/15 text-gold border border-gold/40 shadow-sm"
-                      : "border border-transparent text-stone hover:text-milk"
-                  }`}
-                >
-                  {LANG_LABELS[code]}
-                </button>
-              );
-            })}
-          </div>
 
           {/* View on site */}
           {selectedService ? (

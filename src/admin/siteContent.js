@@ -1,24 +1,35 @@
-import en from "../i18n/locales/en.json";
 import pl from "../i18n/locales/pl.json";
-import uk from "../i18n/locales/uk.json";
 import reviewsDefault from "../data/reviews.json";
 import teamDefault from "../data/team.json";
 import contactDefault from "../data/contact.json";
 
-export const SITE_LANG_CODES = ["pl", "en", "uk"];
-export const CMS_AUTHOR_LANG = "uk";
-export const ADMIN_LANG_CODES = [CMS_AUTHOR_LANG, ...SITE_LANG_CODES.filter((code) => code !== CMS_AUTHOR_LANG)];
+export const SITE_LANG_CODES = ["pl"];
+export const CMS_AUTHOR_LANG = "pl";
+export const ADMIN_LANG_CODES = ["pl"];
 /** @deprecated use SITE_LANG_CODES on the public site */
 export const LANG_CODES = SITE_LANG_CODES;
 
 export const LANG_LABELS = {
-  ru: "RU",
   pl: "PL",
-  en: "EN",
-  uk: "UA",
 };
 
-export const localeDefaults = { pl, en, uk };
+export const localeDefaults = { pl };
+
+export function normalizePolishOnlyContent(overrides = {}) {
+  if (!overrides || typeof overrides !== "object") return overrides;
+  const locales = overrides.locales && typeof overrides.locales === "object" ? overrides.locales : null;
+  const polishLocale = locales
+    ? locales.pl ?? locales.uk ?? locales.en ?? {}
+    : {};
+  const faq = overrides.faq && typeof overrides.faq === "object" && !Array.isArray(overrides.faq)
+    ? { pl: overrides.faq.pl ?? overrides.faq.uk ?? overrides.faq.en ?? [] }
+    : overrides.faq;
+  return {
+    ...overrides,
+    ...(locales ? { locales: { pl: polishLocale } } : {}),
+    ...(faq !== undefined ? { faq } : {}),
+  };
+}
 
 export const siteDefaults = {
   reviews: reviewsDefault,

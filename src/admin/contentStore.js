@@ -2,7 +2,7 @@ import servicesDefault from "../data/services.json";
 import galleryDefault from "../data/gallery.json";
 import cosmeticsDefault from "../data/cosmetics.json";
 import { DEFAULT_FEATURED_COSMETIC_IDS } from "../components/CosmeticsSection/cosmeticsShared";
-import { siteDefaults, CMS_AUTHOR_LANG } from "../admin/siteContent";
+import { normalizePolishOnlyContent, siteDefaults, CMS_AUTHOR_LANG } from "../admin/siteContent";
 import { updateCmsStudioBrand } from "../utils/studioBrand.mjs";
 
 export const CONTENT_STORAGE_KEY = "nuar_content_overrides";
@@ -25,7 +25,7 @@ export function hasUsableCachedCatalog(overrides = {}) {
 export function loadOverrides() {
   try {
     const raw = localStorage.getItem(CONTENT_STORAGE_KEY);
-    return raw ? updateCmsStudioBrand(JSON.parse(raw)) : {};
+    return raw ? normalizePolishOnlyContent(updateCmsStudioBrand(JSON.parse(raw))) : {};
   } catch {
     return {};
   }
@@ -33,7 +33,7 @@ export function loadOverrides() {
 
 export function saveOverrides(overrides) {
   try {
-    localStorage.setItem(CONTENT_STORAGE_KEY, JSON.stringify(overrides));
+    localStorage.setItem(CONTENT_STORAGE_KEY, JSON.stringify(normalizePolishOnlyContent(overrides)));
   } catch (error) {
     if (error?.name !== "QuotaExceededError") {
       throw error;
@@ -93,7 +93,7 @@ export function exportContentBundle(overrides = loadOverrides()) {
 
 export function importContentBundle(raw) {
   const parsed = typeof raw === "string" ? JSON.parse(raw) : raw;
-  const overrides = updateCmsStudioBrand(parsed.overrides ?? parsed);
+  const overrides = normalizePolishOnlyContent(updateCmsStudioBrand(parsed.overrides ?? parsed));
   saveOverrides(overrides);
   return mergeContent(overrides);
 }

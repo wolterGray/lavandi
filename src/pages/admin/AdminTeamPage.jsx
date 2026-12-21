@@ -78,7 +78,19 @@ export default function AdminTeamPage() {
   useRegisterAdminDirty(teamDirty || localeDirty);
 
   const updateMember = (index, patch) => {
-    setTeamDraft((prev) => prev.map((item, i) => (i === index ? { ...item, ...patch } : item)));
+    const current = teamDraft[index];
+    if (!current) return;
+    const nextId = typeof patch.id === "string" ? patch.id.trim() : current.id;
+    if (nextId && nextId !== current.id && teamDraft.some((item, i) => i !== index && item.id === nextId)) return;
+    if (nextId && nextId !== current.id) {
+      setLocaleDraft((localePrev) => {
+        const members = { ...localePrev.members };
+        if (members[current.id] && !members[nextId]) members[nextId] = members[current.id];
+        delete members[current.id];
+        return { ...localePrev, members };
+      });
+    }
+    setTeamDraft((prev) => prev.map((item, i) => (i === index ? { ...item, ...patch, ...(nextId ? { id: nextId } : {}) } : item)));
   };
 
   const updateMemberLocale = (memberId, patch) => {
@@ -179,7 +191,7 @@ export default function AdminTeamPage() {
 
       <AdminPageHeader
         title={adminRu.nav.team}
-        description="Пишите на русском (вкладка RU). При сохранении автоперевод в PL, EN и UA; на сайте показывается язык с иконки."
+        description="Редактируйте польскую версию команды. Изменения сохраняются в CMS и сразу используются на сайте."
         sectionSavedAt={sectionSavedAt}
         actions={<AdminButton onClick={addMember}><Plus className="mr-1 h-3.5 w-3.5" /> {adminRu.common.person}</AdminButton>}
       />

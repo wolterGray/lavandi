@@ -1,6 +1,6 @@
 /**
  * Pushes curated cosmetic product translations from locale JSON into CRM backend CMS.
- * Run after editing src/i18n/locales/{pl,en,uk}.json product descriptions.
+ * Run after editing the Polish product descriptions.
  *
  *   node scripts/publishCosmeticLocalesToSupabase.cjs
  */
@@ -9,7 +9,7 @@ const path = require("path");
 
 const ROOT = path.resolve(__dirname, "..");
 const PRODUCT_IDS = ["47843", "45996"];
-const LANGS = ["pl", "en", "uk"];
+const LANGS = ["pl"];
 
 function loadEnvFile(filePath) {
   if (!fs.existsSync(filePath)) return;

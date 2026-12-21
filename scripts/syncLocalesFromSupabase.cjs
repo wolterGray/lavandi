@@ -1,5 +1,5 @@
 /**
- * Merges CMS overrides from CRM backend into src/i18n/locales/{pl,en,uk}.json.
+ * Merges CMS overrides from CRM backend into the Polish locale JSON.
  * Removes deleted cosmetics products and team members from locale JSON on build.
  */
 const fs = require("fs");
@@ -7,7 +7,7 @@ const path = require("path");
 const { readSnapshot } = require("./seoBuildData.cjs");
 
 const ROOT = path.resolve(__dirname, "..");
-const LANGS = ["pl", "en", "uk"];
+const LANGS = ["pl"];
 
 function readJson(relativePath) {
   return JSON.parse(fs.readFileSync(path.join(ROOT, relativePath), "utf8"));

@@ -6,7 +6,6 @@ import Footer from "../components/Footer/Footer";
 import BookingSection from "../components/BookingSection/BookingSection";
 import CallWidget from "../ui/CallWidget";
 import ConsentBanner from "../ui/ConsentBanner";
-import LanguageSwitcher from "../ui/LanguageSwitcher";
 import LogoNuar from "../ui/LogoNuar";
 import { useTranslation } from "../i18n/LanguageProvider";
 import { COSMETICS_ROUTE } from "../components/CosmeticsSection/cosmeticsShared";
@@ -55,7 +54,6 @@ export default function BookingPage() {
           <LogoNuar />
         </Link>
         <span>{t("nav.book")}</span>
-        <LanguageSwitcher bookingMode={true} />
       </header>
 
       <main className="booking-page-main relative flex flex-1 flex-col items-center justify-center">

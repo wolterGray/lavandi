@@ -5,6 +5,7 @@ import {
   isCmsBackendConfigured,
 } from "./cmsBackend";
 import { updateCmsStudioBrand } from "../utils/studioBrand.mjs";
+import { normalizePolishOnlyContent } from "./siteContent";
 
 export async function fetchSiteContentFromSupabase() {
   if (!isCmsBackendConfigured) return null;
@@ -12,7 +13,7 @@ export async function fetchSiteContentFromSupabase() {
   const content = await cmsBackendPublicRequest("/api/public/site-content", {
     label: "Fetch site content",
   });
-  return content && { ...content, overrides: updateCmsStudioBrand(content.overrides) };
+  return content && { ...content, overrides: normalizePolishOnlyContent(updateCmsStudioBrand(content.overrides)) };
 }
 
 export async function saveSiteContentToSupabase(overrides, expectedUpdatedAt) {

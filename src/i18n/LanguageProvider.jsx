@@ -1,18 +1,11 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react";
-import en from "./locales/en.json";
 import pl from "./locales/pl.json";
-import uk from "./locales/uk.json";
 import servicesDefault from "../data/services.json";
 import { useContent } from "../context/ContentProvider";
 
-const STORAGE_KEY = "nuar_lang";
-export const LANGUAGES = [
-  { code: "uk", label: "UA", icon: "/lang-icon/ua.svg" },
-  { code: "pl", label: "PL", icon: "/lang-icon/pl.svg" },
-  { code: "en", label: "EN", icon: "/lang-icon/en.svg" },
-];
+export const LANGUAGES = [{ code: "pl", label: "PL", icon: "/lang-icon/pl.svg" }];
 
-const messages = { en, pl, uk };
+const messages = { pl };
 
 const LanguageContext = createContext(null);
 
@@ -29,34 +22,27 @@ function interpolate(str, vars = {}) {
 
 export function LanguageProvider({ children }) {
   const { services: servicesBase, getServiceTexts } = useContent();
-  const [lang, setLangState] = useState(() => {
-    const saved = localStorage.getItem(STORAGE_KEY);
-    return LANGUAGES.some((l) => l.code === saved) ? saved : "pl";
-  });
+  const [lang] = useState("pl");
 
-  const setLang = useCallback((code) => {
-    if (!messages[code]) return;
-    localStorage.setItem(STORAGE_KEY, code);
-    setLangState(code);
-  }, []);
+  const setLang = useCallback(() => {}, []);
 
   useEffect(() => {
-    document.documentElement.lang = lang === "uk" ? "uk" : lang;
+    document.documentElement.lang = "pl";
   }, [lang]);
 
   const t = useCallback(
     (key, vars) => {
-      const value = getNested(messages[lang], key) ?? getNested(messages.en, key);
+      const value = getNested(messages.pl, key);
       if (typeof value === "string") return interpolate(value, vars);
       return value;
     },
-    [lang]
+    []
   );
 
   const localizedServices = useMemo(
     () =>
       servicesBase.map((service) => {
-        const texts = getServiceTexts(lang, service.slug, t);
+        const texts = getServiceTexts("pl", service.slug, t);
         return {
           ...service,
           title: (texts?.title && typeof texts.title === "string" && texts.title.trim()) || service.title,
@@ -65,7 +51,7 @@ export function LanguageProvider({ children }) {
           seoDescription: (texts?.seoDescription && typeof texts.seoDescription === "string" && texts.seoDescription.trim()) || service.seoDescription,
         };
       }),
-    [t, lang, servicesBase, getServiceTexts]
+    [t, servicesBase, getServiceTexts]
   );
 
   const value = useMemo(
@@ -84,10 +70,10 @@ export function useTranslation() {
   return ctx;
 }
 
-export function getLocalizedService(slug, lang = "en") {
+export function getLocalizedService(slug) {
   const base = servicesDefault.find((s) => s.slug === slug);
   if (!base) return null;
-  const msg = messages[lang] ?? messages.en;
+  const msg = messages.pl;
   const item = msg.servicesItems?.[slug];
   return {
     ...base,

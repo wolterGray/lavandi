@@ -1,4 +1,3 @@
-import { translateFaqItems, translateTeamLocale } from "./autoTranslate";
 import { patchLocaleBlock } from "./contentStore";
 import { buildCosmeticLocaleFromAuthor } from "../components/CosmeticsSection/cosmeticsShared";
 import { buildTeamLocalePayload } from "./localeSync";
@@ -9,53 +8,37 @@ export function publishCosmeticsLocalesFromAuthor(overrides, authorProducts) {
     overrides?.locales?.[CMS_AUTHOR_LANG]?.cosmetics?.products ??
     overrides?.locales?.ru?.cosmetics?.products ??
     {};
-  const previousTranslations = Object.fromEntries(
-    ["pl", "en", "uk"].map((lang) => [
-      lang,
-      overrides?.locales?.[lang]?.cosmetics?.products ?? {},
-    ]),
-  );
+  const previousTranslations = {
+    pl: overrides?.locales?.pl?.cosmetics?.products ?? {},
+  };
 
   let next = patchLocaleBlock(overrides, CMS_AUTHOR_LANG, "cosmetics", {
     products: authorProducts,
   });
 
-  for (const lang of ["pl", "en"]) {
-    const products = {};
-    Object.entries(authorProducts).forEach(([id, fields]) => {
-      products[id] = buildCosmeticLocaleFromAuthor(fields, lang, {
-        previousSource: previousSourceProducts[id] ?? {},
-        previousTranslated: previousTranslations[lang]?.[id] ?? {},
-      });
+  const products = {};
+  Object.entries(authorProducts).forEach(([id, fields]) => {
+    products[id] = buildCosmeticLocaleFromAuthor(fields, "pl", {
+      previousSource: previousSourceProducts[id] ?? {},
+      previousTranslated: previousTranslations.pl?.[id] ?? {},
     });
-    next = patchLocaleBlock(next, lang, "cosmetics", { products });
-  }
+  });
+  next = patchLocaleBlock(next, "pl", "cosmetics", { products });
 
   return next;
 }
 
 export async function publishTeamLocalesFromAuthor(overrides, teamDraft, authorLocaleDraft) {
   const authorTeamLocale = buildTeamLocalePayload(authorLocaleDraft, teamDraft);
-  const translated = await translateTeamLocale(authorTeamLocale);
   let next = { ...overrides, team: teamDraft };
 
   next = patchLocaleBlock(next, CMS_AUTHOR_LANG, "team", authorTeamLocale);
-  Object.entries(translated).forEach(([lang, teamLocale]) => {
-    next = patchLocaleBlock(next, lang, "team", teamLocale);
-  });
 
   return next;
 }
 
 export async function publishFaqLocalesFromAuthor(overrides, authorItems) {
-  const translated = await translateFaqItems(authorItems);
-  return {
-    ...overrides,
-    faq: {
-      [CMS_AUTHOR_LANG]: authorItems,
-      ...translated,
-    },
-  };
+  return { ...overrides, faq: { [CMS_AUTHOR_LANG]: authorItems } };
 }
 
 /** @deprecated use publishTeamLocalesFromAuthor */

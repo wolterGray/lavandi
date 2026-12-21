@@ -23,6 +23,7 @@ import {
   mergeProductTexts,
   mergeServiceTexts,
   mergeTeamMemberTexts,
+  normalizePolishOnlyContent,
 } from "../admin/siteContent";
 import { adminRu } from "../admin/adminStrings";
 import { buildFullPublishedOverrides } from "../admin/publishFullContent";
@@ -93,9 +94,10 @@ export function ContentProvider({ children }) {
       .then((remote) => {
         if (cancelled) return;
         if (remote?.overrides && contentVersion.current === undefined) {
-          overridesRef.current = remote.overrides;
-          setOverrides(remote.overrides);
-          saveOverrides(remote.overrides);
+          const polishOverrides = normalizePolishOnlyContent(remote.overrides);
+          overridesRef.current = polishOverrides;
+          setOverrides(polishOverrides);
+          saveOverrides(polishOverrides);
           contentVersion.current = remote.updatedAt ?? null;
           setLastSyncedAt(contentVersion.current);
         }

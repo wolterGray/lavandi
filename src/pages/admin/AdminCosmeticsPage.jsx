@@ -138,7 +138,7 @@ function buildDefaultTexts(cosmetics, activeLang, overrides) {
   return products;
 }
 
-const ADMIN_COSMETIC_LANGS = ["uk", "pl", "en"];
+const ADMIN_COSMETIC_LANGS = ["pl"];
 
 export default function AdminCosmeticsPage() {
   const { cosmetics, rawCosmetics, featuredCosmeticIds, cosmeticRetiredIds, overrides } = useContent();

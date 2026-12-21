@@ -125,6 +125,7 @@ export function useAdminPersist({ successMessage, showSuccessToast = true } = {}
 }
 
 export function LangTabs({ activeLang, onChange, langs = ADMIN_LANG_CODES, disabled = false, className = "mb-6" }) {
+  if (langs.length <= 1) return null;
   return (
     <div className={`flex flex-wrap gap-2 ${className}`}>
       {langs.map((code) => (
