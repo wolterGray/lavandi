@@ -9,6 +9,7 @@ import Button from "../../ui/Button";
 import { fetchSiteBookingMasters, fetchSiteBookingSlots, submitSiteBookingRequest } from "../../utils/siteBookingApi";
 import { defaultPhonePlaceholder, formatInternationalPhoneInput, validateInternationalPhoneInput } from "../../utils/internationalPhone";
 import { updateStudioBrand } from "../../utils/studioBrand.mjs";
+import { useSearchParams } from "react-router-dom";
 import "./BookingSection.css";
 
 const DAYS_IN_CAROUSEL = 28;
@@ -60,6 +61,7 @@ const EN_PL_COPY = {
   next: "Continue / Dalej",
   noServices: "No bookable treatments / Brak dostępnych usług",
   noSlots: "No available times for this day / Brak wolnych terminów w tym dniu",
+  couplesUnavailable: "For a couples massage, two specialists must be available at the same time. Call us to arrange a visit / Na masaż dla dwojga potrzebnych jest dwóch dostępnych specjalistów w tym samym czasie. Zadzwoń, aby ustalić wizytę.",
   noteLabel: "Notes / Uwagi",
   notePlaceholder: "Special requests or details / Uwagi dotyczące wizyty...",
   optional: "optional / opcjonalnie",
@@ -113,6 +115,7 @@ const UK_EN_COPY = {
   next: "Далі / Continue",
   noServices: "Немає доступних послуг / No bookable treatments",
   noSlots: "На цей день немає вільного часу / No available times for this day",
+  couplesUnavailable: "Для масажу для двох потрібні два вільні спеціалісти одночасно. Зателефонуйте, щоб узгодити візит / For a couples massage, two specialists must be available at the same time. Call us to arrange a visit.",
   noteLabel: "Примітки / Notes",
   notePlaceholder: "Побажання або деталі запису / Special requests or details...",
   optional: "необов'язково / optional",
@@ -238,11 +241,13 @@ function Field({ children, className = "", id, label, optional }) {
 
 export default function BookingSection({ isStandalone = false }) {
   const { t, lang, localizedServices } = useTranslation();
+  const [searchParams] = useSearchParams();
   const { contact } = useContent();
   const isUkrainianMode = lang === "uk";
   const copy = isUkrainianMode ? UK_EN_COPY : EN_PL_COPY;
   const bilingualServices = isUkrainianMode ? UK_EN_SERVICES : EN_PL_SERVICES;
   const siteBookingEnabled = contact?.siteBookingEnabled !== false;
+  const requestedServiceSlug = searchParams.get("service")?.trim() || "";
   const dateInputRef = useRef(null);
   const datesRef = useRef(null);
   const slotsRef = useRef(null);
@@ -256,7 +261,7 @@ export default function BookingSection({ isStandalone = false }) {
   const [servicesByMaster, setServicesByMaster] = useState({});
   const [bookingServicesByMaster, setBookingServicesByMaster] = useState(null);
   const [availabilityVersion, setAvailabilityVersion] = useState(0);
-  const [form, setForm] = useState({ clientEmail: "", clientName: "", clientPhone: "", durationMinutes: "", note: "", preferredDate: "", preferredMaster: "", preferredTime: "", serviceSlug: "" });
+  const [form, setForm] = useState({ clientEmail: "", clientName: "", clientPhone: "", durationMinutes: "", note: "", preferredDate: "", preferredMaster: "", preferredTime: "", serviceSlug: requestedServiceSlug });
   const [slots, setSlots] = useState([]);
   const [dateAvailability, setDateAvailability] = useState({});
   const [dateSearchLoading, setDateSearchLoading] = useState(false);
@@ -276,10 +281,24 @@ export default function BookingSection({ isStandalone = false }) {
         }
         if (data?.bookingServicesByMaster && typeof data.bookingServicesByMaster === "object") {
           setBookingServicesByMaster(data.bookingServicesByMaster);
+          if (requestedServiceSlug) {
+            const preferredMaster = apiMasters.find((master) =>
+              Object.entries(data.bookingServicesByMaster).some(([name, choices]) =>
+                formatMasterDisplay(name) === master && choices.some(({ slug }) => slug === requestedServiceSlug),
+              ),
+            );
+            if (preferredMaster) {
+              setForm((current) => ({
+                ...current,
+                preferredMaster,
+                serviceSlug: requestedServiceSlug,
+              }));
+            }
+          }
         }
       })
       .catch(() => {});
-  }, []);
+  }, [requestedServiceSlug]);
 
   const availableServices = useMemo(() => {
     const masterKey = formatMasterDisplay(form.preferredMaster);
@@ -303,6 +322,7 @@ export default function BookingSection({ isStandalone = false }) {
   );
   const selectedService = availableServices.find(({ slug }) => slug === form.serviceSlug) ?? null;
   const selectedServiceSlug = selectedService?.slug ?? "";
+  const isCouplesService = selectedServiceSlug === "masaz-dla-dwojga";
   const selectedServiceApiName = selectedService?.sourceTitle ||
     EN_PL_SERVICES[selectedServiceSlug]?.split(" / ").at(-1) || selectedService?.title || "";
   const selectedServiceLabel = updateStudioBrand(bilingualServices[selectedService?.slug] || selectedService?.title);
@@ -629,7 +649,7 @@ export default function BookingSection({ isStandalone = false }) {
                   </div>
                   <div className={`booking-schedule-block ${!hasDate && !isAvailabilityLoading ? "booking-block--disabled" : ""} ${isAvailabilityLoading ? "is-loading" : ""}`.trim()}>
                     <div className="booking-block-heading booking-time-heading"><div><span>02</span><h3>{copy.time}</h3></div>{!isAvailabilityLoading ? <div className="booking-slot-controls"><button aria-label={copy.previousTimes} disabled={!hasDate || !slotScroll.left} type="button" onClick={() => scrollSlots(-1)}><ChevronLeft /></button><button aria-label={copy.nextTimes} disabled={!hasDate || !slotScroll.right} type="button" onClick={() => scrollSlots(1)}><ChevronRight /></button></div> : null}</div>
-                    <div ref={slotsRef} className="booking-slots" aria-busy={isAvailabilityLoading} aria-live="polite" onScroll={updateSlotScroll}>{isAvailabilityLoading ? <div className="booking-slot-loading" role="status"><LoaderCircle aria-hidden="true" /><span>{copy.slotsLoading}</span></div> : !hasDate ? <div className="booking-empty"><Clock3 /><span>{copy.selectDateHint}</span></div> : !visibleSlots.length ? <div className="booking-empty"><Clock3 /><span>{slotsError || copy.noSlots}</span></div> : slotPages.map((pageSlots, pageIndex) => <div className="booking-slot-page" key={`${form.preferredDate}-${pageIndex}`} style={{ "--booking-slot-columns": slotColumns }}>{pageSlots.map((slot) => { const slotKey = getSlotKey(slot); const active = form.preferredTime === slotKey; return <button aria-pressed={active} className={active ? "is-active" : ""} disabled={!hasDate} key={`${slot.master}-${slot.startTime}`} type="button" onClick={() => updateField("preferredTime", slotKey)}><strong>{normalizeSlotTime(slot.startTime)}</strong><span>{formatMasterDisplay(slot.master)}</span>{active ? <Check size={15} /> : null}</button>; })}</div>)}</div>
+                    <div ref={slotsRef} className="booking-slots" aria-busy={isAvailabilityLoading} aria-live="polite" onScroll={updateSlotScroll}>{isAvailabilityLoading ? <div className="booking-slot-loading" role="status"><LoaderCircle aria-hidden="true" /><span>{copy.slotsLoading}</span></div> : !hasDate ? <div className="booking-empty"><Clock3 /><span>{copy.selectDateHint}</span></div> : !visibleSlots.length ? <div className="booking-empty"><Clock3 /><span>{slotsError || (isCouplesService ? copy.couplesUnavailable : copy.noSlots)}</span>{isCouplesService && !slotsError ? <Button href={`tel:${contact.phone}`} size="sm">{copy.callNow}: {contact.phoneDisplay}</Button> : null}</div> : slotPages.map((pageSlots, pageIndex) => <div className="booking-slot-page" key={`${form.preferredDate}-${pageIndex}`} style={{ "--booking-slot-columns": slotColumns }}>{pageSlots.map((slot) => { const slotKey = getSlotKey(slot); const active = form.preferredTime === slotKey; return <button aria-pressed={active} className={active ? "is-active" : ""} disabled={!hasDate} key={`${slot.master}-${slot.startTime}`} type="button" onClick={() => updateField("preferredTime", slotKey)}><strong>{normalizeSlotTime(slot.startTime)}</strong><span>{formatMasterDisplay(slot.master)}</span>{active ? <Check size={15} /> : null}</button>; })}</div>)}</div>
                   </div>
                 </div>
                 {submitState.error ? <p className="booking-error" role="alert">{submitState.error}</p> : null}

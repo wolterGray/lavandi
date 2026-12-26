@@ -417,7 +417,7 @@ export default function CosmeticProductPage({ product }) {
                 </div>
               </dl>
 
-              <p className={`mt-4 inline-flex rounded-pill border px-4 py-2 text-sm font-semibold ${
+              <p className={`mt-4 inline-flex rounded-[2px] border px-4 py-2 text-sm font-medium tracking-[0.04em] ${
                 availability.status === "IN_STOCK"
                   ? "border-gold/30 bg-gold/[0.08] text-gold"
                   : availability.status === "COMING_SOON"
@@ -432,7 +432,7 @@ export default function CosmeticProductPage({ product }) {
               ) : null}
 
               {product.composition ? (
-                <div className="mt-8 rounded-card border border-border/40 bg-surface/60 p-5">
+                <div className="mt-8 rounded-card border border-white/[0.025] bg-surface/60 p-5">
                   <h2 className="text-[10px] font-bold uppercase tracking-[0.14em] text-gold">
                     {t("cosmetics.compositionLabel")}
                   </h2>

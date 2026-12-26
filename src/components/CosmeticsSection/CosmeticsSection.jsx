@@ -66,7 +66,7 @@ export default function CosmeticsSection() {
         <ScrollAnimationWrapper delay={0.12} className="mt-10 flex justify-center">
           <RouterLink
             to={COSMETICS_ROUTE}
-            className="inline-flex min-h-[52px] items-center justify-center rounded-pill border border-gold/40 bg-gold/10 px-9 font-display text-xs font-bold uppercase tracking-[0.22em] text-gold transition duration-300 ease-luxury hover:border-gold hover:bg-gold hover:text-void"
+            className="inline-flex min-h-[52px] items-center justify-center rounded-[2px] border border-white/[0.22] bg-white/[0.04] px-7 font-sans text-[0.75rem] font-medium uppercase tracking-[0.15em] text-milk transition duration-300 ease-luxury hover:border-gold hover:text-gold"
           >
             {t("cosmetics.viewAll")}
           </RouterLink>

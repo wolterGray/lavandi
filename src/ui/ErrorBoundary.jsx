@@ -19,7 +19,7 @@ export default class ErrorBoundary extends Component {
           <button
             type="button"
             onClick={() => window.location.reload()}
-            className="mt-6 rounded-pill border border-border/20 px-6 py-3 text-sm text-milk transition hover:border-gold hover:text-gold"
+          className="mt-6 rounded-[2px] border border-white/[0.22] bg-white/[0.04] px-6 py-3 text-sm text-milk transition hover:border-gold hover:text-gold"
           >
             Reload page
           </button>

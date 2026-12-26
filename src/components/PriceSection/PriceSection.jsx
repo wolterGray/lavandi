@@ -54,13 +54,13 @@ function PriceSection({ services = [] }) {
 
           {/* Master / Top Master Toggle */}
           <div className="mb-6 flex justify-center">
-            <div className="inline-flex rounded-pill border border-border/50 bg-card/80 p-1 shadow-spa backdrop-blur-sm">
+            <div className="inline-flex rounded-[2px] border border-white/[0.08] bg-card/80 p-1 shadow-spa backdrop-blur-sm">
               <button
                 type="button"
                 onClick={() => setMasterTier("master")}
                 aria-pressed={masterTier === "master"}
                 className={[
-                  "rounded-pill px-6 py-2.5 text-xs font-bold uppercase tracking-[0.15em] transition-all duration-300",
+                  "rounded-[2px] px-6 py-2.5 text-[0.75rem] font-medium uppercase tracking-[0.15em] transition-all duration-300",
                   masterTier === "master"
                     ? "bg-gold text-void shadow-spa font-extrabold"
                     : "text-stone hover:text-gold",
@@ -73,7 +73,7 @@ function PriceSection({ services = [] }) {
                 onClick={() => setMasterTier("topMaster")}
                 aria-pressed={masterTier === "topMaster"}
                 className={[
-                  "rounded-pill px-6 py-2.5 text-xs font-bold uppercase tracking-[0.15em] transition-all duration-300",
+                  "rounded-[2px] px-6 py-2.5 text-[0.75rem] font-medium uppercase tracking-[0.15em] transition-all duration-300",
                   masterTier === "topMaster"
                     ? "bg-gold text-void shadow-spa font-extrabold"
                     : "text-stone hover:text-gold",
@@ -95,7 +95,7 @@ function PriceSection({ services = [] }) {
                   onClick={() => setSelectedTime(time)}
                   aria-pressed={active}
                   className={[
-                    "rounded-pill px-6 py-2.5 text-xs font-bold uppercase tracking-[0.15em] transition-all duration-300 border",
+                    "rounded-[2px] px-6 py-2.5 text-[0.75rem] font-medium uppercase tracking-[0.15em] transition-all duration-300 border",
                     active
                       ? "bg-gold text-void border-gold"
                       : "bg-card text-stone border-border/40 hover:border-gold/40 hover:text-gold",

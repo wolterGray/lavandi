@@ -2,9 +2,9 @@
   display: grid;
   min-height: 390px;
   grid-template-columns: minmax(0, 0.9fr) minmax(420px, 1.1fr);
-  background: #0d0910;
-  border-top: 1px solid rgba(224, 195, 139, 0.16);
-  border-bottom: 1px solid rgba(224, 195, 139, 0.16);
+  background: var(--color-surface);
+  border-top: 1px solid rgba(197, 160, 89, 0.2);
+  border-bottom: 1px solid rgba(197, 160, 89, 0.2);
 }
 
 .booking-cta__media {
@@ -31,7 +31,7 @@
 
 .booking-cta__label {
   margin: 0 0 14px;
-  color: #dec184;
+  color: var(--color-gold);
   font-size: 11px;
   font-weight: 600;
   letter-spacing: 0.18em;
@@ -41,7 +41,7 @@
 .booking-cta__content h2 {
   max-width: 590px;
   margin: 0;
-  color: #f6eff2;
+  color: var(--color-text);
   font-family: var(--font-heading, serif);
   font-size: clamp(34px, 4vw, 54px);
   font-weight: 500;
@@ -52,33 +52,32 @@
 .booking-cta__text {
   max-width: 540px;
   margin: 20px 0 28px;
-  color: #aa9da3;
+  color: var(--color-secondary);
   font-size: 16px;
   line-height: 1.65;
 }
 
 .booking-cta__button {
   display: inline-flex;
-  min-height: 50px;
+  min-height: 48px;
   align-items: center;
   justify-content: center;
   gap: 16px;
-  padding: 0 24px;
-  border: 1px solid #dec184;
-  border-radius: 6px;
-  color: #171016;
-  background: #dec184;
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 0.14em;
+  padding: 14px 28px;
+  border: 1px solid var(--color-gold);
+  border-radius: 2px;
+  color: var(--color-bg);
+  background: linear-gradient(135deg, #c5a059 0%, #9a7b40 100%);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.15em;
   text-decoration: none;
   text-transform: uppercase;
-  transition: background-color 180ms ease, border-color 180ms ease, transform 180ms ease;
+  transition: filter 180ms ease, opacity 180ms ease, transform 180ms ease;
 }
 
 .booking-cta__button:hover {
-  border-color: #efd99f;
-  background: #efd99f;
+  filter: brightness(1.08);
   transform: translateY(-1px);
 }
 

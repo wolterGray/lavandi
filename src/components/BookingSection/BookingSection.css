@@ -10,7 +10,7 @@
   position: fixed;
   inset: 0;
   z-index: -1;
-  background-image: linear-gradient(rgba(10, 6, 11, 0.76), rgba(10, 6, 11, 0.82)), url("/booking/booking.jpg");
+  background-image: linear-gradient(rgba(12, 12, 14, 0.76), rgba(12, 12, 14, 0.82)), url("/booking/booking.jpg");
   background-position: center;
   background-repeat: no-repeat;
   background-size: cover;
@@ -19,18 +19,18 @@
 .booking-mobile-header { display: none; }
 
 .booking-section {
-  --booking-bg: #0d0910;
-  --booking-panel: rgba(17, 12, 19, 0.96);
+  --booking-bg: #0c0c0e;
+  --booking-panel: rgba(20, 20, 23, 0.96);
   --booking-field: rgba(255, 255, 255, 0.035);
-  --booking-border: rgba(224, 195, 139, 0.2);
-  --booking-border-strong: rgba(224, 195, 139, 0.48);
-  --booking-gold: #dec184;
-  --booking-muted: #a59a9f;
+  --booking-border: rgba(255, 255, 255, 0.08);
+  --booking-border-strong: rgba(197, 160, 89, 0.35);
+  --booking-gold: #c5a059;
+  --booking-muted: #9e9a94;
   position: relative;
   isolation: isolate;
   min-height: 760px;
   padding: 92px 0;
-  color: #f7f1f3;
+  color: #f3f1ed;
   background: var(--booking-bg);
 }
 
@@ -353,7 +353,7 @@
 }
 
 @media (max-width: 768px) {
-  .booking-page { width: 100%; max-width: 100vw; min-height: 100dvh; overflow-x: clip; background: var(--booking-bg, #0d0910); }
+ .booking-page { width: 100%; max-width: 100vw; min-height: 100dvh; overflow-x: clip; background: var(--booking-bg, #0c0c0e); }
   .booking-page::before { display: none; }
   .booking-desktop-header, .booking-desktop-footer { display: none; }
   .booking-mobile-header { position: sticky; top: 0; z-index: 50; display: grid; width: 100%; max-width: 100vw; min-height: 60px; grid-template-columns: 82px minmax(0, 1fr) min-content; align-items: center; gap: 8px; padding: calc(8px + env(safe-area-inset-top)) 12px 8px; border-bottom: 1px solid rgba(224, 195, 139, .18); background: rgba(13, 9, 16, .98); }

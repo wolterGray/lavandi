@@ -3,8 +3,8 @@
   "short_name": "NUARR",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#08060C",
-  "theme_color": "#08060C",
+  "background_color": "#0C0C0E",
+  "theme_color": "#0C0C0E",
   "icons": [
     {
       "src": "/favicon-192x192.png",

@@ -10,6 +10,7 @@ import { useTranslation } from "../i18n/LanguageProvider";
 import { isImageRef } from "../admin/siteImages";
 import { SITE_URL } from "../constants/theme";
 import { COSMETICS_ROUTE } from "../components/CosmeticsSection/cosmeticsShared";
+import { getServiceSeo } from "../utils/serviceSeo";
 
 function resolveOgImage(image) {
   if (!image || isImageRef(image) || image.startsWith("data:")) {
@@ -35,6 +36,7 @@ function PageNav() {
 export default function ServicePage({ service }) {
   const { t, lang } = useTranslation();
   const pageUrl = `${SITE_URL}/uslugi/${service.slug}`;
+  const seo = getServiceSeo(service);
 
   const navItems = [
     { label: t("nav.home"), path: "home" },
@@ -55,11 +57,11 @@ export default function ServicePage({ service }) {
     <>
       <Helmet>
         <html lang={lang === "uk" ? "uk" : lang} />
-        <title>{service.seoTitle}</title>
-        <meta name="description" content={service.seoDescription} />
+        <title>{seo.title}</title>
+        <meta name="description" content={seo.description} />
         <link rel="canonical" href={pageUrl} />
-        <meta property="og:title" content={service.seoTitle} />
-        <meta property="og:description" content={service.seoDescription} />
+        <meta property="og:title" content={seo.title} />
+        <meta property="og:description" content={seo.description} />
         <meta property="og:url" content={pageUrl} />
         <meta property="og:image" content={resolveOgImage(service.img)} />
         <script type="application/ld+json">
@@ -136,10 +138,10 @@ export default function ServicePage({ service }) {
               </div>
 
               <div className="mt-6 flex flex-col gap-3 sm:flex-row">
-                <BookVisitButton size="lg" className="w-full sm:w-auto">
+                <BookVisitButton serviceSlug={service.slug} size="lg" className="w-full sm:w-auto">
                   {t("servicePage.book")}
                 </BookVisitButton>
-                <Link to="/#services" className="inline-flex min-h-[52px] w-full items-center justify-center rounded-pill border border-border/60 px-7 font-display text-xs font-bold uppercase tracking-[0.18em] text-milk transition duration-300 hover:border-gold/60 hover:bg-gold/[0.06] hover:text-gold sm:w-auto">
+                <Link to="/#services" className="inline-flex min-h-[52px] w-full items-center justify-center rounded-[2px] border border-white/[0.22] bg-white/[0.04] px-7 font-sans text-[0.75rem] font-medium uppercase tracking-[0.15em] text-milk transition duration-300 hover:border-gold hover:text-gold sm:w-auto">
                   {t("servicePage.backToServices")}
                 </Link>
               </div>

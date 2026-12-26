@@ -38,19 +38,10 @@ function NavLink({ label, path, to, className, onClick, linkToHome, offset = -80
 export default function Header({
   navItems,
   linkToHome = false,
-  transparent = false,
   hideBookButton = false,
 }) {
   const { t } = useTranslation();
-  const [scrolled, setScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 80);
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
 
   useEffect(() => {
     document.body.style.overflow = mobileMenuOpen ? "hidden" : "";
@@ -70,13 +61,7 @@ export default function Header({
       >
         <div
           className={`fixed inset-x-0 top-0 z-50 w-full transition-all duration-300 ${
-            transparent
-              ? scrolled
-                ? "bg-[#0a060b]/85 backdrop-blur-md shadow-header border-b border-white/5"
-                : "bg-transparent border-b border-transparent"
-              : scrolled
-              ? "bg-purple-header/95 backdrop-blur-md shadow-header"
-              : "bg-purple-header/95 backdrop-blur-md"
+            "bg-[rgba(12,12,14,0.65)] backdrop-blur-[12px] shadow-header border-b border-[rgba(197,160,89,0.1)]"
           }`}
         >
           <Container className="flex items-center justify-between gap-3 py-3.5 lg:py-4">
@@ -96,20 +81,20 @@ export default function Header({
                 path={path}
                 to={to}
                 linkToHome={linkToHome}
-                className="font-outfit text-[11px] font-medium uppercase tracking-[0.18em] text-stone transition hover:text-milk"
+                className="font-outfit text-[0.75rem] font-normal uppercase tracking-[0.14em] text-[#D8D4CE] transition hover:text-gold"
               />
             ))}
           </nav>
 
           <div className="flex items-center gap-2 sm:gap-3">
             {!hideBookButton && (
-              <BookVisitButton size="sm" className="hidden md:inline-flex">
+              <BookVisitButton size="sm" className="hidden border-[rgba(197,160,89,0.42)] bg-[rgba(12,12,14,0.55)] !text-[#F3F1ED] hover:border-gold hover:bg-[rgba(12,12,14,0.72)] hover:!text-[#F3F1ED] hover:brightness-100 md:inline-flex">
                 {t("nav.book")}
               </BookVisitButton>
             )}
             <button
               type="button"
-              className="inline-flex h-10 w-10 items-center justify-center rounded-pill border border-border/60 text-milk lg:hidden"
+              className="inline-flex h-10 w-10 items-center justify-center rounded-[2px] border border-[rgba(255,255,255,0.08)] text-milk lg:hidden"
               onClick={() => setMobileMenuOpen(true)}
               aria-label={t("nav.menu")}
               aria-expanded={mobileMenuOpen}

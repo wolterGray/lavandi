@@ -1,5 +1,6 @@
 const { mkdirSync, readFileSync, writeFileSync, existsSync } = require("fs");
 const path = require("path");
+const { getServiceSeo } = require("./serviceSeo.cjs");
 const { readSnapshot } = require("./seoBuildData.cjs");
 
 const ROOT = path.resolve(__dirname, "..");
@@ -205,9 +206,10 @@ async function main() {
 
   for (const service of services) {
     const canonical = `${SITE_URL}/uslugi/${service.slug}`;
+    const seo = getServiceSeo(service);
     writeRoute(`/uslugi/${service.slug}`, renderPage(template, {
-      title: service.seoTitle || `${service.title} – NUARR Warszawa`,
-      description: service.seoDescription || service.desc,
+      title: seo.title,
+      description: seo.description,
       canonical,
       image: absoluteUrl(service.img),
       markup: fallbackMarkup({

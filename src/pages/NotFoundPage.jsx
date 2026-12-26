@@ -33,14 +33,14 @@ export default function NotFoundPage() {
           <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
             <Link
               to="/"
-              className="inline-flex min-h-[50px] items-center justify-center gap-2 rounded-pill bg-gold px-7 text-[11px] font-bold uppercase tracking-[0.16em] text-void transition hover:bg-gold-hover"
+              className="inline-flex min-h-[50px] items-center justify-center gap-2 rounded-[2px] border border-gold/60 bg-gradient-to-br from-gold to-gold-hover px-7 text-[0.75rem] font-medium uppercase tracking-[0.15em] text-void transition hover:brightness-110"
             >
               <ArrowLeft className="h-4 w-4" aria-hidden />
               {t("common.home")}
             </Link>
             <Link
               to={COSMETICS_ROUTE}
-              className="inline-flex min-h-[50px] items-center justify-center gap-2 rounded-pill border border-border/60 px-7 text-[11px] font-bold uppercase tracking-[0.16em] text-milk transition hover:border-gold/50 hover:text-gold"
+              className="inline-flex min-h-[50px] items-center justify-center gap-2 rounded-[2px] border border-white/[0.22] bg-white/[0.04] px-7 text-[0.75rem] font-medium uppercase tracking-[0.15em] text-milk transition hover:border-gold hover:text-gold"
             >
               <Search className="h-4 w-4" aria-hidden />
               {t("notFound.catalog")}

@@ -23,7 +23,7 @@ function DiscountBadge({discount}) {
   if (!discount) return null;
 
   return (
-    <span className="absolute right-3 top-3 rounded-full border border-gold/25 bg-void/75 px-2 py-0.5 text-[9px] font-bold uppercase tracking-[0.1em] text-gold backdrop-blur-sm">
+    <span className="absolute right-3 top-3 rounded-[2px] border border-[rgba(197,160,89,0.35)] bg-void/75 px-2 py-0.5 text-[9px] font-medium uppercase tracking-[0.1em] text-gold backdrop-blur-sm">
       -{discount}%
     </span>
   );
@@ -36,7 +36,7 @@ function ServiceCard({service, index}) {
 
   return (
     <ScrollAnimationWrapper delay={index * 0.05}>
-      <article className="group relative flex h-full flex-col overflow-hidden rounded-card border border-border/45 bg-card shadow-spa transition duration-500 ease-luxury hover:border-gold/20 hover:shadow-spa-hover focus-within:border-gold/25">
+      <article className="group relative flex h-full flex-col overflow-hidden rounded-card border border-white/[0.025] bg-card shadow-spa transition duration-500 ease-luxury hover:border-gold/20 hover:shadow-spa-hover focus-within:border-gold/25">
         <Link
           to={`/uslugi/${service.slug}`}
           className="relative z-10 flex h-full flex-col outline-none focus:outline-none focus-visible:outline-none">
@@ -109,7 +109,7 @@ export default function MassageServices({services = []}) {
           className="mt-12 flex justify-center sm:mt-14">
           <BookVisitButton
             size="lg"
-            className="bg-[#d8b88a] text-[#1d1510] hover:bg-[#d0a96d]">
+            className="">
             {t("services.book")}
           </BookVisitButton>
         </ScrollAnimationWrapper>

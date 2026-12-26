@@ -4,16 +4,16 @@
 
 @layer base {
   :root {
-    --color-bg: #08060c;
-    --color-surface: #0c0a10;
-    --color-purple-header: #130b1e;
-    --color-card: #100e14;
-    --color-border: #1a1520;
-    --color-text: #e5dfd8;
-    --color-secondary: #9a8880;
-    --color-gold: #e2c075;
-    --color-gold-hover: #cfa755;
-    --color-footer: #07050a;
+    --color-bg: #0c0c0e;
+    --color-surface: #141417;
+    --color-purple-header: #0c0c0e;
+    --color-card: #141417;
+    --color-border: rgba(255, 255, 255, 0.08);
+    --color-text: #f3f1ed;
+    --color-secondary: #9e9a94;
+    --color-gold: #c5a059;
+    --color-gold-hover: #9a7b40;
+    --color-footer: #0c0c0e;
     --hero-fade-height: clamp(11rem, 38vh, 20rem);
   }
 
@@ -49,10 +49,10 @@
   body {
     @apply overflow-x-hidden bg-void font-sans text-stone antialiased;
     background-image:
-      radial-gradient(ellipse 110% 70% at 50% -15%, rgba(154, 132, 88, 0.03) 0%, transparent 52%),
-      radial-gradient(ellipse 90% 55% at 50% 105%, rgba(8, 6, 12, 0.55) 0%, transparent 65%),
-      radial-gradient(ellipse 70% 45% at 0% 60%, rgba(120, 90, 70, 0.025) 0%, transparent 55%),
-      radial-gradient(ellipse 70% 45% at 100% 60%, rgba(120, 90, 70, 0.025) 0%, transparent 55%);
+      radial-gradient(ellipse 110% 70% at 50% -15%, rgba(197, 160, 89, 0.035) 0%, transparent 52%),
+      radial-gradient(ellipse 90% 55% at 50% 105%, rgba(0, 0, 0, 0.55) 0%, transparent 65%),
+      radial-gradient(ellipse 70% 45% at 0% 60%, rgba(197, 160, 89, 0.018) 0%, transparent 55%),
+      radial-gradient(ellipse 70% 45% at 100% 60%, rgba(197, 160, 89, 0.018) 0%, transparent 55%);
   }
 
   ::selection {
@@ -68,7 +68,7 @@
 
   .hairline {
     @apply h-px w-full;
-    background-color: rgb(26 21 32 / 0.45);
+    background-color: rgba(255, 255, 255, 0.08);
   }
 
   .text-balance {
@@ -90,22 +90,22 @@
   .bg-surface {
     background-color: var(--color-surface);
     background-image:
-      radial-gradient(ellipse 100% 55% at 50% 0%, rgba(154, 132, 88, 0.025) 0%, transparent 58%),
-      radial-gradient(ellipse 80% 40% at 50% 100%, rgba(12, 10, 16, 0.45) 0%, transparent 60%);
+      radial-gradient(ellipse 100% 55% at 50% 0%, rgba(197, 160, 89, 0.025) 0%, transparent 58%),
+      radial-gradient(ellipse 80% 40% at 50% 100%, rgba(0, 0, 0, 0.45) 0%, transparent 60%);
   }
 
   .spa-card {
     @apply overflow-hidden rounded-card bg-card shadow-spa transition duration-700 ease-luxury;
-    border: 1px solid rgb(26 21 32 / 0.55);
+    border: 1px solid rgba(255, 255, 255, 0.025);
   }
 
   .spa-card:hover {
     @apply -translate-y-0.5 shadow-spa-hover;
-    border-color: rgb(184 149 107 / 0.18);
+    border-color: rgba(197, 160, 89, 0.35);
   }
 
   .spa-divider {
-    @apply mx-auto my-6 h-[2px] w-16 bg-[#d9a752] rounded-full;
+    @apply mx-auto my-6 h-px w-16 bg-gold;
   }
 
   .hero-section-fade {
@@ -177,24 +177,19 @@
   }
 
   .studio-map .leaflet-container {
-    background: #0c0a10;
+    background: #141417;
     font-family: inherit;
   }
 
-  .logo-gold {
-    filter: brightness(0) saturate(100%) invert(72%) sepia(22%) saturate(520%) hue-rotate(5deg) brightness(88%) contrast(88%);
-    mix-blend-mode: screen;
-  }
-
   .image-skeleton {
-    background-color: rgb(16 14 20 / 1);
+    background-color: #141417;
     background-image: linear-gradient(
       110deg,
-      rgb(16 14 20 / 1) 0%,
-      rgb(26 21 32 / 1) 38%,
-      rgb(184 149 107 / 0.12) 50%,
-      rgb(26 21 32 / 1) 62%,
-      rgb(16 14 20 / 1) 100%
+      rgb(20 20 23 / 1) 0%,
+      rgb(255 255 255 / 0.08) 38%,
+      rgb(197 160 89 / 0.12) 50%,
+      rgb(255 255 255 / 0.08) 62%,
+      rgb(20 20 23 / 1) 100%
     );
     background-size: 220% 100%;
     animation: image-skeleton-shimmer 1.5s ease-in-out infinite;
@@ -219,10 +214,10 @@
   }
 
   .product-surface-silk {
-    background-color: #100814;
+    background-color: #141417;
     background-image:
-      linear-gradient(135deg, rgb(255 255 255 / 0.08) 0%, transparent 26%, rgb(214 175 107 / 0.1) 44%, transparent 62%, rgb(255 255 255 / 0.05) 100%),
-      linear-gradient(38deg, #07050a 0%, #16091d 34%, #2a1230 58%, #0b060f 100%);
+      linear-gradient(135deg, rgb(255 255 255 / 0.08) 0%, transparent 26%, rgb(197 160 89 / 0.1) 44%, transparent 62%, rgb(255 255 255 / 0.05) 100%),
+      linear-gradient(38deg, #0c0c0e 0%, #141417 34%, #202024 58%, #0c0c0e 100%);
     background-size: 180% 180%, 100% 100%;
   }
 

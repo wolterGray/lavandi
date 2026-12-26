@@ -1,5 +1,6 @@
 const fs = require("fs");
 const path = require("path");
+const { getServiceSeo } = require("./serviceSeo.cjs");
 
 const ROOT = path.resolve(__dirname, "..");
 const SNAPSHOT_PATH = path.join(ROOT, ".seo-build", "content-snapshot.json");
@@ -45,12 +46,13 @@ function mergePolishServices(services, overrides, localPolish) {
     const local = localPolish?.servicesItems?.[service.slug] || {};
     const title = cleanText(cms.title) || cleanText(local.title) || cleanText(service.title);
     const desc = cleanText(cms.desc) || cleanText(local.desc) || cleanText(service.desc);
+    const seo = getServiceSeo({ ...service, title, desc });
     return {
       ...service,
       title,
       desc,
-      seoTitle: cleanText(cms.seoTitle) || `${title} — NUARR Warszawa | Masaż premium`,
-      seoDescription: cleanText(cms.seoDescription) || appendLocation(desc),
+      seoTitle: seo.title,
+      seoDescription: seo.description,
     };
   });
 }

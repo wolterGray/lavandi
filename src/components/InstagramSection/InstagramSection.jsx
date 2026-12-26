@@ -47,7 +47,7 @@ export default function InstagramSection() {
             href={SOCIAL.instagram}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-3 rounded-full border border-white/15 bg-white/[0.04] px-6 py-3 text-sm text-white/85 transition hover:border-primaryColor/40 hover:text-primaryColor"
+            className="inline-flex items-center gap-3 rounded-[2px] border border-white/[0.22] bg-white/[0.04] px-6 py-3 text-sm text-white/85 transition hover:border-gold hover:text-gold"
           >
             <FaInstagram className="text-lg text-primaryColor" />
             Obserwuj @nuar_massage

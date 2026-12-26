@@ -3,10 +3,15 @@ import Button from "./Button";
 
 export const BOOKING_PATH = "/booking";
 
-export function BookVisitLink({ onClick, className = "", children, ...props }) {
+export function getBookingPath(serviceSlug = "") {
+  const slug = String(serviceSlug ?? "").trim();
+  return slug ? `${BOOKING_PATH}?service=${encodeURIComponent(slug)}` : BOOKING_PATH;
+}
+
+export function BookVisitLink({ onClick, className = "", children, serviceSlug, ...props }) {
   return (
     <Link
-      to={BOOKING_PATH}
+      to={getBookingPath(serviceSlug)}
       className={className}
       onClick={onClick}
       {...props}
@@ -16,11 +21,11 @@ export function BookVisitLink({ onClick, className = "", children, ...props }) {
   );
 }
 
-export default function BookVisitButton({ onClick, ...props }) {
+export default function BookVisitButton({ onClick, serviceSlug, ...props }) {
   return (
     <Button
       {...props}
-      to={BOOKING_PATH}
+      to={getBookingPath(serviceSlug)}
       onClick={onClick}
     />
   );

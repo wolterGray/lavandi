@@ -51,7 +51,7 @@ export default function StudioMap({ lat, lng, mapsLink, openLabel }) {
         <Marker position={position} icon={studioIcon} />
         <MapResize active={inView} />
       </MapContainer>
-      <a href={mapsLink} target="_blank" rel="noopener noreferrer" className="absolute bottom-4 right-4 z-[500] rounded-pill bg-gold px-4 py-2 text-[10px] font-bold uppercase tracking-[0.12em] text-white transition hover:bg-gold-dark">
+      <a href={mapsLink} target="_blank" rel="noopener noreferrer" className="absolute bottom-4 right-4 z-[500] rounded-[2px] border border-gold/60 bg-gradient-to-br from-gold to-gold-hover px-4 py-2 text-[0.75rem] font-medium uppercase tracking-[0.15em] text-void transition hover:brightness-110">
         {openLabel}
       </a>
     </div>
