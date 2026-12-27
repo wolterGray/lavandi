@@ -46,12 +46,13 @@ export function clearOverrides() {
 }
 
 export function isServicesCatalogCurrent(services) {
-  if (!Array.isArray(services) || services.length === 0) return false;
-  const hasStalePrice = services.some(
-    (s) => (Number(s.discount) || 0) > 0 || (Array.isArray(s.price) && s.price.includes(255))
+  // CRM is the source of truth for the service catalog. Do not reject a valid
+  // catalog because it contains newly created services or no longer matches
+  // an old hard-coded price/slug heuristic.
+  return Array.isArray(services) && services.some(
+    (service) => service && String(service.slug || "").trim() &&
+      (Array.isArray(service.time) || Array.isArray(service.variants)),
   );
-  const hasDlaDwojga = services.some((s) => s.slug === "masaz-dla-dwojga");
-  return !hasStalePrice && hasDlaDwojga;
 }
 
 export function mergeContent(overrides = loadOverrides()) {

@@ -44,7 +44,9 @@ function Home() {
           speed={1000}
           loop={slides.length > 1}
           autoplay={{ delay: 6500, disableOnInteraction: false }}
-          onSlideChange={(swiper) => setActiveSlideIndex(swiper.realIndex)}
+          onRealIndexChange={(swiper, realIndex) => {
+            setActiveSlideIndex(realIndex ?? swiper.realIndex ?? 0);
+          }}
         >
           {slides.map((slide, index) => (
             <SwiperSlide key={`${slide.title}-${slide.img}`}>
@@ -70,6 +72,13 @@ function Home() {
         <div className="max-w-[35rem]">
           <p className="mb-5 text-[10px] font-medium uppercase tracking-[0.3em] text-[#C6AA78] sm:text-xs">
             NUARR · WARSZAWA
+          </p>
+          <p
+            key={`hero-title-${activeSlideIndex}-${activeSlide?.title ?? ""}`}
+            className="mb-2 max-w-md font-display text-xl leading-tight text-[#F4EEE8]/90 animate-in fade-in duration-700 sm:text-2xl"
+            aria-live="polite"
+          >
+            {activeSlide?.title}
           </p>
           <h1 className="max-w-[34rem] font-display text-[2.75rem] font-normal leading-[0.98] tracking-[-0.035em] text-[#F4EEE8] text-balance sm:text-6xl lg:text-[5.25rem]">
             Sztuka głębokiego relaksu.
