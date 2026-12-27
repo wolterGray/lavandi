@@ -113,7 +113,7 @@ export default function Header({
           <>
             <motion.button
               aria-label={t("nav.close")}
-              className="fixed inset-0 z-50 bg-void/70 backdrop-blur-sm"
+              className="mobile-menu-backdrop fixed inset-0 z-50 bg-void/70 backdrop-blur-sm"
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
@@ -125,7 +125,7 @@ export default function Header({
               initial={{ opacity: 0, x: "100%" }}
               animate={{ opacity: 1, x: 0 }}
               exit={{ opacity: 0, x: "100%" }}
-              className="fixed inset-y-0 right-0 z-50 flex w-full max-w-sm flex-col border-l border-border bg-void p-6 shadow-spa-hover"
+              className="mobile-menu-panel fixed inset-y-0 right-0 z-50 flex w-full max-w-sm flex-col border-l border-border bg-void p-6 shadow-spa-hover"
             >
               <div className="flex items-center justify-between gap-3">
                 <LogoNuar className="w-[92px] !mb-0" />

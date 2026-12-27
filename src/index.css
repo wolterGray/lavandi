@@ -111,6 +111,12 @@
     z-index: 40 !important;
   }
 
+  .site-atmosphere > .mobile-menu-backdrop,
+  .site-atmosphere > .mobile-menu-panel {
+    position: fixed !important;
+    z-index: 150 !important;
+  }
+
   .site-atmosphere__media video {
     z-index: 1;
     width: 100%;
