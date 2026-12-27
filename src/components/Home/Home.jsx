@@ -18,6 +18,8 @@ function Home() {
   const slides = getHeroSlides(lang, t("announcements.items") ?? []);
   const [activeSlideIndex, setActiveSlideIndex] = useState(0);
   const activeSlide = slides[activeSlideIndex] ?? slides[0];
+  const activeTitle = activeSlide?.title?.trim() || t("hero.title");
+  const activeNews = activeSlide?.news?.trim();
 
   return (
     <section id="home" className="relative z-[1] h-[58svh] min-h-[520px] max-h-[760px] overflow-hidden bg-[#0B060E] text-[#F4EEE8]">
@@ -73,26 +75,20 @@ function Home() {
           <p className="mb-5 text-[10px] font-medium uppercase tracking-[0.3em] text-[#C6AA78] sm:text-xs">
             NUARR · WARSZAWA
           </p>
-          <p
-            key={`hero-title-${activeSlideIndex}-${activeSlide?.title ?? ""}`}
-            className="mb-2 max-w-md font-display text-xl leading-tight text-[#F4EEE8]/90 animate-in fade-in duration-700 sm:text-2xl"
-            aria-live="polite"
+          <h1
+            key={`hero-title-${activeSlideIndex}-${activeTitle}`}
+            className="max-w-[34rem] font-display text-[2.75rem] font-normal leading-[0.98] tracking-[-0.035em] text-[#F4EEE8] text-balance animate-in fade-in duration-700 sm:text-6xl lg:text-[5.25rem]"
           >
-            {activeSlide?.title}
-          </p>
-          <h1 className="max-w-[34rem] font-display text-[2.75rem] font-normal leading-[0.98] tracking-[-0.035em] text-[#F4EEE8] text-balance sm:text-6xl lg:text-[5.25rem]">
-            Sztuka głębokiego relaksu.
+            {activeTitle}
           </h1>
-          <p className="mt-6 max-w-sm font-sans text-base leading-relaxed text-[#d0c8c0] sm:text-lg">
-            Masaż premium w sercu Warszawy.
-          </p>
-          <p
-            key={activeSlide?.title ?? activeSlideIndex}
-            className="mt-3 max-w-md text-sm leading-relaxed text-[#d0c8c0]/80 animate-in fade-in duration-700"
-            aria-live="polite"
-          >
-            {activeSlide?.news}
-          </p>
+          {activeNews && (
+            <p
+              key={`hero-news-${activeSlideIndex}-${activeNews}`}
+              className="mt-6 max-w-sm font-sans text-base leading-relaxed text-[#d0c8c0] animate-in fade-in duration-700 sm:text-lg"
+            >
+              {activeNews}
+            </p>
+          )}
 
           <div className="mt-9 flex flex-col items-start gap-4 sm:flex-row sm:items-center">
             <BookVisitButton size="lg">Zarezerwuj wizytę</BookVisitButton>
