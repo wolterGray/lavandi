@@ -1,0 +1,137 @@
+.massage-carousel {
+  display: flex;
+  gap: 1.5rem;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+  scroll-snap-type: x mandatory;
+  touch-action: pan-y;
+  cursor: grab;
+}
+
+.massage-carousel::-webkit-scrollbar {
+  display: none;
+}
+
+.massage-carousel.is-dragging {
+  cursor: grabbing;
+  user-select: none;
+  scroll-snap-type: none;
+}
+
+.massage-carousel-card {
+  flex: 0 0 calc((100% - 6rem) / 4.2);
+  min-width: 0;
+  border-radius: 0.5rem;
+  text-decoration: none;
+  scroll-snap-align: start;
+}
+
+.massage-carousel-title {
+  color: #f4eee8;
+  font-size: clamp(1.35rem, 2vw, 2rem);
+}
+
+.massage-carousel-header {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  margin-bottom: 0;
+}
+
+.massage-carousel-controls {
+  position: absolute;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.massage-carousel-price {
+  color: #d6ad55 !important;
+}
+
+.massage-carousel-card:focus-visible {
+  outline: 1px solid rgba(198, 170, 120, 0.8);
+  outline-offset: 0.5rem;
+}
+
+.massage-carousel-image {
+  position: relative;
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+  border-radius: 0.5rem;
+  background: transparent;
+}
+
+.massage-carousel-image > div,
+.massage-carousel-image img {
+  height: 100%;
+  width: 100%;
+}
+
+.massage-carousel-progress {
+  position: relative;
+  height: 1px;
+  margin-top: 3.5rem;
+  overflow: hidden;
+  background: rgba(198, 170, 120, 0.28);
+}
+
+.massage-carousel-progress span {
+  position: absolute;
+  left: 0;
+  top: 0;
+  height: 100%;
+  width: 24%;
+  min-width: 5rem;
+  background: #c6aa78;
+  transition: left 450ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.massage-carousel-arrow {
+  display: inline-flex;
+  height: 2rem;
+  width: 2.75rem;
+  align-items: center;
+  justify-content: center;
+  color: #c6aa78;
+  font-size: 1.8rem;
+  line-height: 1;
+  transition: color 400ms ease, transform 400ms ease;
+}
+
+.massage-carousel-arrow:hover {
+  color: #f4eee8;
+  transform: translateX(0.15rem);
+}
+
+.massage-carousel-arrow:first-child:hover {
+  transform: translateX(-0.15rem);
+}
+
+@media (max-width: 1023px) {
+  .massage-carousel-card {
+    flex-basis: calc((100% - 2.5rem) / 2.3);
+  }
+}
+
+@media (max-width: 639px) {
+  .massage-carousel {
+    gap: 1rem;
+  }
+
+  .massage-carousel-card {
+    flex-basis: calc((100% - 1rem) / 1.2);
+  }
+
+  .massage-carousel-progress {
+    margin-top: 2.5rem;
+  }
+
+  .massage-carousel-arrow {
+    height: 1.75rem;
+    width: 2rem;
+    font-size: 1.45rem;
+  }
+
+}

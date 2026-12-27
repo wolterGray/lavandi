@@ -334,12 +334,11 @@
     "close": "Zamknij",
     "specialties": "Specjalizacje",
     "roles": {
-      "master": "Master",
-      "topMaster": "Top Master"
+      "specialist": "Specjalista"
     },
     "members": {
       "olha": {
-        "bio": "Olha do Top Master z wieloletnim doświadczeniem w masażu terapeutycznym i relaksacyjnym. Goście chwalą jej intuicyjny dotyk i umiejętność znajdowania miejsc, w których ciało trzyma napięcie.",
+        "bio": "Olha to specjalistka z wieloletnim doświadczeniem w masażu terapeutycznym i relaksacyjnym. Goście chwalą jej intuicyjny dotyk i umiejętność znajdowania miejsc, w których ciało trzyma napięcie.",
         "specialties": [
           "Masaż relaksacyjny",
           "Masaż autorski",

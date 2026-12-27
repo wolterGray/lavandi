@@ -375,14 +375,22 @@ export function ContentProvider({ children }) {
 
   const getTeamMemberContent = useCallback(
     (lang, member, t) => {
-      const roleKey = member.role === "topMaster" ? "team.roles.topMaster" : "team.roles.master";
       const fallback = {
         bio: t(`team.members.${member.id}.bio`),
         specialties: t(`team.members.${member.id}.specialties`) ?? [],
-        roleLabel: t(roleKey),
+        roleLabel: t("team.roles.specialist") || "Specjalista",
       };
       const merged = mergeTeamMemberTexts(lang, member.id, overrides, fallback);
-      return { ...member, ...merged, roleKey };
+      const publicBio = String(merged.bio ?? "")
+        .replace(/Top\s+Master/gi, "specjalistka")
+        .replace(/\bMaster\b/gi, "specjalista");
+      return {
+        ...member,
+        ...merged,
+        bio: publicBio,
+        roleKey: "team.roles.specialist",
+        roleLabel: t("team.roles.specialist") || "Specjalista",
+      };
     },
     [overrides]
   );

@@ -5,20 +5,17 @@ import ScrollAnimationWrapper from "../../ui/ScrollAnimationWrapper";
 import BookVisitButton from "../../ui/BookVisitButton";
 import { useTranslation } from "../../i18n/LanguageProvider";
 
-const ALL_TIMES = ["60", "75", "90", "120"];
+const ALL_TIMES = ["60", "90", "120"];
 
-const getServicePrice = (service, timeStr, masterTier) => {
+const getServicePrice = (service, timeStr) => {
   const timeNum = Number(timeStr);
-  const tierMap = masterTier === "topMaster" ? service.prices?.topMaster : service.prices?.master;
+  const tierMap = service.prices?.master;
   if (tierMap && typeof tierMap[timeNum] === "number") {
     return tierMap[timeNum];
   }
 
   const timeIdx = service.time?.indexOf(timeNum);
   if (timeIdx !== undefined && timeIdx >= 0) {
-    if (masterTier === "topMaster" && Array.isArray(service.priceTopMaster)) {
-      return service.priceTopMaster[timeIdx] ?? service.price?.[timeIdx];
-    }
     return service.price?.[timeIdx];
   }
 
@@ -27,13 +24,12 @@ const getServicePrice = (service, timeStr, masterTier) => {
 
 function PriceSection({ services = [] }) {
   const { t } = useTranslation();
-  const [masterTier, setMasterTier] = useState("master");
   const [selectedTime, setSelectedTime] = useState("60");
 
   const filtered = useMemo(() => {
     return services
       .map((service) => {
-        const price = getServicePrice(service, selectedTime, masterTier);
+        const price = getServicePrice(service, selectedTime);
         if (price === null || price === undefined || price <= 0) return null;
         return {
           ...service,
@@ -41,7 +37,7 @@ function PriceSection({ services = [] }) {
         };
       })
       .filter(Boolean);
-  }, [services, selectedTime, masterTier]);
+  }, [services, selectedTime]);
 
   return (
     <section id="prices" className="price-section section-padding bg-[rgba(0,0,0,0.8)]">
@@ -51,38 +47,6 @@ function PriceSection({ services = [] }) {
             {t("pricing.title")}
           </SectionTitle>
           <div className="spa-divider" />
-
-          {/* Master / Top Master Toggle */}
-          <div className="mb-6 flex justify-center">
-            <div className="inline-flex rounded-[2px] bg-transparent p-0 shadow-none">
-              <button
-                type="button"
-                onClick={() => setMasterTier("master")}
-                aria-pressed={masterTier === "master"}
-                className={[
-                  "rounded-[2px] px-6 py-2.5 text-[0.75rem] font-medium uppercase tracking-[0.15em] transition-all duration-300",
-                  masterTier === "master"
-                    ? "bg-gold text-void shadow-spa font-extrabold"
-                    : "text-stone hover:text-gold",
-                ].join(" ")}
-              >
-                {t("pricing.master")}
-              </button>
-              <button
-                type="button"
-                onClick={() => setMasterTier("topMaster")}
-                aria-pressed={masterTier === "topMaster"}
-                className={[
-                  "rounded-[2px] px-6 py-2.5 text-[0.75rem] font-medium uppercase tracking-[0.15em] transition-all duration-300",
-                  masterTier === "topMaster"
-                    ? "bg-gold text-void shadow-spa font-extrabold"
-                    : "text-stone hover:text-gold",
-                ].join(" ")}
-              >
-                {t("pricing.topMaster")}
-              </button>
-            </div>
-          </div>
 
           {/* Duration Pills */}
           <div className="mb-8 flex flex-wrap justify-center gap-3">

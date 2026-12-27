@@ -28,7 +28,7 @@ export default function SplashScreen({ onDone }) {
       {visible && (
         <motion.div
           key="splash"
-          className="fixed inset-0 z-[9999] flex flex-col items-center justify-center bg-void"
+          className="fixed inset-0 z-[9999] flex flex-col items-center justify-center overflow-hidden bg-void"
           style={{
             backgroundImage:
               "radial-gradient(ellipse 80% 60% at 50% 45%, rgba(154, 132, 88, 0.04) 0%, transparent 60%), radial-gradient(ellipse 100% 80% at 50% 100%, rgba(8, 6, 12, 0.55) 0%, transparent 70%)",
@@ -38,9 +38,20 @@ export default function SplashScreen({ onDone }) {
           transition={{ duration: 0.8, ease: [0.25, 1, 0.4, 1] }}
           aria-hidden="true"
         >
-          <LogoNuar gold className="!mb-0 max-w-[7rem] sm:max-w-[9rem]" />
+          <video
+            className="absolute inset-0 h-full w-full object-cover opacity-45"
+            src="/nuarr-dark-purple-silk.mp4"
+            autoPlay
+            loop
+            muted
+            playsInline
+            preload="auto"
+          />
+          <div className="absolute inset-0 bg-[#0B060E]/55" />
+          <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_0%,rgba(11,6,14,0.42)_72%,rgba(11,6,14,0.82)_100%)]" />
+          <LogoNuar gold className="relative z-10 !mb-0 max-w-[7rem] sm:max-w-[9rem]" />
           <div
-            className="mt-10 h-4 w-4 rounded-full border border-gold/15 border-t-gold/55 animate-spin"
+            className="relative z-10 mt-10 h-4 w-4 rounded-full border border-gold/15 border-t-gold/55 animate-spin"
             aria-hidden="true"
           />
         </motion.div>

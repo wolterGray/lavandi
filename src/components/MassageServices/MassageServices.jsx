@@ -1,17 +1,14 @@
-import {Link} from "react-router-dom";
+import {useCallback, useRef, useState} from "react";
+import {Link, useNavigate} from "react-router-dom";
 import SiteImage from "../../ui/SiteImage";
 import Container from "../../ui/Container";
-import SectionTitle from "../../ui/SectionTitle";
-import ScrollAnimationWrapper from "../../ui/ScrollAnimationWrapper";
-import BookVisitButton from "../../ui/BookVisitButton";
 import {useTranslation} from "../../i18n/LanguageProvider";
+import "./MassageServices.css";
 
 function getFromPrice(service) {
   const idx = service.time.indexOf(60) >= 0 ? service.time.indexOf(60) : 0;
   const price = service.price[idx];
-  return service.discount
-    ? Math.round(price * (1 - service.discount / 100))
-    : price;
+  return service.discount ? Math.round(price * (1 - service.discount / 100)) : price;
 }
 
 function getDuration(service) {
@@ -19,100 +16,158 @@ function getDuration(service) {
   return service.time[idx];
 }
 
-function DiscountBadge({discount}) {
-  if (!discount) return null;
-
-  return (
-    <span className="absolute right-3 top-3 rounded-[2px] border border-[rgba(197,160,89,0.35)] bg-void/75 px-2 py-0.5 text-[9px] font-medium uppercase tracking-[0.1em] text-gold backdrop-blur-sm">
-      -{discount}%
-    </span>
-  );
-}
-
-function ServiceCard({service, index}) {
+function ServiceCard({service, index, onClick}) {
   const {t} = useTranslation();
+  const navigate = useNavigate();
   const fromPrice = getFromPrice(service);
   const duration = getDuration(service);
 
+  const handleClick = (event) => {
+    const canNavigate = onClick?.(event) !== false;
+    if (!canNavigate || event.defaultPrevented) return;
+    event.preventDefault();
+    navigate(`/uslugi/${service.slug}`);
+  };
+
   return (
-    <ScrollAnimationWrapper delay={index * 0.05}>
-      <article className="group relative flex h-full flex-col overflow-hidden rounded-card border border-white/[0.025] bg-[rgba(0,0,0,0.68)] shadow-spa backdrop-blur-md transition duration-500 ease-luxury hover:border-gold/20 hover:shadow-spa-hover focus-within:border-gold/25">
-        <Link
-          to={`/uslugi/${service.slug}`}
-          className="relative z-10 flex h-full flex-col outline-none focus:outline-none focus-visible:outline-none">
-          <div className="relative aspect-[4/2.35] overflow-hidden">
-            <SiteImage
-              src={service.img}
-              alt={service.title}
-              fill
-              className="object-cover transition-all duration-500 group-hover:brightness-110"
-              loading={index < 3 ? "eager" : "lazy"}
-            />
-            <div className="pointer-events-none absolute inset-x-0 bottom-0 h-[68%] bg-gradient-to-t from-black via-black/72 to-transparent" />
-            <DiscountBadge discount={service.discount} />
-            <div className="absolute inset-x-0 bottom-0 p-4">
-              <p className="text-[10px] font-bold uppercase tracking-[0.14em] text-gold">
-                {duration} {t("common.min")} · {t("services.from")} {fromPrice}{" "}
-                {t("common.pln")}
-              </p>
-              <h3 className="mt-1.5 font-display text-xl leading-tight text-milk">
-                {service.title}
-              </h3>
-            </div>
-          </div>
-          <div className="flex flex-1 flex-col px-4 pb-4 pt-3">
-            <p className="line-clamp-2 min-h-[calc(1.625em*2)] text-sm leading-relaxed text-stone">
-              {service.desc}
-            </p>
-            <div className="mt-auto pt-3">
-              <span className="inline-flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.16em] text-gold transition-colors duration-300 group-hover:text-milk">
-                {t("services.details")}
-                <span
-                  aria-hidden="true"
-                  className="transition-transform duration-300 group-hover:translate-x-0.5">
-                  →
-                </span>
-              </span>
-            </div>
-          </div>
-        </Link>
-      </article>
-    </ScrollAnimationWrapper>
+    <Link
+      to={`/uslugi/${service.slug}`}
+      className="massage-carousel-card group snap-start"
+      onClick={handleClick}
+      aria-label={service.title}>
+      <div className="massage-carousel-image">
+        <SiteImage
+          src={service.img}
+          alt={service.title}
+          fill
+          className="object-cover transition-transform duration-500 ease-luxury group-hover:scale-[1.035]"
+          loading={index < 4 ? "eager" : "lazy"}
+        />
+      </div>
+      <h3 className="massage-carousel-title mt-4 font-display leading-[1.08]">
+        {service.title}
+      </h3>
+      <p className="massage-carousel-price mt-2 text-sm font-semibold tracking-[0.02em]">
+        {duration} {t("common.min")} · {t("services.from")} {fromPrice} {t("common.pln")}
+      </p>
+    </Link>
   );
 }
 
 export default function MassageServices({services = []}) {
   const {t} = useTranslation();
+  const trackRef = useRef(null);
+  const dragRef = useRef({active: false, startX: 0, startScrollLeft: 0, moved: false});
+  const [isDragging, setIsDragging] = useState(false);
+  const [progress, setProgress] = useState(0);
+
+  const updateProgress = useCallback(() => {
+    const track = trackRef.current;
+    if (!track) return;
+    const maxScroll = track.scrollWidth - track.clientWidth;
+    setProgress(maxScroll > 0 ? track.scrollLeft / maxScroll : 0);
+  }, []);
+
+  const scrollByPage = (direction) => {
+    const track = trackRef.current;
+    if (!track) return;
+    track.scrollBy({left: direction * track.clientWidth * 0.82, behavior: "smooth"});
+  };
+
+  const handlePointerDown = (event) => {
+    if (event.pointerType === "mouse" && event.button !== 0) return;
+    const track = trackRef.current;
+    if (!track) return;
+    dragRef.current = {
+      active: true,
+      startX: event.clientX,
+      startScrollLeft: track.scrollLeft,
+      moved: false,
+    };
+    setIsDragging(true);
+  };
+
+  const handlePointerMove = (event) => {
+    const track = trackRef.current;
+    const drag = dragRef.current;
+    if (!track || !drag.active) return;
+    const distance = event.clientX - drag.startX;
+    if (Math.abs(distance) > 5) drag.moved = true;
+    if (drag.moved) {
+      if (!track.hasPointerCapture?.(event.pointerId)) {
+        track.setPointerCapture?.(event.pointerId);
+      }
+      event.preventDefault();
+      track.scrollLeft = drag.startScrollLeft - distance;
+    }
+  };
+
+  const handlePointerUp = (event) => {
+    const track = trackRef.current;
+    if (track?.hasPointerCapture?.(event.pointerId)) track.releasePointerCapture(event.pointerId);
+    dragRef.current.active = false;
+    setIsDragging(false);
+    updateProgress();
+  };
+
+  const preventDragClick = (event) => {
+    if (dragRef.current.moved) {
+      event.preventDefault();
+      event.stopPropagation();
+      dragRef.current.moved = false;
+      return false;
+    }
+    dragRef.current.moved = false;
+    return true;
+  };
 
   return (
     <section id="services" className="section-padding bg-transparent">
       <Container>
-        <ScrollAnimationWrapper>
-          <SectionTitle
-            label={t("services.label")}
-            description={t("services.description")}
-            align="center"
-            className="!mb-0">
-            {t("services.title")}
-          </SectionTitle>
-          <div className="spa-divider my-6" />
-        </ScrollAnimationWrapper>
+        <div className="massage-carousel-header">
+          <div className="mb-8 flex flex-col items-center gap-3 text-center md:mb-10">
+            <p className="section-label">Masaże</p>
+            <h2 className="section-heading text-balance">Nasze usługi</h2>
+          </div>
+          <div className="massage-carousel-controls flex items-center gap-5 sm:gap-7">
+            <button
+              type="button"
+              className="massage-carousel-arrow"
+              onClick={() => scrollByPage(-1)}
+              aria-label={t("services.prev")}>
+              <span aria-hidden="true">←</span>
+            </button>
+            <button
+              type="button"
+              className="massage-carousel-arrow"
+              onClick={() => scrollByPage(1)}
+              aria-label={t("services.next")}>
+              <span aria-hidden="true">→</span>
+            </button>
+          </div>
+        </div>
 
-        <div className="mx-auto mt-10 grid max-w-7xl grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+        <div
+          ref={trackRef}
+          className={`massage-carousel ${isDragging ? "is-dragging" : ""}`}
+          onPointerDown={handlePointerDown}
+          onPointerMove={handlePointerMove}
+          onPointerUp={handlePointerUp}
+          onPointerCancel={handlePointerUp}
+          onScroll={updateProgress}>
           {services.map((service, index) => (
-            <ServiceCard key={service.slug} service={service} index={index} />
+            <ServiceCard
+              key={service.slug}
+              service={service}
+              index={index}
+              onClick={preventDragClick}
+            />
           ))}
         </div>
 
-        <ScrollAnimationWrapper
-          delay={0.15}
-          className="mt-12 flex justify-center sm:mt-14">
-          <BookVisitButton
-            size="lg"
-            className="">
-            {t("services.book")}
-          </BookVisitButton>
-        </ScrollAnimationWrapper>
+        <div className="massage-carousel-progress" aria-hidden="true">
+          <span style={{left: `${progress * 76}%`}} />
+        </div>
       </Container>
     </section>
   );

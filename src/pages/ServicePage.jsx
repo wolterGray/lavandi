@@ -47,11 +47,9 @@ export default function ServicePage({ service }) {
   ];
 
   const formatPrice = (value) => `${value} ${t("common.pln")}`;
-  const priceRows = service.time.map((minutes, index) => {
-    const base = service.price[index];
-    const top = service.priceTopMaster?.[index];
-    return { minutes, base, top };
-  });
+  const priceRows = service.time
+    .map((minutes, index) => ({ minutes, base: service.price[index] }))
+    .filter(({ minutes }) => minutes !== 75);
 
   return (
     <>
@@ -86,12 +84,13 @@ export default function ServicePage({ service }) {
 
         <div className="grid gap-8 lg:grid-cols-[minmax(0,0.88fr)_minmax(440px,1fr)] lg:items-start xl:gap-12">
           <ScrollAnimationWrapper direction="left">
-            <div className="card-gradient-border overflow-hidden rounded-card shadow-spa">
+            <div className="overflow-hidden">
               <SiteImage
                 src={service.img}
                 alt={service.title}
-                wrapperClassName="w-full bg-card/30"
-                className="block max-h-[680px] w-full object-contain"
+                fill
+                wrapperClassName="relative min-h-[500px] w-full lg:min-h-[680px]"
+                className="block h-full w-full object-cover object-center"
               />
             </div>
           </ScrollAnimationWrapper>
@@ -108,29 +107,16 @@ export default function ServicePage({ service }) {
                 </p>
               </div>
 
-              <div className="mt-7 rounded-card border border-border/70 bg-surface/35 p-2.5 sm:p-4">
+              <div className="mt-7 rounded-card bg-black/20 p-2.5 sm:p-4">
                 <div className="mb-2 px-1 sm:mb-4">
                   <h2 className="font-display text-xl text-milk sm:text-2xl">{t("servicePage.priceList")}</h2>
                 </div>
                 <ul className="grid grid-cols-2 gap-2 sm:gap-2.5 xl:grid-cols-4">
                   {priceRows.map(({ minutes, base, top }) => (
-                    <li key={minutes} className="rounded-card border border-border/70 bg-card/70 px-3 py-3 shadow-sm sm:min-h-[132px] sm:px-4 sm:py-4">
+                    <li key={minutes} className="rounded-card bg-black/25 px-3 py-3 sm:min-h-[132px] sm:px-4 sm:py-4">
                       <span className="block text-xs font-semibold text-stone sm:text-sm">{minutes} {t("common.min")}</span>
                       <div className="mt-2 space-y-1.5 sm:mt-3 sm:space-y-2">
-                        {top && top !== base ? (
-                          <>
-                            <div>
-                              <span className="block text-base font-bold leading-none text-gold sm:text-lg">{formatPrice(base)}</span>
-                              <span className="mt-1 block text-[10px] leading-none text-muted sm:text-xs">{t("pricing.master") || "Master"}</span>
-                            </div>
-                            <div className="border-t border-border/50 pt-1.5 sm:pt-2">
-                              <span className="block text-sm font-semibold leading-none text-milk sm:text-base">{formatPrice(top)}</span>
-                              <span className="mt-1 block text-[10px] leading-none text-muted sm:text-xs">{t("pricing.topMaster") || "Top Master"}</span>
-                            </div>
-                          </>
-                        ) : (
-                          <span className="block text-lg font-bold text-gold">{formatPrice(base)}</span>
-                        )}
+                        <span className="block text-lg font-bold text-gold">{formatPrice(base)}</span>
                       </div>
                     </li>
                   ))}
@@ -141,7 +127,7 @@ export default function ServicePage({ service }) {
                 <BookVisitButton serviceSlug={service.slug} size="lg" className="w-full sm:w-auto">
                   {t("servicePage.book")}
                 </BookVisitButton>
-                <Link to="/#services" className="inline-flex min-h-[52px] w-full items-center justify-center rounded-[2px] border border-white/[0.22] bg-white/[0.04] px-7 font-sans text-[0.75rem] font-medium uppercase tracking-[0.15em] text-milk transition duration-300 hover:border-gold hover:text-gold sm:w-auto">
+                <Link to="/#services" className="inline-flex min-h-[52px] w-full items-center justify-center rounded-[2px] bg-black/20 px-7 font-sans text-[0.75rem] font-medium uppercase tracking-[0.15em] text-milk transition duration-300 hover:bg-[#24132f]/80 hover:text-milk sm:w-auto">
                   {t("servicePage.backToServices")}
                 </Link>
               </div>
