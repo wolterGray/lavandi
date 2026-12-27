@@ -25,12 +25,12 @@ export const EMAIL = "nuar.contact@gmail.com";
 export const SITE_URL = "https://nuarr.pl";
 
 export const SOCIAL = {
-  facebook: "https://www.facebook.com/nuarmassage/",
-  instagram: "https://www.instagram.com/nuar_massage/",
+  facebook: "https://www.facebook.com/nuarrmassage/",
+  instagram: "https://www.instagram.com/nuarr_massage/",
 };
 
 export const INSTAGRAM = {
-  handle: "nuar_massage",
+  handle: "nuarr_massage",
   url: SOCIAL.instagram,
 };
 

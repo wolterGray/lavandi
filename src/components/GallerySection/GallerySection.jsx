@@ -32,7 +32,7 @@ export default function GallerySection() {
 
   return (
     <>
-      <section id="gallery" className="bg-canvas py-14 md:py-16">
+      <section id="gallery" className="bg-transparent py-14 md:py-16">
         <Container>
           <ScrollAnimationWrapper>
             <div className="mx-auto max-w-5xl">
@@ -48,8 +48,8 @@ export default function GallerySection() {
                 <p className="max-w-[16rem] text-sm leading-relaxed text-stone">{t("gallery.description")}</p>
               </div>
 
-              <div className="mt-6 overflow-hidden rounded-card border border-border/50 bg-card shadow-spa ring-1 ring-gold/[0.06]">
-                <div className="grid auto-rows-[112px] grid-cols-2 gap-[3px] bg-border/40 p-[3px] sm:auto-rows-[150px] sm:grid-cols-3 sm:gap-1 sm:p-1 lg:auto-rows-[175px]">
+              <div className="mt-6 overflow-hidden rounded-card bg-transparent">
+                <div className="grid auto-rows-[112px] grid-cols-2 gap-0 bg-transparent p-0 sm:auto-rows-[150px] sm:grid-cols-3 lg:auto-rows-[175px]">
                   {galleryImages.map((image, index) => (
                     <button
                       key={`${image.src}-${index}`}
@@ -80,7 +80,7 @@ export default function GallerySection() {
 
       {activeImage && (
         <div
-          className="fixed inset-0 z-[100] flex items-center justify-center bg-void/92 p-4 backdrop-blur-md sm:p-6"
+          className="gallery-lightbox fixed inset-0 z-[200] flex items-center justify-center bg-void/88 p-4 backdrop-blur-xl sm:p-6"
           role="dialog"
           aria-modal="true"
           aria-label={t(`gallery.items.${activeImage.altKey}`)}

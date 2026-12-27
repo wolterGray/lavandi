@@ -53,8 +53,8 @@ export default function LandingPage() {
       <MassageServices services={localizedServices} />
       <PriceSection services={localizedServices} />
       <CosmeticsSection />
-      <AboutSection />
       <TrustSection />
+      <AboutSection />
       <StatsSection />
       <TeamSections />
       <ReviewsSection />

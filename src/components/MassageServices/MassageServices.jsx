@@ -36,7 +36,7 @@ function ServiceCard({service, index}) {
 
   return (
     <ScrollAnimationWrapper delay={index * 0.05}>
-      <article className="group relative flex h-full flex-col overflow-hidden rounded-card border border-white/[0.025] bg-card shadow-spa transition duration-500 ease-luxury hover:border-gold/20 hover:shadow-spa-hover focus-within:border-gold/25">
+      <article className="group relative flex h-full flex-col overflow-hidden rounded-card border border-white/[0.025] bg-[rgba(0,0,0,0.68)] shadow-spa backdrop-blur-md transition duration-500 ease-luxury hover:border-gold/20 hover:shadow-spa-hover focus-within:border-gold/25">
         <Link
           to={`/uslugi/${service.slug}`}
           className="relative z-10 flex h-full flex-col outline-none focus:outline-none focus-visible:outline-none">
@@ -48,7 +48,7 @@ function ServiceCard({service, index}) {
               className="object-cover transition-all duration-500 group-hover:brightness-110"
               loading={index < 3 ? "eager" : "lazy"}
             />
-            <div className="pointer-events-none absolute inset-x-0 bottom-0 h-[68%] bg-gradient-to-t from-card via-card/72 to-transparent" />
+            <div className="pointer-events-none absolute inset-x-0 bottom-0 h-[68%] bg-gradient-to-t from-black via-black/72 to-transparent" />
             <DiscountBadge discount={service.discount} />
             <div className="absolute inset-x-0 bottom-0 p-4">
               <p className="text-[10px] font-bold uppercase tracking-[0.14em] text-gold">
@@ -85,7 +85,7 @@ export default function MassageServices({services = []}) {
   const {t} = useTranslation();
 
   return (
-    <section id="services" className="section-padding bg-surface">
+    <section id="services" className="section-padding bg-transparent">
       <Container>
         <ScrollAnimationWrapper>
           <SectionTitle

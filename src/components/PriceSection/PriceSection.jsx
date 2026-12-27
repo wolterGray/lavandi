@@ -44,7 +44,7 @@ function PriceSection({ services = [] }) {
   }, [services, selectedTime, masterTier]);
 
   return (
-    <section id="prices" className="section-padding bg-cream">
+    <section id="prices" className="price-section section-padding bg-[rgba(0,0,0,0.8)]">
       <Container>
         <ScrollAnimationWrapper>
           <SectionTitle label={t("pricing.label")} description={t("pricing.description")}>
@@ -54,7 +54,7 @@ function PriceSection({ services = [] }) {
 
           {/* Master / Top Master Toggle */}
           <div className="mb-6 flex justify-center">
-            <div className="inline-flex rounded-[2px] border border-white/[0.08] bg-card/80 p-1 shadow-spa backdrop-blur-sm">
+            <div className="inline-flex rounded-[2px] bg-transparent p-0 shadow-none">
               <button
                 type="button"
                 onClick={() => setMasterTier("master")}
@@ -113,7 +113,7 @@ function PriceSection({ services = [] }) {
             <p className="text-center text-sm text-muted">{t("pricing.empty")}</p>
           </ScrollAnimationWrapper>
         ) : (
-          <div className="card-gradient-border mx-auto max-w-3xl overflow-hidden rounded-card bg-surface shadow-spa">
+          <div className="mx-auto max-w-3xl overflow-hidden rounded-card bg-transparent shadow-none backdrop-blur-0">
             <ul className="divide-y divide-spa-brown/10">
               {filtered.map((service, index) => (
                 <li key={service.slug}>

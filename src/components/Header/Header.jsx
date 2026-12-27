@@ -57,15 +57,15 @@ export default function Header({
   return (
     <>
       <header
-        className="relative z-50 h-[68px] w-full md:h-[70px] lg:h-[74px]"
+        className="relative !z-[100] h-[68px] w-full md:h-[70px] lg:h-[74px]"
       >
         <div
           className={`fixed inset-x-0 top-0 z-50 w-full transition-all duration-300 ${
-            "bg-[rgba(12,12,14,0.65)] backdrop-blur-[12px] shadow-header border-b border-[rgba(197,160,89,0.1)]"
+            "!z-[110] bg-[rgba(0,0,0,0.9)] backdrop-blur-[8px] shadow-header border-b border-[rgba(197,160,89,0.1)]"
           }`}
         >
           <Container className="flex items-center justify-between gap-3 py-3.5 lg:py-4">
-          <div className="w-[92px] shrink-0 sm:w-[108px]">
+          <div className="w-[104px] shrink-0 sm:w-[124px]">
             {linkToHome ? (
               <RouterLink to="/"><LogoNuar className="block h-auto w-full !mb-0" /></RouterLink>
             ) : (
@@ -88,7 +88,7 @@ export default function Header({
 
           <div className="flex items-center gap-2 sm:gap-3">
             {!hideBookButton && (
-              <BookVisitButton size="sm" className="hidden border-[rgba(197,160,89,0.42)] bg-[rgba(12,12,14,0.55)] !text-[#F3F1ED] hover:border-gold hover:bg-[rgba(12,12,14,0.72)] hover:!text-[#F3F1ED] hover:brightness-100 md:inline-flex">
+              <BookVisitButton size="sm" className="hidden md:inline-flex">
                 {t("nav.book")}
               </BookVisitButton>
             )}

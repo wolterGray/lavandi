@@ -11,7 +11,7 @@ export default function AboutSection() {
   const about = getAboutContent(lang, t("about"));
 
   return (
-    <section id="about" className="bg-surface pb-10 pt-16 md:pb-12 md:pt-20">
+    <section id="about" className="about-section bg-transparent pb-10 pt-16 md:pb-12 md:pt-20">
       <Container>
         <div className="mx-auto grid max-w-6xl items-center gap-10 lg:grid-cols-[0.92fr_1.08fr] lg:gap-14">
           <ScrollAnimationWrapper direction="left">

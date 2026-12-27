@@ -54,7 +54,7 @@ export default function FaqSection() {
   const [openIndex, setOpenIndex] = useState(0);
 
   return (
-    <section id="faq" className="section-padding bg-cream">
+    <section id="faq" className="section-padding bg-transparent">
       <Container>
         <ScrollAnimationWrapper>
           <SectionTitle label={t("faq.label")} description={t("faq.description")}>{t("faq.title")}</SectionTitle>

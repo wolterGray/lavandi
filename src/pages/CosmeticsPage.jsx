@@ -98,7 +98,7 @@ export default function CosmeticsPage() {
               <Button href={`mailto:${EMAIL}?subject=${encodeURIComponent(t("cosmetics.emailSubject"))}`} size="lg">
                 {t("cosmetics.cta")}
               </Button>
-              <BookVisitButton variant="secondary" size="lg">
+              <BookVisitButton size="lg">
                 {t("cosmetics.ctaSecondary")}
               </BookVisitButton>
             </ScrollAnimationWrapper>

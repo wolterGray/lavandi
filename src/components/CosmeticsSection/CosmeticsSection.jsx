@@ -29,7 +29,7 @@ export default function CosmeticsSection() {
   }
 
   return (
-    <section id="catalog" className="section-padding bg-surface">
+    <section id="catalog" className="section-padding bg-transparent">
       <Container>
         <ScrollAnimationWrapper>
           <SectionTitle

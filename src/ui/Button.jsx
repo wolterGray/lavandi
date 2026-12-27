@@ -3,6 +3,8 @@ import { Link } from "react-router-dom";
 const variants = {
   primary:
     "bg-gradient-to-br from-gold to-gold-hover text-void border border-gold/60 hover:brightness-110 font-medium transition duration-300",
+  booking:
+    "border border-gold/60 bg-gradient-to-br from-gold via-[#d2ac61] to-gold-hover text-void shadow-[0_8px_24px_rgba(197,160,89,0.16)] hover:-translate-y-0.5 hover:brightness-110 hover:shadow-[0_12px_30px_rgba(197,160,89,0.28)] active:translate-y-0",
   secondary:
     "bg-white/[0.04] text-milk border border-white/[0.22] hover:border-gold hover:text-gold transition duration-300",
   ghost:

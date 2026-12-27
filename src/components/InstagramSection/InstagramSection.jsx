@@ -35,7 +35,7 @@ export default function InstagramSection() {
               />
               <div className="absolute inset-0 flex items-end bg-gradient-to-t from-black/70 via-black/10 to-transparent p-4 opacity-0 transition group-hover:opacity-100">
                 <span className="text-xs uppercase tracking-[0.18em] text-white/90">
-                  @nuar_massage
+                  @nuarr_massage
                 </span>
               </div>
             </a>
@@ -50,7 +50,7 @@ export default function InstagramSection() {
             className="inline-flex items-center gap-3 rounded-[2px] border border-white/[0.22] bg-white/[0.04] px-6 py-3 text-sm text-white/85 transition hover:border-gold hover:text-gold"
           >
             <FaInstagram className="text-lg text-primaryColor" />
-            Obserwuj @nuar_massage
+            Obserwuj @nuarr_massage
           </a>
         </div>
       </ScrollAnimationWrapper>

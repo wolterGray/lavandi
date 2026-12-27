@@ -327,7 +327,7 @@
   },
   "team": {
     "label": "Zespół",
-    "title": "Nuarowie",
+    "title": "NUARR",
     "description": "Profesjonaliści, którym ufasz swoim ciałem — z doświadczeniem, intuicją i indywidualnym podejściem.",
     "learnMore": "Dowiedz się więcej",
     "learnMoreAbout": "Dowiedz się więcej o {{name}}",
@@ -345,15 +345,6 @@
           "Masaż autorski",
           "Masaż sportowy",
           "Masaż twarzy i głowy"
-        ]
-      },
-      "max": {
-        "bio": "Max specializuje się w masażu sportowym i regeneracyjnym. Precyzyjnie pracuje na przeciążonych mięśniach, pomagając sportowcom i aktywnym osobom szybciej wracać do formy.",
-        "specialties": [
-          "Masaż sportowy",
-          "Masaż klasyczny",
-          "Masaż dla dzieci",
-          "Głębokie tkanki"
         ]
       }
     }

@@ -21,10 +21,11 @@ export function BookVisitLink({ onClick, className = "", children, serviceSlug, 
   );
 }
 
-export default function BookVisitButton({ onClick, serviceSlug, ...props }) {
+export default function BookVisitButton({ onClick, serviceSlug, variant = "booking", ...props }) {
   return (
     <Button
       {...props}
+      variant={variant}
       to={getBookingPath(serviceSlug)}
       onClick={onClick}
     />

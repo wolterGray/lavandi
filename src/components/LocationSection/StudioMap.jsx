@@ -34,7 +34,7 @@ export default function StudioMap({ lat, lng, mapsLink, openLabel }) {
   const position = [lat, lng];
 
   return (
-    <div ref={ref} className="relative overflow-hidden rounded-card border border-border/60 shadow-spa ring-1 ring-gold/10">
+    <div ref={ref} className="relative overflow-hidden rounded-card shadow-spa">
       <MapContainer
         center={position}
         zoom={16}

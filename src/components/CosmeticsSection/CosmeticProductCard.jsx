@@ -30,8 +30,8 @@ export default function CosmeticProductCard({
     <Link
       to={productUrl}
       aria-label={`${product.name} — ${t("cosmetics.viewProduct")}`}
-      className={`group relative flex h-full flex-col overflow-hidden rounded-card border border-border/50 bg-card shadow-spa transition duration-700 ease-luxury hover:-translate-y-0.5 hover:border-gold/25 hover:shadow-spa-hover ${
-        isUnavailable ? "bg-card/70" : ""
+      className={`group relative flex h-full flex-col overflow-hidden rounded-card border border-white/[0.025] bg-[rgba(0,0,0,0.68)] shadow-spa backdrop-blur-md transition duration-700 ease-luxury hover:-translate-y-0.5 hover:border-gold/25 hover:shadow-spa-hover ${
+        isUnavailable ? "bg-[rgba(0,0,0,0.55)]" : ""
       }`}
     >
       {isUnavailable ? (

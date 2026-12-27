@@ -112,7 +112,14 @@ function PublicSite() {
     <>
       <SplashScreen onDone={() => setSplashDone(true)} />
 
-      <div className="min-h-screen overflow-x-hidden bg-cream">
+      <div className="site-atmosphere min-h-screen overflow-x-hidden bg-cream">
+        <div className="site-atmosphere__media" aria-hidden="true">
+          <video autoPlay loop muted playsInline preload="metadata">
+            <source src="/nuarr-dark-purple-silk.mp4" type="video/mp4" />
+          </video>
+          <div className="site-atmosphere__veil" />
+        </div>
+
         <a
           href="#main-content"
           className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[2000] focus:rounded-pill focus:bg-gold focus:px-5 focus:py-3 focus:text-sm focus:font-bold focus:text-void"

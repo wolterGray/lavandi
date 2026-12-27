@@ -12,7 +12,7 @@ export default function Footer({ navItems = [], linkToHome = false, transparent 
   const { contact } = useContent();
 
   return (
-    <footer className={transparent ? "bg-[rgba(12,12,14,0.65)] backdrop-blur-[12px] border-t border-[rgba(197,160,89,0.2)] text-white/80" : "bg-spa-footer text-white/80"}>
+    <footer className={`site-footer ${transparent ? "bg-black/65 backdrop-blur-[12px] border-t border-[rgba(197,160,89,0.2)]" : "bg-black"} text-white/80`}>
       <Container className="py-14">
         <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
           <ScrollAnimationWrapper>
@@ -63,7 +63,7 @@ export default function Footer({ navItems = [], linkToHome = false, transparent 
           </ScrollAnimationWrapper>
         </div>
       </Container>
-      <div className="border-t border-white/10 py-6 text-center text-xs text-white/50">
+      <div className="py-6 text-center text-xs text-white/50">
         © {new Date().getFullYear()} NUARR. {t("footer.copyright")}
       </div>
     </footer>

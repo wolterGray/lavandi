@@ -28,7 +28,7 @@ export default function TeamSections() {
   }, [activeId]);
 
   return (
-    <section id="team" className="section-padding bg-surface">
+    <section id="team" className="section-padding bg-transparent">
       <Container>
         <ScrollAnimationWrapper>
           <SectionTitle label={teamCopy.label} description={teamCopy.description}>{teamCopy.title}</SectionTitle>

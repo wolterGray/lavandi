@@ -22,9 +22,9 @@ export default function LocationSection() {
           </p>
         </ScrollAnimationWrapper>
 
-        <ol className="mt-8 grid gap-4 border-y border-border/60 py-5 sm:grid-cols-3">
+        <ol className="mt-8 grid gap-4 py-5 sm:grid-cols-3">
           {steps.map((step, index) => (
-            <li key={step.title} className="flex gap-4 sm:border-r sm:border-border/45 sm:pr-4 sm:last:border-r-0">
+            <li key={step.title} className="flex gap-4 sm:pr-4">
               <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-gold/25 text-gold">
                 <VisitStepIcon id={step.id} />
               </div>
@@ -50,7 +50,7 @@ export default function LocationSection() {
           </ScrollAnimationWrapper>
 
           <ScrollAnimationWrapper direction="right" delay={0.1}>
-            <div className="rounded-card border border-border/60 bg-void/25 p-6 sm:p-8">
+            <div className="rounded-card bg-void/25 p-6 sm:p-8">
               <address className="not-italic">
                 <p className="font-display text-2xl leading-snug text-milk">{contact.street}</p>
                 <p className="mt-1 text-sm text-stone">{contact.city}</p>

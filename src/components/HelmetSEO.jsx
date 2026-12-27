@@ -48,7 +48,7 @@ export default function HelmetSEO() {
       <meta name="twitter:title" content={title} />
       <meta name="twitter:description" content={description} />
       <meta name="twitter:image" content={`${SITE_URL}/og-image.jpg`} />
-      <meta name="twitter:site" content="@nuar_massage" />
+      <meta name="twitter:site" content="@nuarr_massage" />
       <script type="application/ld+json">{JSON.stringify(schema)}</script>
     </Helmet>
   );
