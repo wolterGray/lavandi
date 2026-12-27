@@ -75,7 +75,7 @@ export default function MassageServices({services = []}) {
   };
 
   const handlePointerDown = (event) => {
-    if (event.pointerType === "mouse" && event.button !== 0) return;
+    if (event.pointerType !== "mouse" || event.button !== 0) return;
     const track = trackRef.current;
     if (!track) return;
     dragRef.current = {

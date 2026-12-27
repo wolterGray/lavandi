@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { Routes, Route, useParams, Navigate, useLocation } from "react-router-dom";
 import { useTranslation } from "./i18n/LanguageProvider";
 import LandingPage from "./pages/LandingPage";
@@ -98,6 +98,34 @@ function PublicSiteWithAnalytics() {
 function PublicSite() {
   const { t } = useTranslation();
   const [splashDone, setSplashDone] = useState(false);
+  const backgroundVideoRef = useRef(null);
+
+  useEffect(() => {
+    const video = backgroundVideoRef.current;
+    if (!video) return undefined;
+
+    const playVideo = () => {
+      video.muted = true;
+      video.defaultMuted = true;
+      const promise = video.play();
+      promise?.catch(() => {});
+    };
+
+    const handleVisibility = () => {
+      if (document.visibilityState === "visible") playVideo();
+    };
+
+    video.addEventListener("canplay", playVideo);
+    document.addEventListener("visibilitychange", handleVisibility);
+    window.addEventListener("touchstart", playVideo, { once: true, passive: true });
+    playVideo();
+
+    return () => {
+      video.removeEventListener("canplay", playVideo);
+      document.removeEventListener("visibilitychange", handleVisibility);
+      window.removeEventListener("touchstart", playVideo);
+    };
+  }, []);
 
   useEffect(() => {
     if (splashDone) return undefined;
@@ -114,7 +142,17 @@ function PublicSite() {
 
       <div className="site-atmosphere min-h-screen overflow-x-hidden bg-cream">
         <div className="site-atmosphere__media" aria-hidden="true">
-          <video autoPlay loop muted playsInline preload="metadata">
+          <video
+            ref={backgroundVideoRef}
+            autoPlay
+            loop
+            muted
+            playsInline
+            controls={false}
+            disablePictureInPicture
+            controlsList="nodownload noplaybackrate nofullscreen"
+            poster="/NUARR-dark-purple-silk-poster.webp"
+            preload="auto">
             <source src="/nuarr-dark-purple-silk.mp4" type="video/mp4" />
           </video>
           <div className="site-atmosphere__veil" />
