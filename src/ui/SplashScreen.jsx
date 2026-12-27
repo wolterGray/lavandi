@@ -30,8 +30,11 @@ export default function SplashScreen({ onDone }) {
           key="splash"
           className="fixed inset-0 z-[9999] flex flex-col items-center justify-center overflow-hidden bg-void"
           style={{
+            backgroundColor: "#0B060E",
             backgroundImage:
-              "radial-gradient(ellipse 80% 60% at 50% 45%, rgba(154, 132, 88, 0.04) 0%, transparent 60%), radial-gradient(ellipse 100% 80% at 50% 100%, rgba(8, 6, 12, 0.55) 0%, transparent 70%)",
+              "linear-gradient(rgba(11, 6, 14, 0.36), rgba(11, 6, 14, 0.62)), url('/NUARR-dark-purple-silk-poster.webp')",
+            backgroundPosition: "center",
+            backgroundSize: "cover",
           }}
           initial={{ opacity: 1 }}
           exit={{ opacity: 0 }}
@@ -41,6 +44,7 @@ export default function SplashScreen({ onDone }) {
           <video
             className="absolute inset-0 h-full w-full object-cover opacity-45"
             src="/nuarr-dark-purple-silk.mp4"
+            poster="/NUARR-dark-purple-silk-poster.webp"
             autoPlay
             loop
             muted
