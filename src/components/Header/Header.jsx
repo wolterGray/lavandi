@@ -39,9 +39,19 @@ export default function Header({
   navItems,
   linkToHome = false,
   hideBookButton = false,
+  overlay = false,
 }) {
   const { t } = useTranslation();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+
+  useEffect(() => {
+    if (!overlay) return undefined;
+    const updateScrolled = () => setScrolled(window.scrollY > 24);
+    updateScrolled();
+    window.addEventListener("scroll", updateScrolled, { passive: true });
+    return () => window.removeEventListener("scroll", updateScrolled);
+  }, [overlay]);
 
   useEffect(() => {
     document.body.style.overflow = mobileMenuOpen ? "hidden" : "";
@@ -56,25 +66,23 @@ export default function Header({
 
   return (
     <>
-      <header
-        className="relative !z-[100] h-[68px] w-full md:h-[70px] lg:h-[74px]"
-      >
+      <header className={`site-header ${overlay ? "site-header-overlay" : ""} relative !z-[100] w-full ${overlay ? "h-0" : "h-[68px] md:h-[70px] lg:h-[74px]"}`}>
         <div
-          className={`fixed inset-x-0 top-0 z-50 w-full transition-all duration-300 ${
-            "!z-[110] bg-[rgba(0,0,0,0.9)] backdrop-blur-[8px] shadow-header border-b border-[rgba(197,160,89,0.1)]"
+          className={`fixed inset-x-0 top-0 z-50 w-full transition-[background-color,backdrop-filter,border-color,box-shadow] duration-700 ease-luxury ${
+            overlay && !scrolled
+              ? "!z-[110] h-[68px] border-b border-transparent bg-transparent md:h-[70px] lg:h-[74px]"
+              : "!z-[110] h-[68px] border-b border-white/[0.06] bg-[#0B060E]/90 shadow-header backdrop-blur-[14px] md:h-[70px] lg:h-[74px]"
           }`}
         >
-          <Container className="flex items-center justify-between gap-3 py-3.5 lg:py-4">
-          <div className="w-[104px] shrink-0 sm:w-[124px]">
-            {linkToHome ? (
-              <RouterLink to="/"><LogoNuar className="block h-auto w-full !mb-0" /></RouterLink>
-            ) : (
+          <Container className="flex h-full items-center justify-between gap-3 py-3.5 lg:py-4">
+          <div className="w-[136px] shrink-0 sm:w-[156px]">
+            <RouterLink to="/" aria-label="NUARR — strona główna">
               <LogoNuar className="block h-auto w-full !mb-0" />
-            )}
+            </RouterLink>
           </div>
 
           <nav className="hidden items-center gap-8 lg:flex" aria-label={t("nav.mainNav")}>
-            {navItems.map(({ label, path, to }) => (
+            {navItems.filter(({ path }) => path !== "home").map(({ label, path, to }) => (
               <NavLink
                 key={to ?? path}
                 label={label}

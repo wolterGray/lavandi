@@ -55,10 +55,21 @@
       radial-gradient(ellipse 70% 45% at 100% 60%, rgba(197, 160, 89, 0.018) 0%, transparent 55%);
   }
 
+  @media (prefers-reduced-motion: reduce) {
+    .site-atmosphere__media video {
+      display: none;
+    }
+
+    .site-atmosphere__media {
+      background: #160d1d url("/massage/1.webp") center / cover no-repeat;
+    }
+  }
+
   ::selection {
     background: rgba(184, 149, 107, 0.18);
     color: var(--color-text);
   }
+
 }
 
 @layer components {
@@ -75,10 +86,55 @@
   .site-atmosphere header {
     position: relative !important;
     z-index: 100 !important;
+    height: 68px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border-bottom: 0 !important;
+  }
+
+  .site-atmosphere .site-header-overlay {
+    height: 0 !important;
+  }
+
+  .site-atmosphere header + section#home {
+    margin-top: -20px !important;
+  }
+
+  .site-atmosphere header.site-header-overlay + section#home {
+    margin-top: 0 !important;
+  }
+
+  .site-atmosphere header + section#home::before {
+    display: none;
+  }
+
+  @media (min-width: 768px) {
+    .site-atmosphere header {
+      height: 70px !important;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .site-atmosphere header {
+      height: 74px !important;
+    }
   }
 
   .site-atmosphere header > div {
     z-index: 110 !important;
+    height: 68px !important;
+  }
+
+  @media (min-width: 768px) {
+    .site-atmosphere header > div {
+      height: 70px !important;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .site-atmosphere header > div {
+      height: 74px !important;
+    }
   }
 
   .site-atmosphere__media,
@@ -109,6 +165,19 @@
   .site-atmosphere .call-widget {
     position: fixed !important;
     z-index: 40 !important;
+  }
+
+  .site-atmosphere .site-button:hover:not(:disabled) {
+    background: linear-gradient(135deg, #321942 0%, #1b1028 100%) !important;
+    border-color: rgba(110, 76, 132, 0.42) !important;
+    color: #f3f1ed !important;
+    filter: none !important;
+    box-shadow: 0 12px 30px rgba(66, 27, 91, 0.34) !important;
+  }
+
+  .site-atmosphere .site-button {
+    transition-duration: 550ms !important;
+    transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1) !important;
   }
 
   .site-atmosphere > .mobile-menu-backdrop,

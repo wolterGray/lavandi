@@ -120,13 +120,6 @@ function PublicSite() {
           <div className="site-atmosphere__veil" />
         </div>
 
-        <a
-          href="#main-content"
-          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[2000] focus:rounded-pill focus:bg-gold focus:px-5 focus:py-3 focus:text-sm focus:font-bold focus:text-void"
-        >
-          {t("skip")}
-        </a>
-
         <Routes>
           <Route path="/" element={<LandingPage />} />
           <Route path="/katalog" element={<CosmeticsPage />} />

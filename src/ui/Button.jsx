@@ -33,7 +33,7 @@ export default function Button({
   ...props
 }) {
   const classes = [
-    "inline-flex items-center justify-center gap-2 rounded-[2px] font-sans text-[0.75rem] font-medium uppercase tracking-[0.15em] transition-all duration-300 ease-luxury disabled:cursor-not-allowed disabled:opacity-60",
+    "site-button inline-flex items-center justify-center gap-2 rounded-[2px] font-sans text-[0.75rem] font-medium uppercase tracking-[0.15em] transition-all duration-500 ease-luxury disabled:cursor-not-allowed disabled:opacity-60",
     variants[variant],
     sizes[size],
     className,

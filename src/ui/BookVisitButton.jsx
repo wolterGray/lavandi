@@ -12,7 +12,7 @@ export function BookVisitLink({ onClick, className = "", children, serviceSlug, 
   return (
     <Link
       to={getBookingPath(serviceSlug)}
-      className={className}
+      className={`site-button ${className}`}
       onClick={onClick}
       {...props}
     >

@@ -47,7 +47,7 @@ export default function LandingPage() {
   return (
     <>
       <HelmetSEO />
-      <Header navItems={navItems} />
+      <Header navItems={navItems} overlay />
       <Home />
       <HomeNewsSection />
       <MassageServices services={localizedServices} />
