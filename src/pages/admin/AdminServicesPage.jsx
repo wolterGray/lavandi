@@ -231,6 +231,12 @@ export default function AdminServicesPage() {
         </div>
       )}
 
+      {isSupabaseEnabled && (
+        <div className="rounded-xl border border-gold/20 bg-gold/5 px-4 py-3 text-xs leading-relaxed text-stone">
+          Список услуг и цены синхронизируются из CRM автоматически. Новую услугу создавайте в CRM — после сохранения она появится здесь для редактирования текста и фотографии.
+        </div>
+      )}
+
       {/* ========================================================
           Top Command Bar: Breadcrumbs, Languages, Actions, Save
           ======================================================== */}

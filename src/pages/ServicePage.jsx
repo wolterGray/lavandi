@@ -6,6 +6,7 @@ import SiteImage from "../ui/SiteImage";
 import Container from "../ui/Container";
 import BookVisitButton from "../ui/BookVisitButton";
 import ScrollAnimationWrapper from "../ui/ScrollAnimationWrapper";
+import { useState } from "react";
 import { useTranslation } from "../i18n/LanguageProvider";
 import { isImageRef } from "../admin/siteImages";
 import { SITE_URL } from "../constants/theme";
@@ -35,6 +36,7 @@ function PageNav() {
 
 export default function ServicePage({ service }) {
   const { t, lang } = useTranslation();
+  const [selectedDuration, setSelectedDuration] = useState(60);
   const pageUrl = `${SITE_URL}/uslugi/${service.slug}`;
   const seo = getServiceSeo(service);
 
@@ -112,19 +114,26 @@ export default function ServicePage({ service }) {
                   <h2 className="font-display text-xl text-milk sm:text-2xl">{t("servicePage.priceList")}</h2>
                 </div>
                 <ul className="grid grid-cols-2 gap-2 sm:gap-2.5 xl:grid-cols-4">
-                  {priceRows.map(({ minutes, base, top }) => (
-                    <li key={minutes} className="rounded-card bg-black/25 px-3 py-3 sm:min-h-[132px] sm:px-4 sm:py-4">
+                  {priceRows.map(({ minutes, base }) => (
+                    <li key={minutes}>
+                      <button
+                        type="button"
+                        onClick={() => setSelectedDuration(Number(minutes))}
+                        aria-pressed={selectedDuration === Number(minutes)}
+                        className={`w-full rounded-card px-3 py-3 text-left transition duration-300 sm:min-h-[132px] sm:px-4 sm:py-4 ${selectedDuration === Number(minutes) ? "bg-gold/15 ring-1 ring-gold/60" : "bg-black/25 hover:bg-gold/10"}`}
+                      >
                       <span className="block text-xs font-semibold text-stone sm:text-sm">{minutes} {t("common.min")}</span>
                       <div className="mt-2 space-y-1.5 sm:mt-3 sm:space-y-2">
                         <span className="block text-lg font-bold text-gold">{formatPrice(base)}</span>
                       </div>
+                      </button>
                     </li>
                   ))}
                 </ul>
               </div>
 
               <div className="mt-6 flex flex-col gap-3 sm:flex-row">
-                <BookVisitButton serviceSlug={service.slug} size="lg" className="w-full sm:w-auto">
+                <BookVisitButton serviceSlug={service.slug} durationMinutes={selectedDuration} size="lg" className="w-full sm:w-auto">
                   {t("servicePage.book")}
                 </BookVisitButton>
                 <Link to="/#services" className="inline-flex min-h-[52px] w-full items-center justify-center rounded-[2px] bg-black/20 px-7 font-sans text-[0.75rem] font-medium uppercase tracking-[0.15em] text-milk transition duration-300 hover:bg-[#24132f]/80 hover:text-milk sm:w-auto">

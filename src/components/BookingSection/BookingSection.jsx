@@ -216,15 +216,21 @@ function getBookingServiceOptions(services, bilingualServices, durationUnit) {
 }
 function normalizeSlotTime(value) { return String(value ?? "").trim().slice(0, 5); }
 function getSlotKey(slot) { return `${slot.startTime}|${slot.master}`; }
-const NORMALIZE_MASTER_DISPLAY = { "ольга": "Olha", "максим": "Max", "olga": "Olha", "max": "Max" };
+const NORMALIZE_MASTER_DISPLAY = {
+  "ольга": "Olha", "максим": "Max", "олексана": "Oksana", "оксана": "Oksana",
+  "olga": "Olha", "max": "Max", "oleksana": "Oksana", "oksana": "Oksana",
+};
 function formatMasterDisplay(value) {
   const raw = String(value ?? "").trim();
   return NORMALIZE_MASTER_DISPLAY[raw.toLowerCase()] || raw;
 }
-function sortMasters(masters) {
-  const priority = { max: 0, olha: 1 };
+function masterKey(value) {
+  return formatMasterDisplay(value).trim().toLowerCase();
+}
+function sortMasters(masters, preferred = "Oksana") {
+  const priority = { [masterKey(preferred)]: 0, oksana: 1, max: 2, olha: 3 };
   return [...new Set(masters)].sort((a, b) =>
-    (priority[String(a).toLowerCase()] ?? 2) - (priority[String(b).toLowerCase()] ?? 2) ||
+    (priority[masterKey(a)] ?? 2) - (priority[masterKey(b)] ?? 2) ||
     String(a).localeCompare(String(b))
   );
 }
@@ -248,6 +254,7 @@ export default function BookingSection({ isStandalone = false }) {
   const bilingualServices = isUkrainianMode ? UK_EN_SERVICES : EN_PL_SERVICES;
   const siteBookingEnabled = contact?.siteBookingEnabled !== false;
   const requestedServiceSlug = searchParams.get("service")?.trim() || "";
+  const requestedDurationMinutes = searchParams.get("duration")?.trim() || "";
   const dateInputRef = useRef(null);
   const datesRef = useRef(null);
   const slotsRef = useRef(null);
@@ -261,7 +268,7 @@ export default function BookingSection({ isStandalone = false }) {
   const [servicesByMaster, setServicesByMaster] = useState({});
   const [bookingServicesByMaster, setBookingServicesByMaster] = useState(null);
   const [availabilityVersion, setAvailabilityVersion] = useState(0);
-  const [form, setForm] = useState({ clientEmail: "", clientName: "", clientPhone: "", durationMinutes: "", note: "", preferredDate: "", preferredMaster: "", preferredTime: "", serviceSlug: requestedServiceSlug });
+  const [form, setForm] = useState({ clientEmail: "", clientName: "", clientPhone: "", durationMinutes: requestedDurationMinutes, note: "", preferredDate: "", preferredMaster: "", preferredTime: "", serviceSlug: requestedServiceSlug });
   const [slots, setSlots] = useState([]);
   const [dateAvailability, setDateAvailability] = useState({});
   const [dateSearchLoading, setDateSearchLoading] = useState(false);
@@ -275,30 +282,44 @@ export default function BookingSection({ isStandalone = false }) {
         const apiMasters = Array.isArray(data?.masters) && data.masters.length
           ? data.masters.map(formatMasterDisplay).filter(Boolean)
           : [];
-        setKnownMasters(sortMasters(apiMasters));
+        const configuredMaster = contact?.defaultBookingMaster?.trim() || "Oksana";
+        const catalog = data?.bookingServicesByMaster || data?.servicesByMaster || {};
+        const supportsService = (master, slug) => {
+          if (!slug) return true;
+          const entry = Object.entries(catalog).find(([name]) => masterKey(name) === masterKey(master));
+          return (entry?.[1] ?? []).some((choice) => (typeof choice === "string" ? choice : choice?.slug) === slug);
+        };
+        const preferredMaster = apiMasters.find((master) => masterKey(master) === masterKey(configuredMaster) && supportsService(master, requestedServiceSlug))
+          || apiMasters.find((master) => masterKey(master) === "oksana" && supportsService(master, requestedServiceSlug))
+          || apiMasters.find((master) => supportsService(master, requestedServiceSlug))
+          || apiMasters.find((master) => masterKey(master) === masterKey(configuredMaster))
+          || apiMasters[0]
+          || "";
+        setKnownMasters(sortMasters(apiMasters, configuredMaster));
         if (data?.servicesByMaster && typeof data.servicesByMaster === "object") {
           setServicesByMaster(data.servicesByMaster);
         }
         if (data?.bookingServicesByMaster && typeof data.bookingServicesByMaster === "object") {
           setBookingServicesByMaster(data.bookingServicesByMaster);
           if (requestedServiceSlug) {
-            const preferredMaster = apiMasters.find((master) =>
-              Object.entries(data.bookingServicesByMaster).some(([name, choices]) =>
-                formatMasterDisplay(name) === master && choices.some(({ slug }) => slug === requestedServiceSlug),
-              ),
-            );
             if (preferredMaster) {
               setForm((current) => ({
                 ...current,
                 preferredMaster,
+                durationMinutes: requestedDurationMinutes,
                 serviceSlug: requestedServiceSlug,
               }));
             }
           }
+        } else if (preferredMaster) {
+          setForm((current) => ({ ...current, preferredMaster, durationMinutes: requestedDurationMinutes }));
+        }
+        if (preferredMaster && requestedServiceSlug) {
+          setForm((current) => ({ ...current, preferredMaster, durationMinutes: requestedDurationMinutes, serviceSlug: requestedServiceSlug }));
         }
       })
       .catch(() => {});
-  }, [requestedServiceSlug]);
+  }, [contact?.defaultBookingMaster, requestedDurationMinutes, requestedServiceSlug]);
 
   const availableServices = useMemo(() => {
     const masterKey = formatMasterDisplay(form.preferredMaster);
@@ -306,21 +327,25 @@ export default function BookingSection({ isStandalone = false }) {
       formatMasterDisplay(name) === masterKey
     )?.[1] ?? [];
     if (bookingServicesByMaster) {
-      return getMasterServices(bookingServicesByMaster).map((service) => ({
+      const services = getMasterServices(bookingServicesByMaster).map((service) => ({
         ...service,
         sourceTitle: service.title,
         title: localizedServices.find(({ slug }) => slug === service.slug)?.title || service.title,
       }));
+      const currentService = localizedServices.find(({ slug }) => slug === form.serviceSlug);
+      return currentService && !services.some(({ slug }) => slug === currentService.slug) ? [...services, currentService] : services;
     }
     const allowed = getMasterServices(servicesByMaster);
     return localizedServices.filter((service) => allowed.includes(service.slug) && getServiceDurations(service).length);
-  }, [bookingServicesByMaster, form.preferredMaster, localizedServices, servicesByMaster]);
+  }, [bookingServicesByMaster, form.preferredMaster, form.serviceSlug, localizedServices, servicesByMaster]);
 
   const serviceOptions = useMemo(
     () => getBookingServiceOptions(availableServices, bilingualServices, copy.durationUnit),
     [availableServices, bilingualServices, copy.durationUnit],
   );
-  const selectedService = availableServices.find(({ slug }) => slug === form.serviceSlug) ?? null;
+  const selectedService = availableServices.find(({ slug }) => slug === form.serviceSlug)
+    ?? localizedServices.find(({ slug }) => slug === form.serviceSlug)
+    ?? null;
   const selectedServiceSlug = selectedService?.slug ?? "";
   const isCouplesService = selectedServiceSlug === "masaz-dla-dwojga";
   const selectedServiceApiName = selectedService?.sourceTitle ||
@@ -500,10 +525,12 @@ export default function BookingSection({ isStandalone = false }) {
         ...(["serviceSlug", "durationMinutes", "preferredDate", "preferredMaster"].includes(name) ? { preferredTime: "" } : null),
       };
 
-      if (name === "preferredMaster" || name === "serviceSlug") {
+      if (name === "serviceSlug") {
         next.durationMinutes = "";
         next.preferredDate = "";
-        if (name === "preferredMaster") next.serviceSlug = "";
+      }
+      if (name === "preferredMaster") {
+        next.preferredDate = "";
       }
 
       return next;

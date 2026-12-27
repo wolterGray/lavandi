@@ -52,6 +52,17 @@ export default function AdminContactPage() {
           onChange={(checked) => patchContact("siteBookingEnabled", checked)}
         />
         <p className="mt-2 text-xs text-muted">{adminRu.common.siteBookingEnabledHint}</p>
+        <div className="mt-4 max-w-md">
+          <AdminField label={adminRu.common.defaultBookingMaster}>
+            <input
+              value={contactDraft.defaultBookingMaster ?? "Oksana"}
+              onChange={(e) => patchContact("defaultBookingMaster", e.target.value)}
+              className={adminInputClass()}
+              placeholder="Oksana"
+            />
+          </AdminField>
+          <p className="mt-2 text-xs text-muted">{adminRu.common.defaultBookingMasterHint}</p>
+        </div>
       </AdminPanel>
 
       <AdminPanel className="mb-6 grid gap-4 sm:grid-cols-2">

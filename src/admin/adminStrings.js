@@ -82,6 +82,8 @@ export const adminRu = {
     booksyLink: "Ссылка Booksy",
     siteBookingEnabled: "Запись через сайт включена",
     siteBookingEnabledHint: "Если выключить, вместо формы на сайте появится кнопка звонка.",
+    defaultBookingMaster: "Специалист по умолчанию для записи",
+    defaultBookingMasterHint: "Имя должно совпадать с именем специалиста в CRM. По умолчанию используется Oksana.",
     lat: "Широта (lat)",
     lng: "Долгота (lng)",
     mapsLink: "Ссылка Google Maps",
