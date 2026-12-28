@@ -351,7 +351,15 @@
     "rating": "5.0",
     "count": "{{count}} opinii na Booksy",
     "seeMore": "Zobacz więcej na Booksy →",
-    "seeAllOnBooksy": "Wszystkie {{count}} opinii na Booksy →"
+    "seeAllOnBooksy": "Wszystkie {{count}} opinii na Booksy →",
+    "displayedCount": "{{count}} opinii klientów",
+    "displayedCountOne": "{{count}} opinia klienta",
+    "displayedCountFew": "{{count}} opinie klientów",
+    "externalLink": "Wszystkie opinie na Booksy",
+    "previous": "Poprzednia opinia",
+    "next": "Następna opinia",
+    "readFull": "Czytaj całą opinię",
+    "readLess": "Zwiń opinię"
   },
   "pricing": {
     "label": "Cennik",
