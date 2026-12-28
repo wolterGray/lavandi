@@ -398,7 +398,9 @@
   "faq": {
     "label": "FAQ",
     "title": "Często zadawane pytania",
-    "description": "Odpowiedzi na najczęstsze pytania przed pierwszą wizytą.",
+    "description": "Wszystko, co warto wiedzieć przed wizytą.",
+    "contactPrompt": "Nie znalazłeś odpowiedzi?",
+    "contactAction": "Skontaktuj się z nami",
     "items": [
       {
         "question": "Jak zarezerwować wizytę?",

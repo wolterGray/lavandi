@@ -294,7 +294,7 @@ export function ContentProvider({ children }) {
   const getFaqItems = useCallback(
     (lang, fallback = []) => {
       const items = overrides.faq?.[lang];
-      if (Array.isArray(items) && items.length) return items;
+      if (Array.isArray(items)) return items;
       return fallback;
     },
     [overrides.faq]
