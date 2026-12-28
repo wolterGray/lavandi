@@ -1,8 +1,8 @@
+import { motion, useReducedMotion } from "framer-motion";
 import Container from "../../ui/Container";
 import SectionTitle from "../../ui/SectionTitle";
 import ScrollAnimationWrapper from "../../ui/ScrollAnimationWrapper";
-import CountUp, { useStatsInView } from "../../hooks/useCountUp";
-import { StatIcon } from "../../constants/icons.jsx";
+import { useStatsInView } from "../../hooks/useCountUp";
 import { useTranslation } from "../../i18n/LanguageProvider";
 import { useContent } from "../../context/ContentProvider";
 
@@ -10,36 +10,53 @@ export default function StatsSection() {
   const { t, lang } = useTranslation();
   const { getLocaleSection } = useContent();
   const stats = getLocaleSection(lang, "stats", t("stats"));
-  const items = stats.items ?? [];
+  // The rituals statistic remains in the CMS; only the homepage omits it.
+  const items = (stats.items ?? []).filter((item) => item.id !== "rituals").slice(0, 4);
   const [ref, inView] = useStatsInView();
+  const reducedMotion = useReducedMotion();
+  const numberFormat = new Intl.NumberFormat(lang, {
+    useGrouping: "always",
+    maximumFractionDigits: 20,
+  });
+
+  if (!items.length) return null;
 
   return (
-    <section id="stats" className="section-padding bg-surface">
+    <section id="stats" className="bg-surface py-12 md:py-16">
       <Container>
-        <ScrollAnimationWrapper>
-          <SectionTitle label={stats.label} description={stats.description}>
-            {stats.title}
-          </SectionTitle>
-          <div className="spa-divider" />
-        </ScrollAnimationWrapper>
+        <div className="mx-auto max-w-6xl">
+          <ScrollAnimationWrapper>
+            <SectionTitle label={stats.label} description={stats.description} className="!mb-0">
+              {stats.title}
+            </SectionTitle>
+          </ScrollAnimationWrapper>
 
-        <div ref={ref} className="mt-10 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5 lg:gap-5">
-          {items.map((item, index) => (
-            <ScrollAnimationWrapper key={item.id ?? item.label} delay={index * 0.08}>
-              <article className="spa-card flex min-h-[150px] flex-col items-center justify-center px-3 py-6 text-center sm:py-7">
-                <div className="mb-3 flex h-10 w-10 items-center justify-center rounded-full border border-gold/30 text-gold">
-                  <StatIcon id={item.id} />
-                </div>
-                <p className="font-display text-[1.75rem] leading-none tabular-nums text-gold sm:text-[2rem]">
-                  {item.prefix}
-                  <CountUp value={item.value} suffix={item.suffix ?? ""} active={inView} />
-                </p>
-                <p className="mt-2 max-w-[9rem] text-[10px] uppercase leading-relaxed tracking-[0.14em] text-stone">
-                  {item.label}
-                </p>
-              </article>
-            </ScrollAnimationWrapper>
-          ))}
+          <ul ref={ref} className="mt-7 grid grid-cols-2 md:mt-10 md:grid-cols-4">
+            {items.map((item, index) => {
+              const value = Number(item.value);
+              const formattedValue = Number.isFinite(value)
+                ? numberFormat.format(value)
+                : String(item.value ?? "");
+              return (
+                <li
+                  key={item.id ?? item.label}
+                  className={`min-w-0 border-gold/[0.18] px-3 py-5 text-center md:px-4 md:py-3 ${index % 2 ? "border-l" : ""} ${index >= 2 ? "border-t md:border-t-0" : ""} ${index > 0 ? "md:border-l" : ""}`}
+                >
+                  <motion.p
+                    initial={reducedMotion ? false : { opacity: 0, y: 5 }}
+                    animate={reducedMotion || inView ? { opacity: 1, y: 0 } : { opacity: 0, y: 5 }}
+                    transition={reducedMotion ? { duration: 0 } : { duration: 0.65, delay: index * 0.06, ease: [0.22, 1, 0.36, 1] }}
+                    className="break-words font-display text-[38px] font-semibold leading-none lining-nums tabular-nums text-gold md:text-[48px] lg:text-[54px]"
+                  >
+                    {item.prefix}{formattedValue}{item.suffix}
+                  </motion.p>
+                  <p className="mx-auto mt-2 max-w-[13rem] text-sm font-medium leading-relaxed text-stone md:mt-3 md:text-base">
+                    {item.label}
+                  </p>
+                </li>
+              );
+            })}
+          </ul>
         </div>
       </Container>
     </section>
