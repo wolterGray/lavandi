@@ -79,13 +79,13 @@ function PriceSection({ services = [] }) {
           <dl className="mx-auto max-w-4xl divide-y divide-gold/20">
             {groups.map(([price, treatments]) => (
               <div key={price} className="grid grid-cols-[5.5rem_minmax(0,1fr)] gap-x-3 py-3 sm:grid-cols-[7rem_minmax(0,1fr)] sm:gap-x-8">
-                <dt className="pt-2 text-lg font-bold tabular-nums text-gold">{price} {t("common.pln")}</dt>
+                <dt className="pt-2 text-[20px] font-bold leading-tight tabular-nums text-[#E8E3DC] md:text-[22px]">{price} {t("common.pln")}</dt>
                 <dd>
                   <ul className="grid sm:grid-cols-2 sm:gap-x-6">
                     {treatments.map((service) => (
                       <li key={service.slug}>
                         <Link to={getBookingPath(service.slug, selectedTime)}
-                          className="group flex min-h-11 items-center gap-2 py-2 font-display text-lg leading-snug text-milk transition-colors hover:text-gold focus-visible:text-gold">
+                          className="group flex min-h-11 items-center gap-2 py-2 font-display text-[17px] leading-snug text-[#E8E3DC] transition-colors hover:text-gold focus-visible:text-gold md:text-[20px]">
                           <span className="min-w-0 break-words">{service.title}</span>
                           <span aria-hidden="true" className="shrink-0 text-sm opacity-0 transition-opacity [@media(hover:hover)]:group-hover:opacity-100 group-focus-visible:opacity-100">→</span>
                         </Link>
