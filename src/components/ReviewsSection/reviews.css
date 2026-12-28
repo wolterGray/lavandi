@@ -1,0 +1,15 @@
+.review-stage { display: grid; align-items: center; gap: 2rem; margin-block: 2rem; text-align: center; }
+.review-stack { display: grid; align-items: center; min-width: 0; touch-action: pan-y pinch-zoom; }
+.review-quote { grid-area: 1 / 1; overflow-wrap: anywhere; transition: opacity 450ms ease; }
+.review-quote[aria-hidden="true"] { opacity: 0; pointer-events: none; user-select: none; }
+.review-preview { display: none; }
+.review-arrow { display: grid; place-items: center; width: 44px; height: 44px; border: 1px solid currentColor; border-radius: 50%; }
+#opinie .review-arrow { @apply text-gold; }
+@media (min-width: 768px) {
+  .review-stage { grid-template-columns: minmax(0,1fr) minmax(0,2.4fr) minmax(0,1fr); margin-block: 3rem; }
+  .review-preview { display: block; min-width: 0; text-align: center; @apply text-stone; opacity: .76; transition: opacity 450ms ease; }
+  .review-preview:hover, .review-preview:focus-visible { opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .review-quote, .review-preview { transition: none; }
+}

@@ -1,82 +1,70 @@
-import { useMemo } from "react";
+import { useRef, useState } from "react";
+import { ArrowLeft, ArrowRight } from "lucide-react";
 import { FaStar } from "react-icons/fa";
 import Container from "../../ui/Container";
 import SectionTitle from "../../ui/SectionTitle";
-import ScrollAnimationWrapper from "../../ui/ScrollAnimationWrapper";
-import Button from "../../ui/Button";
 import { useTranslation } from "../../i18n/LanguageProvider";
 import { useContent } from "../../context/ContentProvider";
 import { BOOKSY_URL } from "../../constants/theme";
+import "./reviews.css";
 
-const PICK_INDICES = [4, 22, 14];
+function Quote({ review }) {
+  const sentences = review.text.match(/[^.!?。！？]+[.!?。！？]*|[.!?。！？]+/gu) || [review.text];
+  const accent = sentences.findIndex((part) => part.trim().length >= 18 && part.length <= 95);
+  return sentences.map((part, i) => i === accent || (accent < 0 && sentences.length === 1 && part.length <= 95)
+    ? <span className="text-gold" key={i}>{part}</span> : part);
+}
 
 export default function ReviewsSection() {
   const { t } = useTranslation();
   const { reviews } = useContent();
-
-  const featured = useMemo(
-    () => reviews.find((r) => r.text.length > 80) ?? reviews[0],
-    [reviews]
-  );
-
-  const picks = useMemo(() => {
-    const selected = PICK_INDICES.map((i) => reviews[i]).filter(Boolean);
-    return selected.length >= 3 ? selected : reviews.slice(0, 3);
-  }, [reviews]);
-
-  if (!reviews.length) return null;
-
-  return (
-    <section id="opinie" className="section-padding overflow-x-hidden bg-cream">
-      <Container>
-        <ScrollAnimationWrapper>
-          <SectionTitle label={t("reviews.label")} description={t("reviews.description")}>
-            {t("reviews.title")}
-          </SectionTitle>
-          <div className="spa-divider" />
-
-          <div className="mb-8 flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-sm text-stone">
-            <span className="inline-flex items-center gap-1.5 font-bold text-milk">
-              <FaStar className="h-4 w-4 text-gold" aria-hidden="true" />
-              {t("reviews.rating")}
-            </span>
-            <span className="text-muted">·</span>
-            <span>{t("reviews.count", { count: reviews.length })}</span>
-          </div>
-        </ScrollAnimationWrapper>
-
-        {featured && (
-          <ScrollAnimationWrapper delay={0.08}>
-            <blockquote className="mx-auto max-w-3xl text-center">
-              <p className="font-display text-2xl italic leading-relaxed text-milk sm:text-3xl">
-                «{featured.text}»
-              </p>
-              <footer className="mt-5 text-sm font-bold uppercase tracking-[0.1em] text-gold">— {featured.name}</footer>
-            </blockquote>
-          </ScrollAnimationWrapper>
-        )}
-
-        <div className="mt-12 grid min-w-0 gap-5 md:grid-cols-3">
-          {picks.map((review, index) => (
-            <ScrollAnimationWrapper key={`${review.name}-${review.text.slice(0, 24)}`} delay={index * 0.08}>
-              <figure className="spa-card min-w-0 p-6">
-                <blockquote className="break-words text-sm leading-relaxed text-stone line-clamp-5">
-                  «{review.text}»
-                </blockquote>
-                <figcaption className="mt-4 text-xs font-bold uppercase tracking-[0.12em] text-gold">
-                  {review.name}
-                </figcaption>
-              </figure>
-            </ScrollAnimationWrapper>
-          ))}
+  const items = reviews.filter((review) => review?.text?.trim());
+  const [selected, setSelected] = useState(null);
+  const touch = useRef(null);
+  const count = items.length;
+  if (!count) return null;
+  const index = selected === null ? Math.max(0, items.findIndex((review) => review.text.length > 80)) : selected % count;
+  const step = (direction) => setSelected((index + direction + count) % count);
+  const preview = (direction) => {
+    if (count < 2 || (count === 2 && direction < 0)) return <div className="hidden md:block" />;
+    const review = items[(index + direction + count) % count];
+    return <button type="button" className="review-preview" onClick={() => step(direction)}>
+      <span className="line-clamp-3 font-display text-lg leading-relaxed">„{review.text}”</span>
+      <span className="mt-3 block text-xs">{review.name}</span>
+    </button>;
+  };
+  return <section id="opinie" aria-label={t("reviews.label")} className="section-padding bg-cream">
+    <Container>
+      <SectionTitle label={t("reviews.label")}>{t("reviews.title")}</SectionTitle>
+      <p className="flex items-center justify-center gap-2 text-sm text-stone">
+        <FaStar className="text-gold" aria-hidden="true" />
+        <strong className="text-milk">{t("reviews.rating")}</strong> · {t("reviews.count", { count: reviews.length })}
+      </p>
+      <div className="review-stage">
+        {preview(-1)}
+        <div className="review-stack" aria-live="polite"
+          onTouchStart={(e) => { touch.current = e.touches.length === 1 ? [e.touches[0].clientX, e.touches[0].clientY] : null; }}
+          onTouchCancel={() => { touch.current = null; }}
+          onTouchEnd={(e) => {
+            if (!touch.current) return;
+            const dx = e.changedTouches[0].clientX - touch.current[0];
+            const dy = e.changedTouches[0].clientY - touch.current[1];
+            touch.current = null;
+            if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) step(dx < 0 ? 1 : -1);
+          }}>
+          {items.map((review, i) => <figure key={i} aria-hidden={i !== index} className="review-quote">
+            <blockquote className="font-display text-xl leading-relaxed text-milk sm:text-2xl">„<Quote review={review} />”</blockquote>
+            <figcaption className="mt-5 text-sm text-stone">{review.name}</figcaption>
+          </figure>)}
         </div>
-
-        <ScrollAnimationWrapper delay={0.2} className="mt-10 text-center">
-          <Button href={BOOKSY_URL} variant="secondary" size="sm">
-            {t("reviews.seeAllOnBooksy", { count: reviews.length })}
-          </Button>
-        </ScrollAnimationWrapper>
-      </Container>
-    </section>
-  );
+        {preview(1)}
+      </div>
+      {count > 1 && <div className="flex items-center justify-center gap-5">
+        <button className="review-arrow" aria-label="Poprzednia opinia" onClick={() => step(-1)}><ArrowLeft size={17} /></button>
+        <span className="text-xs tabular-nums tracking-widest text-stone">{index + 1} / {count}</span>
+        <button className="review-arrow" aria-label="Następna opinia" onClick={() => step(1)}><ArrowRight size={17} /></button>
+      </div>}
+      <div className="mt-6 text-center"><a href={BOOKSY_URL} target="_blank" rel="noreferrer" className="text-sm text-gold hover:underline">{t("reviews.seeAllOnBooksy", { count: reviews.length })}</a></div>
+    </Container>
+  </section>;
 }
