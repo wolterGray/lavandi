@@ -44,7 +44,7 @@ function FeaturedProduct({ product, index, t }) {
         product={product}
         priority={index === 0}
         className={imageLayout}
-        imageClassName="h-full w-full object-contain object-center p-2 md:p-3 lg:p-4"
+        imageClassName="h-full w-full object-contain object-center p-0.5 md:p-1"
       />
       <div className={infoLayout}>
         <p title={formatProductCategoryLabels(t, product)} className="text-[11px] font-medium leading-relaxed tracking-[0.09em] text-gold md:text-xs">
