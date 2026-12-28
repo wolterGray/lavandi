@@ -62,7 +62,21 @@ export function mergeLocaleBlock(lang, block, overrides, fallback) {
   if (!patch) return base;
   if (Array.isArray(base)) return patch;
   if (base && typeof base === "object" && !Array.isArray(base)) {
-    return { ...base, ...patch };
+    const merged = { ...base, ...patch };
+    if (lang === "pl" && block === "team") {
+      // Existing CMS installations stored the old defaults verbatim. Upgrade
+      // only those legacy values while keeping any customized copy editable.
+      const legacy = {
+        label: "Zespół",
+        title: "NUARR",
+        description: "Profesjonaliści, którym ufasz swoim ciałem — z doświadczeniem, intuicją i indywidualnym podejściem.",
+        learnMore: "Dowiedz się więcej",
+      };
+      for (const [key, value] of Object.entries(legacy)) {
+        if (patch[key] === value) merged[key] = localeDefaults.pl.team[key];
+      }
+    }
+    return merged;
   }
   return patch ?? base;
 }

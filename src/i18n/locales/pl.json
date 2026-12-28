@@ -320,10 +320,12 @@
     ]
   },
   "team": {
-    "label": "Zespół",
-    "title": "NUARR",
-    "description": "Profesjonaliści, którym ufasz swoim ciałem — z doświadczeniem, intuicją i indywidualnym podejściem.",
-    "learnMore": "Dowiedz się więcej",
+    "label": "ZESPÓŁ NUARR",
+    "title": "W dobrych rękach",
+    "description": "Doświadczenie, uważność i pasja do masażu.",
+    "learnMore": "Poznaj bliżej",
+    "previous": "Poprzedni terapeuta",
+    "next": "Następny terapeuta",
     "learnMoreAbout": "Dowiedz się więcej o {{name}}",
     "close": "Zamknij",
     "specialties": "Specjalizacje",
