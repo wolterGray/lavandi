@@ -4,6 +4,7 @@ import { LANG_CODES, localeDefaults } from "./siteContent";
 const CMS_LOCALE_BLOCKS = [
   "announcements",
   "homeNews",
+  "bookingCta",
   "about",
   "trust",
   "stats",
