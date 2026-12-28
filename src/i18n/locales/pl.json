@@ -432,6 +432,13 @@
       }
     ]
   },
+  "bookingCta": {
+    "label": "TWÓJ RYTUAŁ",
+    "title": "Zatrzymaj się.\nOddech należy do Ciebie.",
+    "subtitle": "Podaruj sobie chwilę prawdziwego odprężenia.",
+    "cta": "Zarezerwuj wizytę",
+    "img": "/booking/booking.jpg"
+  },
   "booking": {
     "label": "Rezerwacja",
     "title": "Zatrzymaj się. Oddychaj. Zarezerwuj chwilę tylko dla siebie.",

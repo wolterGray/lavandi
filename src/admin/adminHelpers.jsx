@@ -163,9 +163,9 @@ function readDraftRecovery(storageKey) {
   }
 }
 
-export function useAdminDraft(source, { recover = true } = {}) {
+export function useAdminDraft(source, { recover = true, storageSuffix = "" } = {}) {
   const { pathname } = useLocation();
-  const storageKey = `${DRAFT_PREFIX}${pathname}`;
+  const storageKey = `${DRAFT_PREFIX}${pathname}${storageSuffix ? ":" + storageSuffix : ""}`;
   const [draft, setDraft] = useState(source ?? null);
   const [dirty, setDirty] = useState(false);
   const [recoveryOffer, setRecoveryOffer] = useState(null);

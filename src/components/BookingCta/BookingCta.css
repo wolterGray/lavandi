@@ -1,128 +1,193 @@
 .booking-cta {
-  display: grid;
-  min-height: 390px;
-  grid-template-columns: minmax(0, 0.9fr) minmax(420px, 1.1fr);
+  position: relative;
+  isolation: isolate;
+  min-height: clamp(440px, 33.4vw, 520px);
+  overflow: hidden;
   background: #000;
-  border-top: 0;
-  border-bottom: 0;
+  border: 0;
+}
+
+/* Disable only the legacy decorative rules around this specific CTA. */
+.site-atmosphere > section.booking-cta::before,
+.site-atmosphere > section.booking-cta::after {
+  display: none;
 }
 
 .booking-cta__media {
-  min-height: 390px;
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: min(64%, calc(50% + 190px));
   overflow: hidden;
+  pointer-events: none;
+  mask-image:
+    linear-gradient(to right, #000 0%, #000 54%, rgb(0 0 0 / 90%) 64%, rgb(0 0 0 / 46%) 82%, transparent 100%),
+    linear-gradient(to bottom, transparent 0%, #000 9%, #000 92%, transparent 100%);
+  mask-composite: intersect;
 }
 
-.booking-cta__media img {
-  width: 100%;
-  height: 100%;
+.booking-cta__photograph {
   object-fit: cover;
-  object-position: center 42%;
-  filter: saturate(0.86) contrast(1.03);
+  object-position: center 45%;
+}
+
+.booking-cta__inner {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  min-height: inherit;
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr);
+  align-items: center;
 }
 
 .booking-cta__content {
   display: flex;
-  max-width: 700px;
+  min-width: 0;
+  max-width: 570px;
+  grid-column: 2;
   flex-direction: column;
   align-items: flex-start;
   justify-content: center;
-  padding: 54px clamp(34px, 6vw, 96px);
+  padding: 48px 0 48px clamp(16px, 3vw, 44px);
 }
 
 .booking-cta__label {
-  margin: 0 0 14px;
-  color: var(--color-gold);
+  margin: 0 0 15px;
+  color: #c6a875;
   font-size: 11px;
   font-weight: 600;
-  letter-spacing: 0.18em;
+  letter-spacing: 0.17em;
   text-transform: uppercase;
 }
 
 .booking-cta__content h2 {
-  max-width: 590px;
   margin: 0;
-  color: var(--color-text);
-  font-family: var(--font-heading, serif);
-  font-size: clamp(34px, 4vw, 54px);
+  color: #f0e5d7;
+  font-family: var(--font-heading, "Cormorant Garamond", Georgia, serif);
+  font-size: clamp(44px, 3.55vw, 52px);
   font-weight: 500;
   line-height: 1.08;
   letter-spacing: 0;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
 }
 
 .booking-cta__text {
-  max-width: 540px;
-  margin: 20px 0 28px;
-  color: var(--color-secondary);
-  font-size: 16px;
+  max-width: 480px;
+  margin: 20px 0 30px;
+  color: #c4b8aa;
+  font-size: 17px;
   line-height: 1.65;
 }
 
 .booking-cta__button {
   display: inline-flex;
-  min-height: 48px;
+  min-height: 52px;
+  max-width: 100%;
   align-items: center;
   justify-content: center;
-  gap: 16px;
+  gap: 14px;
   padding: 14px 28px;
   border: 1px solid rgba(197, 160, 89, 0.6);
   border-radius: 2px;
   color: var(--color-bg);
   background: linear-gradient(135deg, #c5a059 0%, #d2ac61 48%, #9a7b40 100%);
-  box-shadow: 0 8px 24px rgba(197, 160, 89, 0.16);
   font-size: 0.75rem;
   font-weight: 500;
   letter-spacing: 0.15em;
+  text-align: center;
   text-decoration: none;
   text-transform: uppercase;
-  transition: filter 180ms ease, opacity 180ms ease, transform 180ms ease;
+  transition: filter 220ms ease, transform 220ms ease;
+}
+
+.booking-cta__button svg {
+  flex-shrink: 0;
+  transition: transform 220ms ease;
 }
 
 .booking-cta__button:hover {
-  filter: brightness(1.1);
+  filter: brightness(1.09);
   transform: translateY(-1px);
-  box-shadow: 0 12px 30px rgba(197, 160, 89, 0.28);
+}
+
+.booking-cta__button:hover svg {
+  transform: translateX(3px);
+}
+
+.booking-cta__button:focus-visible {
+  outline: 1px solid #f0e5d7;
+  outline-offset: 4px;
 }
 
 .booking-cta__button:active {
   transform: translateY(0);
 }
 
-@media (max-width: 767px) {
+@media (min-width: 1024px) and (max-width: 1199px) {
+  .booking-cta__content {
+    padding-left: 12px;
+  }
+}
+
+@media (max-width: 1023px) {
   .booking-cta {
     min-height: 0;
-    grid-template-columns: 1fr;
   }
 
   .booking-cta__media {
+    position: relative;
+    inset: auto;
+    width: 100%;
+    max-height: 410px;
+    aspect-ratio: 1.6;
+    mask-image: linear-gradient(to bottom, transparent 0%, #000 9%, #000 63%, rgb(0 0 0 / 70%) 79%, transparent 100%);
+    mask-composite: add;
+  }
+
+  .booking-cta__inner {
+    display: flex;
     min-height: 0;
-    aspect-ratio: 16 / 9;
+    justify-content: center;
   }
 
   .booking-cta__content {
-    padding: 30px 20px 34px;
+    position: relative;
+    width: 100%;
+    max-width: 620px;
+    align-items: center;
+    margin-top: -22px;
+    padding: 8px 0 44px;
+    text-align: center;
   }
 
   .booking-cta__label {
-    margin-bottom: 10px;
+    margin-bottom: 12px;
   }
 
   .booking-cta__content h2 {
-    font-size: 32px;
+    font-size: clamp(30px, 8.6vw, 36px);
+    line-height: 1.12;
   }
 
   .booking-cta__text {
-    margin: 14px 0 22px;
-    font-size: 14px;
-    line-height: 1.55;
+    margin: 15px 0 23px;
+    font-size: 16px;
   }
 
   .booking-cta__button {
-    width: 100%;
+    min-height: 52px;
+    padding-inline: 23px;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .booking-cta__button {
+  .booking-cta__button,
+  .booking-cta__button svg {
     transition: none;
+  }
+
+  .booking-cta__button:hover,
+  .booking-cta__button:hover svg {
+    transform: none;
   }
 }

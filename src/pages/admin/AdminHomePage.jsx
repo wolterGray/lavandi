@@ -17,6 +17,7 @@ import AdminImageField from "../../admin/AdminImageField";
 import SiteImage from "../../ui/SiteImage";
 import {
   AdminButton,
+  AdminDraftRecoveryBanner,
   AdminField,
   AdminPageHeader,
   AdminPanel,
@@ -28,27 +29,41 @@ import {
 import { useContent } from "../../context/ContentProvider";
 
 export default function AdminHomePage() {
-  const { overrides, getLocaleSection } = useContent();
+  const { getLocaleSection } = useContent();
   const { contentSaving, saveError, runSave, saveLocaleBlock } = useAdminPersist();
   const [activeLang, setActiveLang] = useState("pl");
   const [activeTab, setActiveTab] = useState("hero");
 
   const heroSource = useMemo(
     () => getLocaleSection(activeLang, "announcements", getLocaleDefaults(activeLang, "announcements")),
-    [activeLang, getLocaleSection, overrides.locales]
+    [activeLang, getLocaleSection]
   );
 
   const newsSource = useMemo(
     () => getLocaleSection(activeLang, "homeNews", getLocaleDefaults(activeLang, "homeNews")),
-    [activeLang, getLocaleSection, overrides.locales]
+    [activeLang, getLocaleSection]
+  );
+
+  const ctaSource = useMemo(
+    () => getLocaleSection(activeLang, "bookingCta", getLocaleDefaults(activeLang, "bookingCta")),
+    [activeLang, getLocaleSection]
   );
 
   const { draft: heroDraft, setDraft: setHeroDraft, dirty: heroDirty, reset: resetHero } = useAdminDraft(heroSource);
   const { draft: newsDraft, setDraft: setNewsDraft, dirty: newsDirty, reset: resetNews } = useAdminDraft(newsSource);
 
-  const dirty = activeTab === "hero" ? heroDirty : newsDirty;
+  const {
+    draft: ctaDraft,
+    setDraft: setCtaDraft,
+    dirty: ctaDirty,
+    reset: resetCta,
+    recoveryOffer: ctaRecovery,
+    acceptRecovery: acceptCtaRecovery,
+    dismissRecovery: dismissCtaRecovery,
+  } = useAdminDraft(ctaSource, { storageSuffix: "bookingCta" });
+  const dirty = activeTab === "hero" ? heroDirty : activeTab === "news" ? newsDirty : ctaDirty;
   const requestConfirm = useAdminConfirm();
-  useRegisterAdminDirty(heroDirty || newsDirty);
+  useRegisterAdminDirty(heroDirty || newsDirty || ctaDirty);
   const heroCount = heroDraft.items?.length ?? 0;
   const newsCount = newsDraft.items?.length ?? 0;
 
@@ -118,17 +133,21 @@ export default function AdminHomePage() {
     const ok = await runSave(() =>
       activeTab === "hero"
         ? saveLocaleBlock(activeLang, "announcements", heroDraft)
-        : saveLocaleBlock(activeLang, "homeNews", newsDraft)
+        : activeTab === "news"
+          ? saveLocaleBlock(activeLang, "homeNews", newsDraft)
+          : saveLocaleBlock(activeLang, "bookingCta", ctaDraft)
     );
     if (ok) {
       if (activeTab === "hero") resetHero();
-      else resetNews();
+      else if (activeTab === "news") resetNews();
+      else resetCta();
     }
   };
 
   const handleDiscard = () => {
     if (activeTab === "hero") resetHero();
-    else resetNews();
+    else if (activeTab === "news") resetNews();
+    else resetCta();
   };
 
   return (
@@ -141,11 +160,11 @@ export default function AdminHomePage() {
             <AdminButton onClick={addSlide} disabled={heroCount >= MAX_HERO_SLIDES}>
               <Plus className="mr-1 h-3.5 w-3.5" /> {adminRu.common.slide}
             </AdminButton>
-          ) : (
+          ) : activeTab === "news" ? (
             <AdminButton onClick={addNewsItem} disabled={newsCount >= MAX_HOME_NEWS}>
               <Plus className="mr-1 h-3.5 w-3.5" /> {adminRu.home.addNews}
             </AdminButton>
-          )
+          ) : null
         }
       />
 
@@ -155,6 +174,7 @@ export default function AdminHomePage() {
         tabs={[
           { id: "hero", label: adminRu.home.heroTab, count: heroCount },
           { id: "news", label: adminRu.home.newsTab, count: newsCount },
+          { id: "bookingCta", label: "Финальная секция записи" },
         ]}
       />
 
@@ -315,6 +335,34 @@ export default function AdminHomePage() {
             </AdminPanel>
           ))}
         </div>
+      )}
+
+      {activeTab === "bookingCta" && ctaRecovery && (
+        <AdminDraftRecoveryBanner savedAt={ctaRecovery.savedAt} onRestore={acceptCtaRecovery} onDismiss={dismissCtaRecovery} />
+      )}
+      {activeTab === "bookingCta" && (
+        <AdminPanel className="grid gap-4">
+          <AdminImageField
+            folder="booking"
+            label={adminRu.common.photoUrl}
+            previewClassName="h-28 w-48 rounded-card ring-1 ring-border/50"
+            value={ctaDraft.img ?? ""}
+            onChange={(img) => setCtaDraft((prev) => ({ ...prev, img }))}
+            allowRemove={false}
+          />
+          <AdminField label="Метка секции">
+            <input value={ctaDraft.label ?? ""} onChange={(e) => setCtaDraft((prev) => ({ ...prev, label: e.target.value }))} className={adminInputClass()} />
+          </AdminField>
+          <AdminField label={adminRu.common.title} hint="Перенос строки отображается на сайте.">
+            <textarea value={ctaDraft.title ?? ""} onChange={(e) => setCtaDraft((prev) => ({ ...prev, title: e.target.value }))} rows={3} className={adminInputClass("resize-y")} />
+          </AdminField>
+          <AdminField label={adminRu.common.description}>
+            <textarea value={ctaDraft.subtitle ?? ""} onChange={(e) => setCtaDraft((prev) => ({ ...prev, subtitle: e.target.value }))} rows={2} className={adminInputClass("resize-y")} />
+          </AdminField>
+          <AdminField label="Текст кнопки записи">
+            <input value={ctaDraft.cta ?? ""} onChange={(e) => setCtaDraft((prev) => ({ ...prev, cta: e.target.value }))} className={adminInputClass()} />
+          </AdminField>
+        </AdminPanel>
       )}
 
       {saveError && <p className="mt-4 text-sm text-red-300">{saveError}</p>}
