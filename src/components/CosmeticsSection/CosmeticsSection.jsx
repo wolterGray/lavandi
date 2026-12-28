@@ -20,8 +20,8 @@ import {
   getProductCategories,
 } from "./cosmeticsShared";
 
-const tileLayout = "grid h-full min-w-0 grid-cols-[minmax(0,2fr)_minmax(0,3fr)] items-start gap-3 rounded-[4px] border border-gold/20 bg-[rgba(12,8,16,0.84)] p-3 md:flex md:flex-col md:gap-0 md:p-3 lg:p-4";
-const imageLayout = "aspect-[4/5] w-full shrink-0 overflow-hidden rounded-[2px] md:aspect-[5/4]";
+const tileLayout = "grid h-full min-w-0 grid-cols-[minmax(0,2fr)_minmax(0,3fr)] items-start gap-3 rounded-[4px] border border-gold/[0.18] bg-[rgba(12,8,16,0.52)] p-3 md:flex md:flex-col md:gap-0 lg:p-4";
+const imageLayout = "aspect-[4/5] w-full shrink-0 self-center overflow-hidden rounded-[2px] md:aspect-[5/4] md:self-auto";
 const infoLayout = "flex min-w-0 flex-col self-stretch md:flex-1 md:px-1 md:pt-4";
 
 function FeaturedProduct({ product, index, t }) {
@@ -38,7 +38,7 @@ function FeaturedProduct({ product, index, t }) {
   return (
     <RouterLink
       to={getCosmeticProductUrl(product.id)}
-      className={`group ${tileLayout} outline-none transition-colors duration-300 hover:border-gold/60 hover:bg-[rgba(19,12,23,0.94)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold`}
+      className={`group ${tileLayout} outline-none transition-colors duration-300 hover:border-gold/40 hover:bg-[rgba(19,12,23,0.68)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold`}
     >
       <CosmeticProductImage
         product={product}
@@ -57,14 +57,14 @@ function FeaturedProduct({ product, index, t }) {
           <p className="mt-1 break-words text-sm leading-relaxed text-stone">{product.volume}</p>
         ) : null}
         {statusLabel ? <p className="mt-1 text-xs text-stone">{statusLabel}</p> : null}
-        <div className="mt-auto pt-3 md:pt-5">
-          <div className="flex flex-col items-start gap-2 border-t border-gold/20 pt-3 lg:flex-row lg:items-center lg:justify-between lg:gap-3">
+        <div className="mt-auto pt-2 md:pt-4">
+          <div className="flex min-h-8 flex-wrap items-center justify-between gap-x-1.5 gap-y-1 border-t border-gold/[0.15] pt-2 md:gap-x-2 md:pt-3">
             <span className="break-words font-sans text-[17px] font-medium leading-tight text-milk md:text-[19px]">
               {priceLabel}
             </span>
-            <span className="inline-flex min-h-9 w-full items-center justify-center gap-2 border border-gold/40 px-2.5 py-2 text-center font-sans text-xs font-medium leading-tight text-gold transition-colors duration-300 group-hover:border-gold group-hover:bg-gold group-hover:text-void group-focus-visible:border-gold group-focus-visible:bg-gold group-focus-visible:text-void md:min-h-10 md:text-sm lg:w-auto lg:px-3.5">
+            <span className="inline-flex max-w-full items-center gap-1 border-b border-gold/30 pb-0.5 text-right font-sans text-[11px] font-medium leading-tight text-gold transition-colors duration-300 group-hover:border-gold group-hover:text-milk group-focus-visible:border-gold group-focus-visible:text-milk md:gap-1.5 md:text-xs lg:text-sm">
               {t("cosmetics.viewProduct")}
-              <ArrowRight aria-hidden="true" className="h-3.5 w-3.5 shrink-0" />
+              <ArrowRight aria-hidden="true" className="hidden h-3.5 w-3.5 shrink-0 md:block" />
             </span>
           </div>
         </div>
@@ -81,9 +81,9 @@ function FeaturedProductSkeleton() {
         <ImageSkeleton className="h-3 w-1/2" />
         <ImageSkeleton className="h-5 w-full" />
         <ImageSkeleton className="h-4 w-1/3" />
-        <div className="mt-auto flex flex-col gap-2 border-t border-gold/20 pt-3 lg:flex-row lg:items-center lg:justify-between">
+        <div className="mt-auto flex min-h-8 items-center justify-between gap-2 border-t border-gold/[0.15] pt-2 md:pt-3">
           <ImageSkeleton className="h-5 w-1/4" />
-          <ImageSkeleton className="h-9 w-full lg:w-1/2" />
+          <ImageSkeleton className="h-3 w-1/2" />
         </div>
       </div>
     </div>
