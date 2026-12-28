@@ -7,13 +7,13 @@ import { AdminButton, AdminField, AdminPageHeader, AdminPanel, AdminSaveBar, adm
 import { useContent } from "../../context/ContentProvider";
 
 export default function AdminTrustPage() {
-  const { overrides, getLocaleSection } = useContent();
+  const { getLocaleSection } = useContent();
   const { contentSaving, saveError, runSave, saveLocaleBlock } = useAdminPersist();
   const [activeLang, setActiveLang] = useState("pl");
 
   const source = useMemo(
     () => getLocaleSection(activeLang, "trust", getLocaleDefaults(activeLang, "trust")),
-    [activeLang, getLocaleSection, overrides.locales]
+    [activeLang, getLocaleSection]
   );
 
   const { draft, setDraft, dirty, reset } = useAdminDraft(source);
@@ -37,9 +37,9 @@ export default function AdminTrustPage() {
     <>
       <AdminPageHeader
         title="Опыт / Доверие"
-        description="Секция «Опыт, которому можно доверять» — пять карточек с аргументами."
+        description="Секция «STANDARD NUARR» — до трёх преимуществ и две ссылки."
         actions={
-          <AdminButton onClick={() => setDraft((prev) => ({ ...prev, items: [...(prev.items ?? []), { title: "", text: "" }] }))}>
+          <AdminButton disabled={(draft.items ?? []).length >= 3} onClick={() => setDraft((prev) => ({ ...prev, items: [...(prev.items ?? []), { title: "", text: "" }] }))}>
             <Plus className="mr-1 h-3.5 w-3.5" /> {adminRu.common.card}
           </AdminButton>
         }
@@ -51,6 +51,8 @@ export default function AdminTrustPage() {
         <AdminField label={adminRu.common.label}><input value={draft.label ?? ""} onChange={(e) => patchMeta("label", e.target.value)} className={adminInputClass()} /></AdminField>
         <AdminField label={adminRu.common.title}><input value={draft.title ?? ""} onChange={(e) => patchMeta("title", e.target.value)} className={adminInputClass()} /></AdminField>
         <AdminField label={adminRu.common.description}><textarea value={draft.description ?? ""} onChange={(e) => patchMeta("description", e.target.value)} rows={2} className={adminInputClass("resize-y")} /></AdminField>
+        <AdminField label="Подпись ссылки на расположение"><input value={draft.locationLabel ?? ""} onChange={(e) => patchMeta("locationLabel", e.target.value)} className={adminInputClass()} /></AdminField>
+        <AdminField label="Подпись ссылки на онлайн-запись"><input value={draft.bookingLabel ?? ""} onChange={(e) => patchMeta("bookingLabel", e.target.value)} className={adminInputClass()} /></AdminField>
       </AdminPanel>
 
       <div className="space-y-4">
