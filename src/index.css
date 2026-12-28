@@ -108,6 +108,37 @@
     display: none;
   }
 
+  /* Fade the Hero background layers only, not its text or controls. The base
+     color and overlays must also reach transparency to expose the live silk. */
+  .site-atmosphere > section#home {
+    --home-background-fade: clamp(92px, 30vw, 128px);
+    --home-background-mask: linear-gradient(
+      to bottom,
+      #000 calc(100% - var(--home-background-fade)),
+      rgba(0, 0, 0, 0.34) calc(100% - var(--home-background-fade) / 2),
+      transparent 100%
+    );
+    background-color: transparent;
+    background-image: linear-gradient(
+      to bottom,
+      #0b060e calc(100% - var(--home-background-fade)),
+      rgba(11, 6, 14, 0.34) calc(100% - var(--home-background-fade) / 2),
+      transparent 100%
+    );
+  }
+
+  .site-atmosphere > section#home > div[aria-hidden="true"].inset-0,
+  .site-atmosphere > section#home > div[aria-hidden="true"].inset-y-0 {
+    -webkit-mask-image: var(--home-background-mask);
+    mask-image: var(--home-background-mask);
+  }
+
+  @media (min-width: 768px) {
+    .site-atmosphere > section#home {
+      --home-background-fade: clamp(120px, 12vw, 180px);
+    }
+  }
+
   @media (min-width: 768px) {
     .site-atmosphere header {
       height: 70px !important;
