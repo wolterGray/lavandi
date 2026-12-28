@@ -66,29 +66,23 @@
     "location": "ul. Świętojerska 5/7 · Warszawa"
   },
   "trust": {
-    "label": "Dlaczego NUARR",
+    "label": "STANDARD NUARR",
     "title": "Troska w każdym szczególe",
-    "description": "Masaż premium w sercu Warszawy — z atmosferą spokoju i standardem, na jaki zasługujesz.",
+    "description": "",
+    "locationLabel": "W sercu Warszawy",
+    "bookingLabel": "Rezerwacja online",
     "items": [
       {
-        "title": "Masaże premium w centrum Warszawy",
-        "text": "Kameralne studio kilka minut od metra Ratusz Arsenał — stworzone do głębokiego odpoczynku i regeneracji."
-      },
-      {
         "title": "Indywidualne podejście",
-        "text": "Każda wizyta zaczyna się od krótkiej konsultacji. Terapeuta dopasowuje technikę i intensywność do Ciebie."
+        "text": "Każdy masaż dopasowujemy do Twoich potrzeb, oczekiwań i samopoczucia."
       },
       {
-        "title": "Profesjonalni mistrzowie",
-        "text": "Doświadczeni specjaliści, którym możesz powierzyć swoje ciało — precyzyjni, uważni i intuicyjni."
+        "title": "Doświadczeni terapeuci",
+        "text": "Profesjonalizm, precyzja i uważność w każdym dotyku."
       },
       {
-        "title": "Spokojna, prywatna atmosfera",
-        "text": "Ciche wnętrza, miękkie światło i spokojne tempo — abyś mógł całkowicie się wyłączyć."
-      },
-      {
-        "title": "Wygodna rezerwacja online",
-        "text": "Wybierz rytuał, terapeutę i termin w Booksy — potwierdzenie w kilka sekund."
+        "title": "Prywatna atmosfera",
+        "text": "Kameralna przestrzeń, w której możesz całkowicie się odprężyć."
       }
     ]
   },
