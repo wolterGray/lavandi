@@ -600,6 +600,16 @@
     "comingSoonNotice": "Produkt pojawi się w NUARR już wkrótce. Zadzwoń do nas, jeśli chcesz zapytać o premierę.",
     "thanksTitle": "Dziękujemy!",
     "thanksBody": "Otrzymaliśmy Twoje zamówienie. Skontaktujemy się z Tobą, aby potwierdzić dostępność i termin odbioru.",
+    "decrease": "Zmniejsz ilość",
+    "increase": "Zwiększ ilość",
+    "optional": "opcjonalnie",
+    "prepareOrder": "Wyślij e-mailem",
+    "preparedTitle": "Zamówienie przygotowane",
+    "preparedBody": "Wyślij przygotowaną wiadomość w swojej poczcie, aby złożyć zamówienie. Jeśli poczta się nie otworzyła, możesz otworzyć ją ponownie lub skopiować treść i wysłać na poniższy adres.",
+    "openEmail": "Otwórz pocztę i wyślij",
+    "copyOrder": "Skopiuj zamówienie",
+    "copied": "Skopiowano",
+    "editOrder": "Edytuj zamówienie",
     "emailSubject": "Zamówienie {{orderId}} — {{product}}"
   },
   "servicePage": {
