@@ -76,6 +76,38 @@ export function mergeLocaleBlock(lang, block, overrides, fallback) {
         if (patch[key] === value) merged[key] = localeDefaults.pl.team[key];
       }
     }
+    if (lang === "pl" && block === "visit") {
+      // Replace only the stored legacy defaults, never custom CMS copy.
+      const legacy = {
+        label: "Wizyta",
+        title: "Twoja droga do NUAR",
+        description: "Jak do nas trafić i czego się spodziewać.",
+        mapTitle: "Mapa dojazdu — NUAR, ul. Świętojerska 5/7, Warszawa",
+        metro: "Metro Ratusz Arsenał · 5 min spacerem",
+        maps: "Google Maps →",
+      };
+      const next = localeDefaults.pl.visit;
+      for (const [key, value] of Object.entries(legacy)) {
+        if (patch[key] === value) merged[key] = next[key];
+      }
+      const oldSteps = {
+        ritual: { title: "Wybierz rytuał", description: "Przejrzyj menu masaży i wybierz doświadczenie dopasowane do Ciebie." },
+        book: { title: "Zarezerwuj online", description: "Wybierz termin w Booksy — szybko, bez dzwonienia." },
+        arrive: { title: "Przyjdź do nas", description: "ul. Świętojerska 5/7 — kilka minut od Metro Ratusz Arsenał." },
+      };
+      if (Array.isArray(merged.steps)) {
+        merged.steps = merged.steps.map((step) => {
+          const previous = oldSteps[step.id];
+          const replacement = next.steps.find((entry) => entry.id === step.id);
+          if (!previous || !replacement) return step;
+          return {
+            ...step,
+            title: step.title === previous.title ? replacement.title : step.title,
+            description: step.description === previous.description ? replacement.description : step.description,
+          };
+        });
+      }
+    }
     return merged;
   }
   return patch ?? base;

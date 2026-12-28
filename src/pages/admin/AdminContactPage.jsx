@@ -6,13 +6,13 @@ import { AdminField, AdminPageHeader, AdminPanel, AdminSaveBar, AdminToggle, adm
 import { useContent } from "../../context/ContentProvider";
 
 export default function AdminContactPage() {
-  const { contact, overrides, getLocaleSection } = useContent();
+  const { contact, getLocaleSection } = useContent();
   const { contentSaving, saveError, runSave, saveMerged, patchLocaleBlock } = useAdminPersist();
   const [activeLang, setActiveLang] = useState("pl");
 
   const localeSource = useMemo(
     () => getLocaleSection(activeLang, "visit", getLocaleDefaults(activeLang, "visit")),
-    [activeLang, getLocaleSection, overrides.locales]
+    [activeLang, getLocaleSection]
   );
 
   const { draft: contactDraft, setDraft: setContactDraft, dirty: contactDirty, reset: resetContact } = useAdminDraft(contact);
@@ -85,6 +85,10 @@ export default function AdminContactPage() {
         <AdminField label={adminRu.common.label}><input value={visitDraft.label ?? ""} onChange={(e) => patchVisit("label", e.target.value)} className={adminInputClass()} /></AdminField>
         <AdminField label={adminRu.common.title}><input value={visitDraft.title ?? ""} onChange={(e) => patchVisit("title", e.target.value)} className={adminInputClass()} /></AdminField>
         <AdminField label={adminRu.common.description}><textarea value={visitDraft.description ?? ""} onChange={(e) => patchVisit("description", e.target.value)} rows={2} className={adminInputClass("resize-y")} /></AdminField>
+        <AdminField label="Метка блока адреса"><input value={visitDraft.locationLabel ?? ""} onChange={(e) => patchVisit("locationLabel", e.target.value)} className={adminInputClass()} /></AdminField>
+        <AdminField label="Инструкция по входу"><textarea value={visitDraft.entrance ?? ""} onChange={(e) => patchVisit("entrance", e.target.value)} rows={3} className={adminInputClass("resize-y")} /></AdminField>
+        <AdminField label="Текст ссылки на маршрут"><input value={visitDraft.maps ?? ""} onChange={(e) => patchVisit("maps", e.target.value)} className={adminInputClass()} /></AdminField>
+        <AdminField label="Текст кнопки записи"><input value={visitDraft.book ?? ""} onChange={(e) => patchVisit("book", e.target.value)} className={adminInputClass()} /></AdminField>
         <AdminField label={adminRu.common.metro}><input value={visitDraft.metro ?? ""} onChange={(e) => patchVisit("metro", e.target.value)} className={adminInputClass()} /></AdminField>
       </AdminPanel>
 

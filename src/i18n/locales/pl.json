@@ -367,29 +367,31 @@
     "switcher": "Język"
   },
   "visit": {
-    "label": "Wizyta",
+    "label": "TWÓJ CZAS W NUARR",
     "title": "Twoja droga do NUARR",
-    "description": "Jak do nas trafić i czego się spodziewać.",
-    "mapTitle": "Mapa dojazdu — NUARR, ul. Świętojerska 5/7, Warszawa",
+    "description": "Od pierwszego wyboru do chwili odprężenia.",
+    "mapTitle": "Mapa dojazdu — NUARR",
     "steps": [
       {
         "id": "ritual",
-        "title": "Wybierz rytuał",
-        "description": "Przejrzyj menu masaży i wybierz doświadczenie dopasowane do Ciebie."
+        "title": "Wybierz masaż",
+        "description": "Odkryj nasze rytuały."
       },
       {
         "id": "book",
-        "title": "Zarezerwuj online",
-        "description": "Wybierz termin w Booksy — szybko, bez dzwonienia."
+        "title": "Zarezerwuj termin",
+        "description": "Wybierz dogodną godzinę."
       },
       {
         "id": "arrive",
-        "title": "Przyjdź do nas",
-        "description": "ul. Świętojerska 5/7 — kilka minut od Metro Ratusz Arsenał."
+        "title": "Odwiedź NUARR",
+        "description": "Resztą zajmiemy się my."
       }
     ],
-    "metro": "Metro Ratusz Arsenał · 5 min spacerem",
-    "maps": "Google Maps →",
+    "locationLabel": "ODWIEDŹ NAS",
+    "metro": "Metro Ratusz Arsenał",
+    "entrance": "Wejście przez czarną bramę ze szlabanem. Po wejściu na teren parkingu, po prawej stronie znajdują się schody prowadzące do studia.",
+    "maps": "Wyznacz trasę",
     "openMaps": "Otwórz w Mapach",
     "book": "Zarezerwuj wizytę"
   },
