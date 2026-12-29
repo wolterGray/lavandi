@@ -2,6 +2,7 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useState } 
 import pl from "./locales/pl.json";
 import servicesDefault from "../data/services.json";
 import { useContent } from "../context/ContentProvider";
+import { getServiceSeo, hasCuratedSeo } from "../utils/serviceSeo";
 
 export const LANGUAGES = [{ code: "pl", label: "PL", icon: "/lang-icon/pl.svg" }];
 
@@ -43,13 +44,16 @@ export function LanguageProvider({ children }) {
     () =>
       servicesBase.map((service) => {
         const texts = getServiceTexts("pl", service.slug, t);
-        return {
+        const localized = {
           ...service,
           title: (texts?.title && typeof texts.title === "string" && texts.title.trim()) || service.title,
           desc: (texts?.desc && typeof texts.desc === "string" && texts.desc.trim()) || service.desc,
           seoTitle: (texts?.seoTitle && typeof texts.seoTitle === "string" && texts.seoTitle.trim()) || service.seoTitle,
           seoDescription: (texts?.seoDescription && typeof texts.seoDescription === "string" && texts.seoDescription.trim()) || service.seoDescription,
         };
+        if (!hasCuratedSeo(service.slug)) return localized;
+        const seo = getServiceSeo(localized, service);
+        return { ...localized, seoTitle: seo.title, seoDescription: seo.description };
       }),
     [t, servicesBase, getServiceTexts]
   );

@@ -1,0 +1,87 @@
+{
+  "masaz-klasyczny": {
+    "title": "Masaż klasyczny w centrum Warszawy | NUARR",
+    "description": "Profesjonalny masaż klasyczny w Śródmieściu. Rozluźnij napięte mięśnie pleców, karku i ramion. Dobierz intensywność i zarezerwuj wizytę w NUARR.",
+    "legacyTitles": [
+      "Masaż klasyczny — NUARR Warszawa | Masaż premium"
+    ],
+    "legacyDescriptions": [
+      "Masaż klasyczny to sprawdzona metoda relaksu i regeneracji. Łagodzi napięcia, poprawia krążenie i rozluźnia mięśnie, dopasowując się do Twoich potrzeb. Zarezerwuj online w centrum Warszawy, ul. Świętojerska 5/7.",
+      "Masaż klasyczny w centrum Warszawy. Zarezerwuj online w NUARR, ul. Świętojerska 5/7."
+    ]
+  },
+  "masaz-relaksacyjny": {
+    "title": "Masaż relaksacyjny w centrum Warszawy | NUARR",
+    "description": "Spokojny masaż całego ciała w kameralnym studio w Śródmieściu. Płynne ruchy, indywidualna intensywność i chwila odprężenia. Zarezerwuj online w NUARR.",
+    "legacyTitles": [
+      "Masaż relaksacyjny — NUARR Warszawa | Masaż premium",
+      "Masaż relaksacyjny — NUARR Warszawa"
+    ],
+    "legacyDescriptions": [
+      "Delikatny masaż, który redukuje stres i napięcie. Płynne, rytmiczne ruchy wprowadzają ciało i umysł w stan głębokiego odprężenia. Zarezerwuj online w centrum Warszawy, ul. Świętojerska 5/7.",
+      "Masaż relaksacyjny w centrum Warszawy. NUARR — rezerwacja online."
+    ]
+  },
+  "masaz-dla-dwojga": {
+    "title": "Masaż dla dwojga w Warszawie | NUARR Śródmieście",
+    "description": "Masaż dla dwojga wykonywany jednocześnie przez dwóch terapeutów, z poczęstunkiem i szampanem. Zarezerwuj wspólny rytuał relaksu w NUARR w Warszawie.",
+    "legacyTitles": [
+      "Masaż dla dwojga — NUARR Warszawa | Masaż premium"
+    ],
+    "legacyDescriptions": [
+      "Wyjątkowy rytuał relaksu we dwoje w nastrojowej atmosferze нашего salonu. Zarezerwuj online w centrum Warszawy, ul. Świętojerska 5/7.",
+      "Wyjątkowy rytuał relaksu we dwoje w nastrojowej atmosferze naszego salonu. Zarezerwuj online w centrum Warszawy, ul. Świętojerska 5/7.",
+      "Masaż dla dwojga w Warszawie. Wyjątkowy rytuał dla dwojga w NUARR, ul. Świętojerska 5/7."
+    ]
+  },
+  "crm-service-24": {
+    "title": "Hawajski masaż Lomi Lomi w Warszawie | NUARR",
+    "description": "Hawajski masaż Lomi Lomi w centrum Warszawy. Płynne ruchy dłoni i przedramion, ciepły olejek i głębokie odprężenie. Wybierz termin w NUARR.",
+    "legacyTitles": [
+      "Masaż Lomi Lomi — NUARR Warszawa | Masaż premium"
+    ],
+    "legacyDescriptions": [
+      "Masaż Lomi Lomi w NUARR Massage Studio w Warszawie. Zarezerwuj wizytę online."
+    ]
+  },
+  "crm-service-22": {
+    "title": "Masaż balijski w centrum Warszawy | NUARR",
+    "description": "Masaż balijski w Śródmieściu: masaż głęboki, akupresura, delikatne rozciąganie i aromatyczne olejki. Zarezerwuj rytuał w NUARR.",
+    "legacyTitles": [
+      "Masaż balijski — NUARR Warszawa | Masaż premium"
+    ],
+    "legacyDescriptions": [
+      "Masaż balijski w NUARR Massage Studio w Warszawie. Zarezerwuj wizytę online."
+    ]
+  },
+  "crm-service-23": {
+    "title": "Masaż dla dzieci w Warszawie | NUARR",
+    "description": "Delikatny masaż dla dzieci w centrum Warszawy, dostosowany do wieku, wrażliwości i potrzeb dziecka. Umów wizytę w kameralnym studio NUARR.",
+    "legacyTitles": [
+      "Masaż dla dzieci — NUARR Warszawa | Masaż premium"
+    ],
+    "legacyDescriptions": [
+      "Masaż dla dzieci w NUARR Massage Studio w Warszawie. Zarezerwuj wizytę online."
+    ]
+  },
+  "crm-service-25": {
+    "title": "Masaż Kobido w Warszawie | Japoński masaż twarzy NUARR",
+    "description": "Kobido w centrum Warszawy: japoński masaż twarzy, szyi i dekoltu, łączący precyzyjne techniki manualne z relaksem. Zarezerwuj wizytę w NUARR.",
+    "legacyTitles": [
+      "Masaż Kobido — NUARR Warszawa | Masaż premium"
+    ],
+    "legacyDescriptions": [
+      "Masaż Kobido w NUARR Massage Studio w Warszawie. Zarezerwuj wizytę online."
+    ]
+  },
+  "crm-service-3": {
+    "title": "Gipsoterapia w Warszawie | Modelowanie sylwetki NUARR",
+    "description": "Gipsoterapia w NUARR w centrum Warszawy. Zabieg pielęgnacyjno-modelujący ciało z opatrunkami gipsowymi, indywidualnie dopasowany do potrzeb.",
+    "legacyTitles": [
+      "Gipsoterapia – modelowanie sylwetki — NUARR Warszawa | Masaż premium"
+    ],
+    "legacyDescriptions": [
+      "Gipsoterapia – modelowanie sylwetki w NUARR Massage Studio w Warszawie. Zarezerwuj wizytę online."
+    ]
+  }
+}
