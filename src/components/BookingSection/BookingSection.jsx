@@ -284,38 +284,50 @@ export default function BookingSection({ isStandalone = false }) {
           : [];
         const configuredMaster = contact?.defaultBookingMaster?.trim() || "Oksana";
         const catalog = data?.bookingServicesByMaster || data?.servicesByMaster || {};
-        const supportsService = (master, slug) => {
+        const getMasterServices = (master) => Object.entries(catalog).find(([name]) =>
+          masterKey(name) === masterKey(master)
+        )?.[1] ?? [];
+        const getSlug = (choice) => typeof choice === "string" ? choice : choice?.slug;
+        // The existing public SEO URL stays stable; CRM may expose the treatment under its own slug.
+        // Match the exact requested slug first, then the verified legacy alias if the current roster offers it.
+        const aliases = { "masaz-relaksacyjny": "crm-service-4" };
+        const hasSlug = (slug) => Boolean(slug) && apiMasters.some((master) =>
+          getMasterServices(master).some((choice) => getSlug(choice) === slug)
+        );
+        const canonicalSlug = data?.bookingServicesByMaster && !hasSlug(requestedServiceSlug) && hasSlug(aliases[requestedServiceSlug])
+          ? aliases[requestedServiceSlug]
+          : requestedServiceSlug;
+        const supportsService = (master, slug, duration = "") => {
           if (!slug) return true;
-          const entry = Object.entries(catalog).find(([name]) => masterKey(name) === masterKey(master));
-          return (entry?.[1] ?? []).some((choice) => (typeof choice === "string" ? choice : choice?.slug) === slug);
+          return getMasterServices(master).some((choice) =>
+            getSlug(choice) === slug && (!duration || typeof choice === "string" ||
+              getServiceDurations(choice).some(({ minutes }) => String(minutes) === duration))
+          );
         };
-        const preferredMaster = apiMasters.find((master) => masterKey(master) === masterKey(configuredMaster) && supportsService(master, requestedServiceSlug))
-          || apiMasters.find((master) => masterKey(master) === "oksana" && supportsService(master, requestedServiceSlug))
-          || apiMasters.find((master) => supportsService(master, requestedServiceSlug))
-          || apiMasters.find((master) => masterKey(master) === masterKey(configuredMaster))
-          || apiMasters[0]
-          || "";
-        setKnownMasters(sortMasters(apiMasters, configuredMaster));
+        const sortedMasters = sortMasters(apiMasters, configuredMaster);
+        const preferredCandidates = [
+          apiMasters.find((master) => masterKey(master) === masterKey(configuredMaster)),
+          apiMasters.find((master) => masterKey(master) === "oksana"),
+          ...apiMasters,
+        ].filter(Boolean);
+        const preferredMaster = preferredCandidates.find((master) =>
+          supportsService(master, canonicalSlug, requestedDurationMinutes)
+        ) || preferredCandidates.find((master) => supportsService(master, canonicalSlug))
+          || preferredCandidates[0] || "";
+        setKnownMasters(sortedMasters);
         if (data?.servicesByMaster && typeof data.servicesByMaster === "object") {
           setServicesByMaster(data.servicesByMaster);
         }
         if (data?.bookingServicesByMaster && typeof data.bookingServicesByMaster === "object") {
           setBookingServicesByMaster(data.bookingServicesByMaster);
-          if (requestedServiceSlug) {
-            if (preferredMaster) {
-              setForm((current) => ({
-                ...current,
-                preferredMaster,
-                durationMinutes: requestedDurationMinutes,
-                serviceSlug: requestedServiceSlug,
-              }));
-            }
-          }
-        } else if (preferredMaster) {
-          setForm((current) => ({ ...current, preferredMaster, durationMinutes: requestedDurationMinutes }));
         }
-        if (preferredMaster && requestedServiceSlug) {
-          setForm((current) => ({ ...current, preferredMaster, durationMinutes: requestedDurationMinutes, serviceSlug: requestedServiceSlug }));
+        if (preferredMaster) {
+          setForm((current) => ({
+            ...current,
+            preferredMaster,
+            durationMinutes: requestedDurationMinutes,
+            serviceSlug: canonicalSlug || current.serviceSlug,
+          }));
         }
       })
       .catch(() => {});
