@@ -36,7 +36,7 @@ function PageNav() {
 
 export default function ServicePage({ service }) {
   const { t, lang } = useTranslation();
-  const [selectedDuration, setSelectedDuration] = useState(60);
+  const [preferredDuration, setSelectedDuration] = useState(60);
   const pageUrl = `${SITE_URL}/uslugi/${service.slug}`;
   const seo = getServiceSeo(service);
 
@@ -51,7 +51,10 @@ export default function ServicePage({ service }) {
   const formatPrice = (value) => `${value} ${t("common.pln")}`;
   const priceRows = service.time
     .map((minutes, index) => ({ minutes, base: service.price[index] }))
-    .filter(({ minutes }) => minutes !== 75);
+    .filter(({ minutes }) => Number(minutes) !== 75);
+  const selectedDuration = priceRows.some(({ minutes }) => Number(minutes) === preferredDuration)
+    ? preferredDuration
+    : Number(priceRows[0]?.minutes) || undefined;
 
   return (
     <>

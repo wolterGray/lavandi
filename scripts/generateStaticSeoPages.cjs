@@ -216,7 +216,7 @@ async function main() {
         eyebrow: "Usługi masażu · NUARR Warszawa",
         heading: service.title,
         text: service.desc,
-        links: [{ href: "/booking", label: "Zarezerwuj wizytę" }, { href: "/#services", label: "Wszystkie masaże" }],
+        links: [{ href: `/booking?service=${encodeURIComponent(service.slug)}`, label: "Zarezerwuj wizytę" }, { href: "/#services", label: "Wszystkie masaże" }],
       }),
       schema: {
         "@context": "https://schema.org",
