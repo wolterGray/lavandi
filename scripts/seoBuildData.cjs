@@ -1,6 +1,6 @@
 const fs = require("fs");
 const path = require("path");
-const { getServiceSeo } = require("./serviceSeo.cjs");
+const { getServiceSeo, hasCuratedSeo } = require("./serviceSeo.cjs");
 
 const ROOT = path.resolve(__dirname, "..");
 const SNAPSHOT_PATH = path.join(ROOT, ".seo-build", "content-snapshot.json");
@@ -46,7 +46,13 @@ function mergePolishServices(services, overrides, localPolish) {
     const local = localPolish?.servicesItems?.[service.slug] || {};
     const title = cleanText(cms.title) || cleanText(local.title) || cleanText(service.title);
     const desc = cleanText(cms.desc) || cleanText(local.desc) || cleanText(service.desc);
-    const seo = getServiceSeo({ ...service, title, desc });
+    // Use the same Polish CMS/localized SEO fields as the public service page.
+    // Leave metadata resolution for unrelated routes unchanged.
+    const localizedSeo = hasCuratedSeo(service.slug) ? {
+      seoTitle: cleanText(cms.seoTitle) || cleanText(local.seoTitle) || service.seoTitle,
+      seoDescription: cleanText(cms.seoDescription) || cleanText(local.seoDescription) || service.seoDescription,
+    } : {};
+    const seo = getServiceSeo({ ...service, title, desc, ...localizedSeo }, service);
     return {
       ...service,
       title,
