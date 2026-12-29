@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import Button from "./Button";
 import { useTranslation } from "../i18n/LanguageProvider";
 import { useContent } from "../context/ContentProvider";
-import { configureAnalytics, resolveGaId } from "../utils/analytics";
+import { ANALYTICS_CONSENT_GRANTED, configureAnalytics, resolveGaId, trackAnalyticsEvent } from "../utils/analytics";
 
 const LS_KEY = "nuar_consent";
 const FOCUSABLE = 'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])';
@@ -51,7 +51,8 @@ export default function ConsentBanner() {
     if (window.gtag && gaId) {
       window.gtag("consent", "update", { ad_storage: "granted", analytics_storage: "granted" });
       configureAnalytics(gaId);
-      window.gtag("event", "consent_accept", { source: "banner" });
+      window.dispatchEvent(new Event(ANALYTICS_CONSENT_GRANTED));
+      trackAnalyticsEvent("consent_accept", gaId, { consent_surface: "banner" });
     }
     setVisible(false);
   };
@@ -60,7 +61,7 @@ export default function ConsentBanner() {
     localStorage.setItem(LS_KEY, "denied");
     if (window.gtag) {
       window.gtag("consent", "update", { ad_storage: "denied", analytics_storage: "denied" });
-      window.gtag("event", "consent_deny", { source: "banner" });
+      // No custom measurement event is sent after the visitor declines analytics.
     }
     setVisible(false);
   };

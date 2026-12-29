@@ -6,6 +6,7 @@ import ScrollAnimationWrapper from "../../ui/ScrollAnimationWrapper";
 import { useTranslation } from "../../i18n/LanguageProvider";
 import { useContent } from "../../context/ContentProvider";
 import Button from "../../ui/Button";
+import { resolveGaId, trackAnalyticsEvent } from "../../utils/analytics";
 import { fetchSiteBookingMasters, fetchSiteBookingSlots, submitSiteBookingRequest } from "../../utils/siteBookingApi";
 import { defaultPhonePlaceholder, formatInternationalPhoneInput, validateInternationalPhoneInput } from "../../utils/internationalPhone";
 import { updateStudioBrand } from "../../utils/studioBrand.mjs";
@@ -248,7 +249,7 @@ function Field({ children, className = "", id, label, optional }) {
 export default function BookingSection({ isStandalone = false }) {
   const { t, lang, localizedServices } = useTranslation();
   const [searchParams] = useSearchParams();
-  const { contact } = useContent();
+  const { contact, siteSettings } = useContent();
   const isUkrainianMode = lang === "uk";
   const copy = isUkrainianMode ? UK_EN_COPY : EN_PL_COPY;
   const bilingualServices = isUkrainianMode ? UK_EN_SERVICES : EN_PL_SERVICES;
@@ -616,6 +617,12 @@ export default function BookingSection({ isStandalone = false }) {
     try {
       await submitSiteBookingRequest({ clientEmail: form.clientEmail.trim(), clientName: form.clientName.trim(), clientPhone: phone.e164, durationMinutes: Number(form.durationMinutes), finalPrice: slotFinalPrice, locale: lang, note: form.note.trim(), preferredDate: form.preferredDate, preferredMaster: selectedSlot.master, preferredTime: selectedSlot.startTime, serviceId: selectedServiceId, serviceName: selectedServiceApiName, serviceSlug: selectedService.slug });
       setSubmitState({ error: "", loading: false, success: true });
+      // A lead means the CRM accepted the request, not that the visit is confirmed or paid.
+      // Do not send customer names, phone/email, notes, appointment times or other personal data.
+      trackAnalyticsEvent("generate_lead", resolveGaId(siteSettings), {
+        booking_service: selectedService.slug,
+        booking_duration: Number(form.durationMinutes),
+      });
     } catch {
       setForm((current) => ({ ...current, preferredTime: "" })); setSubmitState({ error: t("booking.form.errorSubmit"), loading: false, success: false }); setStep(1); setAvailabilityVersion((current) => current + 1);
     }

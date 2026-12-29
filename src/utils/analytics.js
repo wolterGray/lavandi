@@ -14,13 +14,39 @@ export function hasAnalyticsConsent() {
   }
 }
 
+export const ANALYTICS_CONSENT_GRANTED = "nuarr:analytics-consent-granted";
+
+// Analytics must never interrupt a booking or navigation, or send custom events without consent.
+export function trackAnalyticsEvent(eventName, gaId, parameters = {}) {
+  if (!gaId || typeof window.gtag !== "function" || !hasAnalyticsConsent()) return false;
+  try {
+    window.gtag("event", eventName, { ...parameters, send_to: gaId });
+    return true;
+  } catch {
+    return false;
+  }
+}
+
 export function trackPageView(path, title, gaId) {
-  if (!gaId || !window.gtag || !hasAnalyticsConsent()) return;
-  window.gtag("event", "page_view", {
+  return trackAnalyticsEvent("page_view", gaId, {
     page_path: path,
     page_title: title,
-    send_to: gaId,
   });
+}
+
+export function trackContactLink(href, gaId) {
+  if (!href) return false;
+  if (/^tel:/i.test(href)) return trackAnalyticsEvent("phone_click", gaId);
+  try {
+    const url = new URL(href, window.location.href);
+    if (url.protocol === "https:" &&
+        (url.hostname === "booksy.com" || url.hostname.endsWith(".booksy.com"))) {
+      return trackAnalyticsEvent("booksy_click", gaId);
+    }
+  } catch {
+    // Invalid hyperlink: ignore it without affecting navigation.
+  }
+  return false;
 }
 
 export function configureAnalytics(gaId) {
